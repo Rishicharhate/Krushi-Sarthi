@@ -227,9 +227,9 @@ class _SoilSummaryCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    _MetricTile(label: 'Moisture', value: '${soil.moisture.toInt()}%'),
+                    _MetricTile(label: 'Moisture', value: '${soil.moisture.round()}%'),
                     _MetricTile(label: 'pH', value: soil.ph.toStringAsFixed(1)),
-                    _MetricTile(label: 'Temp', value: '${soil.temperature.toInt()}°C'),
+                    _MetricTile(label: 'Temp', value: '${soil.temperature.round()}°C'),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -294,10 +294,10 @@ class _EnvironmentSummaryCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    _MetricTile(label: 'Temp', value: '${env.temperature.toInt()}°C', icon: '🌡'),
-                    _MetricTile(label: 'Humidity', value: '${env.humidity.toInt()}%', icon: '💧'),
+                    _MetricTile(label: 'Temp', value: '${env.temperature.round()}°C', icon: '🌡'),
+                    _MetricTile(label: 'Humidity', value: '${env.humidity.round()}%', icon: '💧'),
                     _MetricTile(label: 'Rain', value: '${env.rainfall}mm', icon: '🌧'),
-                    _MetricTile(label: 'Wind', value: '${env.windSpeed.toInt()}km/h', icon: '💨'),
+                    _MetricTile(label: 'Wind', value: '${env.windSpeed.round()}km/h', icon: '💨'),
                   ],
                 ),
               ],
@@ -464,6 +464,7 @@ class _QuickActionsGrid extends StatelessWidget {
     (icon: Icons.storefront_rounded, label: 'Mandi Prices', color: AppColors.harvestGold, route: '/market'),
     (icon: Icons.account_balance_rounded, label: 'Schemes', color: AppColors.earthBrownLight, route: '/schemes'),
     (icon: Icons.notifications_rounded, label: 'Alerts', color: AppColors.statusAttention, route: '/notifications'),
+    (icon: Icons.phone_in_talk_rounded, label: 'Call Simulator', color: AppColors.primaryGreen, route: '/simulator'),
   ];
 
   @override
@@ -491,7 +492,8 @@ class _QuickActionsGrid extends StatelessWidget {
                   action.route == '/notifications' ||
                   action.route == '/recommend' ||
                   action.route == '/advisory' ||
-                  action.route == '/market') {
+                  action.route == '/market' ||
+                  action.route == '/simulator') {
                 context.push(action.route);
               } else {
                 context.go(action.route);

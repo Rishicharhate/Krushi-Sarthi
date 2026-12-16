@@ -148,6 +148,10 @@ wrong — which is exactly why the gate and decline stage exist. The model
 covers 28 classes across 13 crops, and **no public checkpoint tested covers
 rice, wheat, cotton or sugarcane** — four of India's largest crops.
 
+**Update, 16 December 2026:** we trained a new last layer with 64 classes that
+adds cotton, onion, soybean, rice, wheat and groundnut. Scores and limits:
+`backend/notebooks/disease_field_crops.json` and DEVELOPMENT_REPORT.md.
+
 Full comparison, threshold sweep, leakage analysis and limitations:
 `backend/notebooks/disease_field_eval.json`.
 
@@ -330,8 +334,8 @@ to be rediscovered:
 - **pH has no daily history.** SoilGrids is a static survey baseline, so
   requesting a pH time series returns a clear explanation rather than a
   fabricated trend.
-- **Disease detection covers 28 classes / 13 crops**, excluding rice, wheat,
-  cotton and sugarcane.
+- **Disease detection covers 64 classes**. Rice and cotton are weak; chickpea and
+  sugarcane are not covered.
 - **~27% of field photos are still misclassified** at raw top-1; the
   confidence gate exists precisely because of this.
 - **Mandi prices are nationwide, not filtered to the farmer's state.** The

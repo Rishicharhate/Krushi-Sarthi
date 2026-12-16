@@ -1,4 +1,4 @@
-/// Soil sensor data model.
+/// Soil estimate data model (modelled values, not sensor readings).
 class SoilData {
   final double moisture;
   final double temperature;

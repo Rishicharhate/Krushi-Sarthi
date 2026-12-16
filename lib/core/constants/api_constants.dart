@@ -56,6 +56,11 @@ class ApiConstants {
   // ── Profile ──
   static const String profile = '/api/profile';
 
+  // ── Call simulator ──
+  static const String voiceSimulate = '/api/voice/simulate';
+  static const String voiceSimulateSay = '/api/voice/simulate/say';
+  static const String voiceSimulateListen = '/api/voice/simulate/listen';
+
   // ── Timeouts ──
   // connectTimeout must comfortably exceed the slowest backend call: SoilGrids
   // (app/connectors/soilgrids.py) alone can take 10-20s+ from ISRIC's servers,

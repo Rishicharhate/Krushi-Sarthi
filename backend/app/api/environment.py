@@ -26,7 +26,14 @@ async def current_environment(
     except Exception as exc:  # noqa: BLE001 — surface upstream failure, don't fabricate data
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"Weather provider error: {exc}") from exc
 
+    try:
+        et0 = await open_meteo.get_et0(db, coords[0], coords[1], 3)
+        rain = [{"date": d, **o} for d, o in zip(et0["time"], et0["rain_outlook"])]
+    except Exception:  # noqa: BLE001 — the current reading is still useful on its own
+        rain = []
+
     return EnvironmentDataOut(
+        rain_outlook=rain,
         temperature=raw["temperature"],
         humidity=raw["humidity"],
         rainfall=raw["rainfall"],

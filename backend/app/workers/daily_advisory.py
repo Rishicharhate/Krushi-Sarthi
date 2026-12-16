@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from app.agent import tools
 from app.agent.llm import get_llm
 from app.db.database import SessionLocal
-from app.db.models import Farm, Notification
+from app.db.models import Farm, Notification, User
 
 _VALID_CATEGORIES = {"Soil Alerts", "Environmental Alerts", "Crop Health Alerts", "Disease Alerts"}
 
@@ -45,7 +45,10 @@ async def _gather_findings(db: Session, farm: Farm) -> list[dict]:
     findings: list[dict] = []
 
     try:
-        weather = await tools.fetch_weather_and_irrigation(db, farm.latitude, farm.longitude, farm.crop)
+        weather = await tools.fetch_weather_and_irrigation(db, farm.latitude, farm.longitude, farm.crop,
+            farm_id=farm.id, sowing=farm.sowing_date.date() if farm.sowing_date else None,
+            soil_type=farm.soil_type,
+        )
         irrigation = weather["irrigation"]
         findings.append({
             "domain": "irrigation",
@@ -53,7 +56,8 @@ async def _gather_findings(db: Session, farm: Farm) -> list[dict]:
                 f"Over the next {irrigation['days']} days: crop water use "
                 f"~{irrigation['crop_water_use_mm']}mm, effective rainfall "
                 f"~{irrigation['effective_rainfall_mm']}mm -> irrigation need "
-                f"~{irrigation['irrigation_need_mm']}mm."
+                f"~{irrigation['irrigation_need_mm']}mm. "
+                f"Estimated decision: {irrigation['advice']['decision']} — {irrigation['advice']['reason']}"
             ),
         })
     except Exception:  # noqa: BLE001 — one failed source shouldn't block the rest
@@ -139,7 +143,8 @@ async def run_daily_advisory_for_all_farms() -> dict:
     try:
         farms = (
             db.query(Farm)
-            .filter(Farm.latitude.isnot(None), Farm.longitude.isnot(None))
+            .join(User, User.id == Farm.user_id)
+            .filter(Farm.latitude.isnot(None), Farm.longitude.isnot(None), ~User.device_id.startswith("sim:"))
             .all()
         )
         for farm in farms:

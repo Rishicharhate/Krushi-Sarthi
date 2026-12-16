@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrushiSarthi</title>
+<meta name="description" content="KrushiSarthi watches the weather, soil, crops and market prices for one farm at a time, and calls the farmer when something matters.">
+<meta name="theme-color" content="#7a2e1b">
+<meta property="og:title" content="KrushiSarthi">
+<meta property="og:description" content="It watches the field. It calls the farmer.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="img/wheel.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/yatra-one-400-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="fonts/mukta-400-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#leaf">Skip to what it does</a>
+
+<header class="top" data-tone="dark">
+  <a class="mark" href="#start" aria-label="KrushiSarthi, back to the start">
+    <svg class="wheel" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#wheel"/></svg>
+    <span>KrushiSarthi</span>
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Sections">
+    <a href="#leaf">What it does</a>
+    <a href="#answers">How it answers</a>
+    <a href="#proof">Proof</a>
+    <a href="#reach">Ways to reach it</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><g id="wheel">
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle r="44" stroke-width="7"/><circle r="11" stroke-width="5"/>
+      <path stroke-width="4.4" d="M0-15V-40M0 15V40M15 0H40M-15 0H-40M10.6-10.6 28.3-28.3M-10.6 10.6-28.3 28.3M10.6 10.6 28.3 28.3M-10.6-10.6-28.3-28.3"/>
+    </g>
+  </g></defs>
+</svg>
+
+<main>
+
+<!-- The day: one long wall painting that moves sideways as you scroll -->
+<section id="start" class="journey" data-tone="dark" aria-label="A day with KrushiSarthi">
+  <div class="stage">
+    <div class="wall" aria-hidden="true"></div>
+    <canvas class="mural" role="img" aria-label="A Warli style wall painting. A bullock cart drives past a village, a field, a hailstorm and a market."></canvas>
+    <div class="caps">
+      <div class="cap hero" data-i="0">
+        <h1>It watches the field. It calls the farmer.</h1>
+        <p>KrushiSarthi keeps an eye on the weather, soil, crops and market prices for one farm at a time, and speaks up when something matters.</p>
+      </div>
+      <article class="cap" data-i="1">
+        <h2><span lang="mr">कृषी</span> is farming. <span lang="mr">सारथी</span> is the one who drives.</h2>
+        <p>The driver does not own the cart or choose where it goes. The driver watches the road and warns you before the ditch. We built that for a farm.</p>
+        <p class="small">Ahead is an example day on a tomato farm. The phone calls in it are still being tested.</p>
+      </article>
+      <article class="cap" data-i="2">
+        <h2 class="time">5:30 am</h2>
+        <p>The village is asleep. KrushiSarthi reads the weather, the soil and the last leaf photos for this farm. Most mornings nothing is wrong, so it says nothing.</p>
+      </article>
+      <article class="cap" data-i="3">
+        <h2 class="time">11:13 am</h2>
+        <p>Sentinel-2 passes over. From 786 km up, the satellite sees every 10-metre square of the field. Light coming off the leaves shows how green the crop is.</p>
+      </article>
+      <article class="cap" data-i="4">
+        <h2 class="time">12:15 pm</h2>
+        <p>Brown rings on a tomato leaf. One photo, and the app names the disease, says how sure it is, and lists what to check before buying a spray.</p>
+      </article>
+      <article class="cap" data-i="5">
+        <h2 class="time">2:05 pm</h2>
+        <p>The government warns of hail. KrushiSarthi checks if this field is inside the marked area. It is, so the phone rings.</p>
+        <blockquote><p lang="mr">तुमच्या शेताच्या भागासाठी सरकारी इशारा आहे: गारपीट.</p><p>There is an official warning for your farm area: hail.</p></blockquote>
+      </article>
+      <article class="cap" data-i="6">
+        <h2 class="time">4:00 pm</h2>
+        <p>The sky clears. The farmer asks what tomato is selling for, and hears the day’s rates from mandis in the state.</p>
+      </article>
+      <article class="cap" data-i="7">
+        <h2 class="time">9:00 am, next day</h2>
+        <p>It calls again: did the hail hurt your crop? Insurers usually want to hear within 72 hours. About 53 are left. It explains how to report, and reminds the farmer twice.</p>
+      </article>
+    </div>
+    <p class="cue"><svg class="wheel" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#wheel"/></svg>Scroll, and the cart moves</p>
+    <a class="skipday" href="#leaf">Skip the day</a>
+  </div>
+</section>
+
+<!-- Leaf -->
+<section id="leaf" class="lime scrolly" data-tone="light">
+  <div class="pane"><canvas role="img" aria-label="A painted tomato leaf. Brown ringed spots appear and are circled."></canvas></div>
+  <div class="steps">
+    <div class="step">
+      <h2>Show it a leaf</h2>
+      <p class="lead">Take one photo in the app. The model has learned 64 kinds of leaf, healthy and sick.</p>
+    </div>
+    <div class="step">
+      <h3>First it checks the photo</h3>
+      <p>Too dark, too blurred or too small, and it asks for another. A bad photo gives a bad answer.</p>
+    </div>
+    <div class="step">
+      <h3>Then it reads the marks</h3>
+      <p>Dark brown spots with rings like a target, and yellow around them. That points to early blight. You get the name, the signs to check, and what to do next.</p>
+    </div>
+    <div class="step">
+      <h3>And it tells you how sure it is</h3>
+      <div class="sure" role="table" aria-label="How often each kind of answer was right, on 236 test photos">
+        <div role="row"><span role="cell" class="say">“Early blight.”</span><span role="cell" class="bar" style="--n:70.4"><i></i></span><span role="cell">70 in 100 photos. Right 88% of the time.</span></div>
+        <div role="row"><span role="cell" class="say">“Likely early blight. Compare the signs before you spray.”</span><span role="cell" class="bar" style="--n:13.3"><i></i></span><span role="cell">13 in 100. Right 69%.</span></div>
+        <div role="row"><span role="cell" class="say">“Possibly. Take another photo, or ask an expert.”</span><span role="cell" class="bar" style="--n:16.3"><i></i></span><span role="cell">16 in 100. Right 34%.</span></div>
+      </div>
+      <p class="small">Measured on 236 field photos it had never seen. Early blight is the example.</p>
+    </div>
+    <div class="step">
+      <h3>What it knows, and what it does not</h3>
+      <p><b>Knows:</b> tomato, potato, maize, grape, bell pepper, soybean, squash, apple, peach, cherry, strawberry, raspberry and blueberry. For some of these it only knows the healthy leaf.</p>
+      <p><b>Still weak:</b> rice and cotton. <b>Does not know yet:</b> chickpea and sugarcane.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Satellite -->
+<section id="satellite" class="lime scrolly flip" data-tone="light">
+  <div class="pane">
+    <figure class="field">
+      <div class="when"><b id="fdate">15 September</b><span id="fread">NDVI 0.92</span></div>
+      <canvas id="fgrid" tabindex="0" role="img" aria-label="Nine by nine squares of real satellite readings for one field, changing from dark green in September to pale in December."></canvas>
+      <canvas id="fline" role="img" aria-label="Thirty satellite passes from 3 August to 1 December. Fifteen are hidden by cloud. Readings fall from 0.92 to about 0.25 in October."></canvas>
+      <figcaption id="fcap">Move over a square to read it</figcaption>
+    </figure>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <h2>Four months over one field</h2>
+      <p class="lead">A real field near Shirpur. Each square is 10 metres of ground. The darker the green, the more living leaf the satellite saw. The number is called NDVI.</p>
+    </div>
+    <div class="step">
+      <h3>Half the time, only cloud</h3>
+      <p>From 3 August to 1 December the satellite passed 30 times. Cloud hid the field on 15 of them. On those days KrushiSarthi says it could not see. It does not fill the gap with a guess.</p>
+    </div>
+    <div class="step">
+      <h3>Then the green went</h3>
+      <p>On 15 September the field read 0.92. A month later, 0.25. A fall that fast is what ripening and harvest look like from above.</p>
+    </div>
+    <div class="step">
+      <h3>Two edges stayed green</h3>
+      <p>Trees or a hedge, most likely. The satellite cannot say. Someone standing there can. So for some things KrushiSarthi stops looking and asks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Soil -->
+<section id="soil" class="soil" data-tone="dark">
+  <div class="stage">
+    <canvas role="img" aria-label="Roots growing down into black soil beside a ruler marked one to four inches."></canvas>
+    <div class="soiltext">
+      <h2>No sensor in the soil. So it asks.</h2>
+      <p>A probe in every field costs money, power and repairs. KrushiSarthi starts from a weather estimate. If that says dry, it does not order watering. It asks the farmer to dig four inches.</p>
+    </div>
+    <div class="feel">
+      <p id="feelq">Four inches down, how does it feel?</p>
+      <div class="clods" role="group" aria-labelledby="feelq">
+        <button type="button" data-feel="wet" aria-pressed="false">Wet</button>
+        <button type="button" data-feel="medium" aria-pressed="false">Medium</button>
+        <button type="button" data-feel="dry" aria-pressed="false">Dry</button>
+      </div>
+      <p id="feela" aria-live="polite">Tomato, black soil, no rain for three days. Pick one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Rates, schemes, sowing -->
+<section id="market" class="ochre" data-tone="light">
+  <div class="rates">
+    <div>
+      <h2>Know the rate before you load the cart</h2>
+      <p class="lead">On one day, tomato sold for ₹625 in Dharashiv and ₹1,500 in Mumbai. The app shows the rates that mandis reported, and the advisor can read them too.</p>
+    </div>
+    <div class="board">
+      <table>
+        <caption>Tomato, 3 December 2026. Rupees for 100 kg.</caption>
+        <thead><tr><th scope="col">Market</th><th scope="col" class="rng">Lowest to highest</th><th scope="col">Most common</th></tr></thead>
+        <tbody id="ratebody"></tbody>
+      </table>
+      <p class="small">Agmarknet, data.gov.in. Ten of 27 Maharashtra entries that day.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="ask">
+      <h2>Ask for a scheme in your own words</h2>
+      <dl class="threads">
+        <div style="--q:1;--k:3"><dt>“How do I know what my soil is missing?”</dt><dd>Soil Health Card</dd></div>
+        <div style="--q:2;--k:1"><dt>“Help to buy drip irrigation”</dt><dd>PM Krishi Sinchayee Yojana (PMKSY)</dd></div>
+        <div style="--q:3;--k:4"><dt>“Sell my crop online in another market”</dt><dd>e-NAM</dd></div>
+        <div style="--q:4;--k:2"><dt>“Money every year for small farmers”</dt><dd>PM-KISAN</dd></div>
+      </dl>
+      <p>It matches meaning, not only words. Seven central schemes are loaded today. Besides these four: crop insurance (PMFBY), Kisan Credit Card and RKVY.</p>
+    </div>
+    <div class="sow">
+      <h2>Decide what to sow</h2>
+      <p>Give it the nitrogen, phosphorus, potassium and pH from a Soil Health Card. It suggests one of 22 crops and one of 7 fertilisers, with runners-up. Take it as a second opinion: both models learned from small public tables.</p>
+    </div>
+  </div>
+  <div class="crops" aria-label="The 22 crops it can suggest">
+    <p>rice, maize, chickpea, kidney beans, pigeon peas, moth beans, mung bean, black gram,</p>
+    <p>lentil, pomegranate, banana, mango, grapes, watermelon, muskmelon,</p>
+    <p>apple, orange, papaya, coconut, cotton, jute and coffee</p>
+  </div>
+</section>
+
+<!-- How it answers -->
+<section id="answers" class="answers" data-tone="dark">
+  <div class="stage">
+    <div class="wall" aria-hidden="true"></div>
+    <canvas role="img" aria-label="A tarpa dance. Five dancers circle one player. Each lights up in turn."></canvas>
+    <div class="said">
+      <h2>Five look. One speaks.</h2>
+      <ol>
+        <li><b>The question</b><span>In a tarpa dance everyone moves around one player. A question to KrushiSarthi goes round the same way.</span></li>
+        <li><b>Weather</b><span>reads the forecast and works out if the crop needs water.</span></li>
+        <li><b>Soil</b><span>reads the soil map and today’s moisture estimate.</span></li>
+        <li><b>Leaf</b><span>looks up the farmer’s recent leaf photos.</span></li>
+        <li><b>Satellite</b><span>finds the last clear view of the field.</span></li>
+        <li><b>Market</b><span>brings the latest mandi rates.</span></li>
+        <li><b>The advisor</b><span>listens to all five and writes one short answer from what they found. Only the advisor uses a language model. The five are plain programs.</span></li>
+        <li><b>The gatekeeper</b><span>flags risky words, such as a pesticide dose, and points the farmer to a Krishi Vigyan Kendra expert.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Proof -->
+<section id="proof" class="lime proof" data-tone="light">
+  <div class="wrap">
+    <div class="head">
+      <h2>We threw our first model away</h2>
+      <p class="lead">It had learned from tidy lab photos. On 215 photos from real fields it got 18.6% right. So we put seven others through the same test.</p>
+    </div>
+    <figure class="models">
+      <div id="bars" role="table" aria-label="Share of 215 field photos named correctly by each of eight models"></div>
+      <figcaption>Share of 215 field photos named correctly. The outline is what one model advertised: 99.83%. It got 31.6%.</figcaption>
+    </figure>
+    <div class="after">
+      <p><b>72.5% to 78.0%</b>We then retrained the last layer of the one we kept. This is its score on 236 test photos, before and after.</p>
+      <p><b>Numbers get checked</b>On a phone answer, every number it says must match a fact it just looked up. If one does not, it says it has no reliable answer.</p>
+      <p><b>Not yet proven</b>It has not been through a season with farmers. Until then, treat its advice as a helping hand and ask your local expert.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Reach -->
+<section id="reach" class="reach" data-tone="dark">
+  <canvas role="img" aria-label="A village house at night with three doors."></canvas>
+  <div class="wrap">
+    <h2>One house, three doors</h2>
+    <div class="doors">
+      <div><h3>Phone call</h3><p>Any phone, even one with buttons. Marathi, Hindi or English. It rings for danger, and answers questions about the farm.</p><p class="state">Being tested</p></div>
+      <div><h3>Mobile app</h3><p>Farms on a map, leaf photos, satellite history, rates, schemes and a chat with the advisor.</p><p class="state">Built</p></div>
+      <div><h3>Telegram</h3><p>Send a leaf photo or a location in a chat, and get alerts there.</p><p class="state">Coming next</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sources and limits -->
+<section id="sources" class="sources" data-tone="dark">
+  <div class="wrap">
+    <div>
+      <h2>Where the facts come from</h2>
+      <dl class="ledger">
+        <div><dt>Weather, rain, soil moisture</dt><dd>Open-Meteo. A forecast and a model, not a reading from the field.</dd></div>
+        <div><dt>Soil type and pH</dt><dd>SoilGrids, a world map in 250-metre squares.</dd></div>
+        <div><dt>Crop greenness</dt><dd>Sentinel-2, read square by square, with cloud removed.</dd></div>
+        <div><dt>Market rates</dt><dd>Agmarknet, through data.gov.in.</dd></div>
+        <div><dt>Danger alerts</dt><dd>SACHET, the national disaster authority’s feed. Checked every five minutes.</dd></div>
+        <div><dt>Leaf diseases</dt><dd>A vision model trained on PlantDoc field photos.</dd></div>
+        <div><dt>Soil feel, watering, damage</dt><dd>The farmer.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>What it does not do</h2>
+      <ul class="plain">
+        <li>It does not measure your soil. It estimates, then asks.</li>
+        <li>It does not file insurance claims. The farmer does.</li>
+        <li>It does not set pesticide doses. It sends you to an expert.</li>
+        <li>It does not call anyone who has not agreed to be called.</li>
+      </ul>
+      <h2>How it is built</h2>
+      <p>The app is Flutter. The server is Python with FastAPI. The helpers run on LangGraph. Leaf photos go through PyTorch, crop advice through scikit-learn, and phone voices will come from Sarvam.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-tone="dark">
+  <canvas role="img" aria-label="The cart stands outside a hut at night."></canvas>
+  <div class="wrap">
+    <p class="big" lang="mr">कृषीसारथी</p>
+    <p>KrushiSarthi is a final year engineering project, 2026.</p>
+    <p class="extra" hidden></p>
+    <p>In danger, call 112. To report insured crop damage, call 14447.</p>
+    <p class="small">Drawn in the manner of Warli wall painting, the art of the Warli people of northern Maharashtra. Satellite data: Copernicus Sentinel-2. Lettering: Yatra One and Mukta.</p>
+    <p><a href="#start">Back to the start of the day</a></p>
+  </div>
+</footer>
+
+<script src="js/warli.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/scenes.js"></script>
+</body>
+</html>

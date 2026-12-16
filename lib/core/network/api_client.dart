@@ -6,7 +6,9 @@ import '../constants/api_constants.dart';
 class ApiClient {
   late final Dio _dio;
 
-  ApiClient({String? baseUrl, String? authToken}) {
+  /// [renewToken] signs the device in again and returns the new token. It is
+  /// used when the server no longer accepts the saved one.
+  ApiClient({String? baseUrl, String? authToken, Future<String?> Function()? renewToken}) {
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl ?? ApiConstants.baseUrl,
@@ -21,6 +23,7 @@ class ApiClient {
     );
 
     _dio.interceptors.addAll([
+      if (renewToken != null) _RenewInterceptor(this, renewToken),
       _LoggingInterceptor(),
     ]);
   }
@@ -95,6 +98,39 @@ class ApiClient {
       ),
       onSendProgress: onSendProgress,
     );
+  }
+}
+
+/// On "401 Unauthorized": sign in again and repeat the request, once.
+class _RenewInterceptor extends Interceptor {
+  final ApiClient _client;
+  final Future<String?> Function() _renew;
+  Future<String?>? _running; // several failed requests share one sign-in
+
+  _RenewInterceptor(this._client, this._renew);
+
+  @override
+  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
+    final request = err.requestOptions;
+    if (err.response?.statusCode != 401 || request.extra['renewed'] == true) return handler.next(err);
+    try {
+      final current = _client.dio.options.headers['Authorization'];
+      // Another request may have renewed it while this one was on its way.
+      if (current == request.headers['Authorization']) {
+        final token = await (_running ??= _renew().whenComplete(() => _running = null));
+        if (token == null) return handler.next(err);
+        _client.updateAuthToken(token);
+      }
+      request.extra['renewed'] = true;
+      request.headers['Authorization'] = _client.dio.options.headers['Authorization'];
+      final body = request.data;
+      if (body is FormData) request.data = body.clone(); // a sent form cannot be sent again
+      handler.resolve(await _client.dio.fetch<dynamic>(request));
+    } on DioException catch (e) {
+      handler.next(e);
+    } catch (_) {
+      handler.next(err);
+    }
   }
 }
 

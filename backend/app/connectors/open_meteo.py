@@ -10,10 +10,14 @@ from typing import Any
 import httpx
 from sqlalchemy.orm import Session
 
+from app.agronomy.rain import day_outlook
 from app.core.config import get_settings
 from app.db.cache import cache_get, cache_set
 
 settings = get_settings()
+
+# Run by four separate weather services (Europe, USA, Germany, UK).
+RAIN_MODELS = ("ecmwf_ifs025", "gfs_seamless", "icon_seamless", "ukmo_seamless")
 
 
 def _round(v: float) -> float:
@@ -102,8 +106,9 @@ async def get_weather_history(
 
 
 async def get_soil_moisture(db: Session, lat: float, lon: float) -> dict[str, Any] | None:
-    """Top-layer (0-7cm) soil moisture, m3/m3, converted to a 0-100 index."""
-    key = f"om:soilmoist:{_round(lat)}:{_round(lon)}"
+    """Modelled 3-27cm (shallow root zone) soil moisture, as m3/m3 and a 0-100
+    index. The bare 0-1cm surface dries in hours and says little about roots."""
+    key = f"om:soilmoist-root:{_round(lat)}:{_round(lon)}"
     cached = cache_get(db, key, settings.weather_cache_ttl)
     if cached is not None:
         return cached
@@ -113,15 +118,18 @@ async def get_soil_moisture(db: Session, lat: float, lon: float) -> dict[str, An
         {
             "latitude": lat,
             "longitude": lon,
-            "current": "soil_moisture_0_to_1cm,soil_temperature_0cm",
+            "current": "soil_moisture_3_to_9cm,soil_moisture_9_to_27cm,soil_temperature_0cm",
             "timezone": "Asia/Kolkata",
         },
     )
     current = data.get("current", {})
-    moisture_m3m3 = current.get("soil_moisture_0_to_1cm")
-    if moisture_m3m3 is None:
+    upper = current.get("soil_moisture_3_to_9cm")
+    lower = current.get("soil_moisture_9_to_27cm")
+    if upper is None or lower is None:
         return None
+    moisture_m3m3 = (6 * upper + 18 * lower) / 24  # weighted by layer thickness
     result = {
+        "vwc": round(moisture_m3m3, 3),
         # Open-Meteo reports volumetric water content (m3/m3, typically 0-0.5+);
         # scale to a 0-100 "percent full" index the UI already expects.
         "moisture_pct": round(min(moisture_m3m3 * 200, 100), 1),
@@ -174,10 +182,24 @@ async def get_soil_moisture_history(
     return result
 
 
+async def _rain_by_model(lat: float, lon: float, days: int) -> list[list[float | None]]:
+    """Daily rain from each model. Empty when the comparison is unavailable."""
+    try:
+        data = await _get_json(settings.open_meteo_forecast_url, {
+            "latitude": lat, "longitude": lon, "daily": "precipitation_sum", "forecast_days": days,
+            "models": ",".join(RAIN_MODELS), "timezone": "Asia/Kolkata",
+        })
+    except (httpx.HTTPError, ValueError):
+        return []
+    daily = data.get("daily", {})
+    rows = [daily.get(f"precipitation_sum_{m}") for m in RAIN_MODELS]
+    return [r for r in rows if r and any(v is not None for v in r)]
+
+
 async def get_et0(db: Session, lat: float, lon: float, days: int = 7) -> dict[str, Any]:
     """FAO-56 reference evapotranspiration + rainfall — feeds the irrigation
     water-balance calculation in app/agronomy/water_balance.py."""
-    key = f"om:et0:{_round(lat)}:{_round(lon)}:{days}"
+    key = f"om:et0-rain:{_round(lat)}:{_round(lon)}:{days}"
     cached = cache_get(db, key, settings.weather_cache_ttl)
     if cached is not None:
         return cached
@@ -193,10 +215,14 @@ async def get_et0(db: Session, lat: float, lon: float, days: int = 7) -> dict[st
         },
     )
     daily = data.get("daily", {})
+    single = daily.get("precipitation_sum", [])
+    by_model = await _rain_by_model(lat, lon, days)
+    outlook = [day_outlook([m[i] for m in by_model if i < len(m)] or [mm]) for i, mm in enumerate(single)]
     result = {
         "time": daily.get("time", []),
         "et0_mm": daily.get("et0_fao_evapotranspiration", []),
-        "rainfall_mm": daily.get("precipitation_sum", []),
+        "rainfall_mm": [d["mm"] for d in outlook],
+        "rain_outlook": outlook,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
     }
     cache_set(db, key, result)

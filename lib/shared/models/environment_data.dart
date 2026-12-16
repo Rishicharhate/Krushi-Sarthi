@@ -7,6 +7,7 @@ class EnvironmentData {
   final String? temperatureStatus;
   final String? humidityStatus;
   final DateTime updatedAt;
+  final List<RainDay> rainOutlook;
 
   const EnvironmentData({
     required this.temperature,
@@ -16,6 +17,7 @@ class EnvironmentData {
     this.temperatureStatus,
     this.humidityStatus,
     required this.updatedAt,
+    this.rainOutlook = const [],
   });
 
   factory EnvironmentData.fromJson(Map<String, dynamic> json) {
@@ -27,6 +29,9 @@ class EnvironmentData {
       temperatureStatus: json['temperature_status'] as String?,
       humidityStatus: json['humidity_status'] as String?,
       updatedAt: DateTime.parse(json['updated_at'] as String),
+      rainOutlook: [
+        for (final d in json['rain_outlook'] as List<dynamic>? ?? const []) RainDay.fromJson(d as Map<String, dynamic>),
+      ],
     );
   }
 
@@ -39,6 +44,27 @@ class EnvironmentData {
     'humidity_status': humidityStatus,
     'updated_at': updatedAt.toIso8601String(),
   };
+}
+
+/// One day of the rain forecast, compared across several weather models.
+class RainDay {
+  final DateTime date;
+  final String level; // none, possible, likely
+  final double mm;
+
+  const RainDay({required this.date, required this.level, required this.mm});
+
+  factory RainDay.fromJson(Map<String, dynamic> json) => RainDay(
+        date: DateTime.parse(json['date'] as String),
+        level: json['level'] as String,
+        mm: (json['mm'] as num).toDouble(),
+      );
+
+  String get words => switch (level) {
+        'likely' => 'Rain likely, about ${mm < 1 ? 1 : mm.round()} mm',
+        'possible' => 'Rain possible, not certain',
+        _ => 'No rain expected',
+      };
 }
 
 /// Historical environment data point for charting.

@@ -13,3 +13,4 @@ app/static/
 # Labelled field photos from tester feedback (app/ml/disease/dataset.py) —
 # real users' photos, never committed.
 datasets/
+sarvam_*.mp3

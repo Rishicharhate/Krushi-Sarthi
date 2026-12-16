@@ -39,6 +39,7 @@ async def ask_advisory(
             "latitude": farm.latitude,
             "longitude": farm.longitude,
             "soil_type": farm.soil_type,
+            "sowing_date": farm.sowing_date.date().isoformat() if farm.sowing_date else None,
         },
         "user_id": user.id,
         "question": payload.question,

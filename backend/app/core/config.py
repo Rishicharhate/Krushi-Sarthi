@@ -84,7 +84,39 @@ class Settings(BaseSettings):
     # A past satellite pass never changes, so a per-scene verdict is good
     # forever. This is what stops the same COG being re-read (plan §4).
     scene_cache_ttl: int = 365 * 24 * 60 * 60
+    market_near_cache_ttl: int = 3 * 60 * 60  # markets keep reporting through the day
     market_cache_ttl: int = 12 * 60 * 60      # 12h — Agmarknet publishes daily
+
+    # Phone calls (app/voice/). Until VOICE_LIVE=true AND every Sarvam value is
+    # set, calls are only simulated: logged, never dialled, cost nothing.
+    voice_live: bool = False
+    # SARVAM_API_KEY alone gives the app Sarvam's voice and listening. Real
+    # phone calls also need the values below it.
+    sarvam_api_key: str = ""
+    # Workspace key of the Voice Agents platform; empty = use SARVAM_API_KEY.
+    sarvam_agent_key: str = ""
+    sarvam_org_id: str = ""
+    sarvam_workspace_id: str = ""
+    sarvam_app_id: str = ""
+    sarvam_app_version: int = 1
+    sarvam_connection_id: str = ""
+    sarvam_phone_number: str = ""
+    # Public https address of this backend, for Sarvam's after-call report.
+    public_base_url: str = ""
+    # Secret Sarvam sends when it calls our tools. Tools stay off while empty.
+    voice_tool_token: str = ""
+    # Live calls go ONLY to these numbers (comma-separated), so a wrong or
+    # unverified number in the app can never ring a stranger.
+    voice_allowed_numbers: str = ""
+    voice_max_calls_per_day: int = 3
+    # Calls the farmer starts from the app's simulator, counted separately.
+    voice_max_demo_calls_per_day: int = 20
+    sachet_feed_url: str = "https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml"
+
+    # Telegram bot (app/bot/). Empty = off. Token comes from @BotFather.
+    telegram_bot_token: str = ""
+    # Demo page at /simulator. No login, so keep it off on a public server.
+    simulator_enabled: bool = False
 
     # Groq — the one paid-capable service in this file, but has a free tier.
     # The advisory agent (Phase 4, app/agent/) needs an LLM for every node;

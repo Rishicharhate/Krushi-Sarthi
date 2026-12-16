@@ -3,22 +3,50 @@ agent can see goes through here, one function per data source — matching
 docs/IMPLEMENTATION_PLAN.md §3.3's tool table. The agent never calls a
 connector or the DB directly from a node.
 """
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from sqlalchemy.orm import Session
 
+from app.agronomy import irrigation as irrigation_rules
 from app.agronomy import soil_status, water_balance
 from app.connectors import agmarknet, open_meteo, sentinel, soilgrids
-from app.db.models import DiseaseScan
+from app.db.models import DiseaseScan, FarmObservation
 
 
 async def fetch_weather_and_irrigation(
-    db: Session, lat: float, lon: float, crop: str, days: int = 3
+    db: Session, lat: float, lon: float, crop: str, days: int = 3,
+    farm_id: str | None = None, sowing: date | None = None, soil_type: str | None = None,
 ) -> dict:
     current = await open_meteo.get_current_weather(db, lat, lon)
     et0 = await open_meteo.get_et0(db, lat, lon, days)
     irrigation = water_balance.irrigation_need_mm(et0["et0_mm"], et0["rainfall_mm"], crop)
+    vwc = None
+    try:
+        vwc = (await open_meteo.get_soil_moisture(db, lat, lon) or {}).get("vwc")
+    except Exception:  # noqa: BLE001 — decide() handles a missing estimate
+        pass
+    said = latest_observations(db, farm_id) if farm_id else {}
+    feel, watered = said.get("soil_feel"), said.get("irrigated_on")
+    # "Dry" in the morning, watered at noon: decide() compares days only.
+    if feel and watered and watered.created_at >= feel.created_at and watered.observed_on >= feel.observed_on:
+        feel = None
+    irrigation["advice"] = irrigation_rules.decide(
+        crop, et0["et0_mm"], et0["rainfall_mm"], datetime.now(ZoneInfo("Asia/Kolkata")).date(),
+        sowing=sowing, soil_type=soil_type, vwc=vwc,
+        feel=feel.value if feel else None, feel_on=feel.observed_on if feel else None,
+        irrigated_on=watered.observed_on if watered else None,
+    )
     return {"current": current, "et0": et0, "irrigation": irrigation}
+
+
+def latest_observations(db: Session, farm_id: str) -> dict[str, FarmObservation]:
+    """Newest farmer-reported value of each kind."""
+    rows = (
+        db.query(FarmObservation).filter(FarmObservation.farm_id == farm_id)
+        .order_by(FarmObservation.observed_on, FarmObservation.created_at).all()
+    )
+    return {r.kind: r for r in rows}
 
 
 async def fetch_soil(db: Session, lat: float, lon: float) -> dict:
@@ -55,9 +83,9 @@ async def fetch_ndvi(db: Session, lat: float, lon: float) -> dict | None:
         return None
 
 
-async def fetch_market_prices(db: Session, crop: str, limit: int = 20) -> list[dict]:
+async def fetch_market_prices(db: Session, crop: str) -> list[dict]:
     try:
-        return await agmarknet.get_mandi_prices(db, commodity=crop, limit=limit)
+        return await agmarknet.get_prices_india(db, crop)
     except Exception:  # noqa: BLE001
         return []
 

@@ -133,8 +133,12 @@ final authTokenProvider = FutureProvider<String?>((ref) async {
   final storage = ref.watch(localStorageProvider);
   final cached = storage.getString(AppConstants.keyAuthToken);
   if (cached != null && cached.isNotEmpty) return cached;
+  return _signIn(storage, ref.watch(deviceIdProvider));
+});
 
-  final deviceId = ref.watch(deviceIdProvider);
+/// The same device id always gets the same account back, so signing in again
+/// keeps the farmer's farms and profile.
+Future<String> _signIn(LocalStorage storage, String deviceId) async {
   final bootstrapDio = Dio(BaseOptions(
     baseUrl: ApiConstants.baseUrl,
     connectTimeout: ApiConstants.connectTimeout,
@@ -146,7 +150,7 @@ final authTokenProvider = FutureProvider<String?>((ref) async {
   final token = response.data['token'] as String;
   await storage.setString(AppConstants.keyAuthToken, token);
   return token;
-});
+}
 
 /// API client carrying the current auth token. Awaited (not watched
 /// synchronously) by every real-mode data provider below, so a request never
@@ -155,7 +159,9 @@ final apiClientProvider = FutureProvider<ApiClient>((ref) async {
   final demoMode = ref.watch(demoModeProvider);
   if (demoMode) return ApiClient();
   final token = await ref.watch(authTokenProvider.future);
-  return ApiClient(authToken: token);
+  final storage = ref.watch(localStorageProvider);
+  final deviceId = ref.watch(deviceIdProvider);
+  return ApiClient(authToken: token, renewToken: () => _signIn(storage, deviceId));
 });
 
 /// Manually selected farm id, persisted. Null = fall back to the backend's
@@ -185,8 +191,13 @@ class _SelectedFarmIdNotifier extends StateNotifier<String?> {
 
 /// Farmer profile.
 final farmerProfileProvider = FutureProvider<FarmerProfile>((ref) async {
-  await Future.delayed(const Duration(milliseconds: 500));
-  return MockData.farmerProfile;
+  if (ref.watch(demoModeProvider)) {
+    await Future.delayed(const Duration(milliseconds: 500));
+    return MockData.farmerProfile;
+  }
+  final api = await ref.watch(apiClientProvider.future);
+  final response = await api.get<Map<String, dynamic>>(ApiConstants.profile);
+  return FarmerProfile.fromJson(response.data!);
 });
 
 /// Farms list. Demo mode keeps a mutable in-memory copy of MockData so
@@ -533,14 +544,29 @@ final marketPricesProvider = FutureProvider<List<MarketPrice>>((ref) async {
     ApiConstants.marketPrices,
     queryParameters: {
       if (commodity.isNotEmpty) 'commodity': commodity,
-      if (commodity.isEmpty && farm != null) 'farm_id': farm.id,
-      'limit': 20,
+      if (farm != null) 'farm_id': farm.id,
+      'limit': 60,
     },
     options: Options(receiveTimeout: const Duration(seconds: 60)),
   );
   return (response.data ?? [])
       .map((e) => MarketPrice.fromJson(e as Map<String, dynamic>))
       .toList();
+});
+
+/// Crops the leaf model knows diseases for: the name shown here -> the name
+/// the server uses (backend/app/ml/disease/labels.py).
+const leafCrops = {
+  'Onion': 'Onion', 'Tomato': 'Tomato', 'Cotton': 'Cotton', 'Soybean': 'Soybean', 'Wheat': 'Wheat',
+  'Rice': 'Rice', 'Maize': 'Corn (Maize)', 'Groundnut': 'Groundnut', 'Potato': 'Potato',
+  'Apple': 'Apple', 'Grape': 'Grape', 'Bell Pepper': 'Bell Pepper', 'Squash': 'Squash',
+};
+
+/// The crop of the leaf being scanned; null means "not sure". Starts as the
+/// farm's crop. The answer is much better when the crop is known.
+final leafCropProvider = StateProvider<String?>((ref) {
+  final crop = ref.watch(activeFarmProvider)?.crop.toLowerCase();
+  return leafCrops.keys.where((c) => c.toLowerCase() == crop).firstOrNull;
 });
 
 /// Disease detection state. Real mode posts to the confidence-gated cascade
@@ -586,6 +612,7 @@ class DiseaseDetectionNotifier extends StateNotifier<DiseaseDetectionState> {
       final response = await api.uploadFile<Map<String, dynamic>>(
         ApiConstants.diseaseDetect,
         filePath: imagePath,
+        extraFields: {'crop': ?leafCrops[_ref.read(leafCropProvider)]},
         onSendProgress: (sent, total) {
           if (total > 0) {
             state = state.copyWith(uploadProgress: sent / total);

@@ -40,6 +40,15 @@ HIGH_CONFIDENCE = 0.70
 HIGH_MARGIN = 0.30
 MEDIUM_CONFIDENCE = 0.50
 _TOP_K = 3
+
+# The farmer's crop must get at least this share of the probability, or the leaf
+# is called another plant. Measured on 379 test photos: keeps 97% of the right
+# plants and catches 94% of the wrong ones.
+MIN_CROP_SHARE = 0.10
+
+# Never called certain. Rice: right on only 7 of 17 web photos. Cotton: 63-80% on
+# photo collections it had not seen. See notebooks/disease_field_crops.json.
+_UNPROVEN_CROPS = {"Rice", "Cotton"}
 _MIN_ALTERNATIVE_PROB = 0.05  # don't list near-zero noise as "possible"
 
 
@@ -61,6 +70,7 @@ class CascadeResult:
     certainty: str  # "high" | "medium" | "low"
     caution: str | None = None
     alternatives: list[Alternative] = field(default_factory=list)
+    other_plant: bool = False  # a crop was given, but the leaf looks like another plant
 
 
 def _certainty(top_prob: float, margin: float) -> str:
@@ -71,15 +81,23 @@ def _certainty(top_prob: float, margin: float) -> str:
     return "low"
 
 
-def run_cascade(image: Image.Image) -> CascadeResult:
+def run_cascade(image: Image.Image, crop: str | None = None) -> CascadeResult:
+    """`crop` is a DISEASE_INFO crop name, when the farmer told us what they grow."""
     check_quality(image)  # raises QualityRejected on failure — caller maps to a 422
 
-    predictions = loader.predict(image, top_k=_TOP_K)
+    predictions, share = loader.predict(image, top_k=_TOP_K, crop=crop)
+    result = _answer(predictions)
+    result.other_plant = share < MIN_CROP_SHARE
+    return result
+
+
+def _answer(predictions: list[tuple[str, float]]) -> CascadeResult:
     top_label, top_prob = predictions[0]
     second_prob = predictions[1][1] if len(predictions) > 1 else 0.0
-    certainty = _certainty(top_prob, top_prob - second_prob)
-
     info = DISEASE_INFO.get(top_label, {})
+    certainty = _certainty(top_prob, top_prob - second_prob)
+    if certainty == "high" and info.get("crop") in _UNPROVEN_CROPS:
+        certainty = "medium"
     display_name = info.get("display_name", top_label)
     confidence = round(top_prob * 100, 1)
 

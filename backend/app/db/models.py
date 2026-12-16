@@ -8,9 +8,9 @@ the smallest thing that makes farms/data private-per-install without forcing
 a login UI into scope right now. Swap in real accounts later without touching
 anything downstream of `get_current_user`.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Date, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.database import Base
@@ -131,3 +131,91 @@ class ApiCache(Base):
     cache_key: Mapped[str] = mapped_column(String(255), index=True)
     payload: Mapped[str] = mapped_column(Text)
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+# ── Phone calls (app/voice/) ── New tables only: create_all() cannot add
+# columns to the users/farms tables of an existing database.
+class VoiceProfile(Base):
+    """A farmer's number and permission to be called. No row, no consent or an
+    opt-out all mean we never dial."""
+    __tablename__ = "voice_profiles"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    phone: Mapped[str] = mapped_column(String(20), unique=True, index=True)  # +91XXXXXXXXXX
+    language: Mapped[str] = mapped_column(String(20), default="Marathi")
+    consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    opted_out_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class CallLog(Base):
+    __tablename__ = "call_logs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    farm_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    kind: Mapped[str] = mapped_column(String(30))  # danger, drill, damage_check, claim_reminder, test
+    status: Mapped[str] = mapped_column(String(20))
+    simulated: Mapped[bool] = mapped_column(default=True)
+    # One call per event: the unique key stops repeats, even between workers.
+    dedupe_key: Mapped[str] = mapped_column(String(160), unique=True)
+    message: Mapped[str] = mapped_column(Text)
+    attempt_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
+    result: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON from the webhook
+    follow_up_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class FarmObservation(Base):
+    """What the farmer told us — our stand-in for a soil probe."""
+    __tablename__ = "farm_observations"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    farm_id: Mapped[str] = mapped_column(ForeignKey("farms.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))  # soil_feel, irrigated_on
+    value: Mapped[str] = mapped_column(String(60))
+    observed_on: Mapped[date] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class DamageReport(Base):
+    """Our own reminder record. NOT an insurance claim: the farmer still has to
+    report to 14447 or the Crop Insurance app."""
+    __tablename__ = "damage_reports"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    farm_id: Mapped[str] = mapped_column(ForeignKey("farms.id"), index=True)
+    cause: Mapped[str] = mapped_column(String(60))
+    happened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    docket_number: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+# ── Chats (app/bot/) ── Telegram and the simulator share these tables.
+class BotChat(Base):
+    """One conversation. `id` is "telegram:<chat>", "sim:<uuid>" or "simcall:<call>"."""
+    __tablename__ = "bot_chats"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
+    name: Mapped[str] = mapped_column(String(120), default="")
+    language: Mapped[str] = mapped_column(String(20), default="Marathi")
+    step: Mapped[str] = mapped_column(String(30), default="lang")  # the question we are waiting on
+    draft: Mapped[str] = mapped_column(Text, default="{}")  # JSON: answers not saved to a farm yet
+    alerts_on: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class BotPush(Base):
+    """A message we sent first. The unique key stops repeats."""
+    __tablename__ = "bot_pushes"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    chat_id: Mapped[str] = mapped_column(ForeignKey("bot_chats.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))  # danger, damage_check, claim_reminder
+    dedupe_key: Mapped[str] = mapped_column(String(160), unique=True)
+    payload: Mapped[str] = mapped_column(Text)  # JSON
+    delivered: Mapped[bool] = mapped_column(default=False)
+    follow_up_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

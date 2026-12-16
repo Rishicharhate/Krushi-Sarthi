@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.agronomy import markets
 from app.connectors import agmarknet
 from app.db.database import get_db
 from app.db.models import Farm, User
@@ -25,15 +26,19 @@ async def market_prices(
 ) -> list[MarketPriceOut]:
     """Latest reported mandi prices. With no `commodity` given, defaults to
     the crop on the caller's farm, so the screen shows something relevant
-    without the farmer having to type their own crop in first."""
-    if commodity is None:
-        query = db.query(Farm).filter(Farm.user_id == user.id)
-        farm = query.filter(Farm.id == farm_id).first() if farm_id else \
-            query.filter(Farm.is_active.is_(True)).first()
-        if farm is not None:
-            commodity = farm.crop
+    without the farmer having to type their own crop in first. With a farm
+    location, one row per market, nearest first."""
+    query = db.query(Farm).filter(Farm.user_id == user.id)
+    farm = query.filter(Farm.id == farm_id).first() if farm_id else \
+        query.filter(Farm.is_active.is_(True)).first()
+    if commodity is None and farm is not None:
+        commodity = farm.crop
 
     try:
+        if commodity and farm is not None and farm.latitude is not None and not state and not district:
+            rows = await agmarknet.get_prices_india(db, commodity)
+            near = markets.with_distance(rows, farm.latitude, farm.longitude)
+            return [MarketPriceOut(**r) for r in near[:limit]]
         records = await agmarknet.get_mandi_prices(
             db, commodity=commodity, state=state, district=district, limit=limit
         )

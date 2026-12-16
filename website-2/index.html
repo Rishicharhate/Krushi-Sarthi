@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrushiSarthi</title>
+<meta name="description" content="KrushiSarthi watches the weather, soil, crops and market prices for one farm at a time, and speaks up when something matters.">
+<meta name="theme-color" content="#8f1a22">
+<meta property="og:title" content="KrushiSarthi">
+<meta property="og:description" content="It watches the farm, and speaks up when something matters.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="img/wheel.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#film">Skip to the film</a>
+
+<header class="beam">
+  <a class="brand" href="#top"><img src="img/wheel.svg" alt="" width="34" height="34">KrushiSarthi</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#film">The film</a>
+    <a href="#farm">Seven questions</a>
+    <a href="#proof">Proof</a>
+    <a href="#reach">Ways to reach it</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<div class="stage" aria-hidden="true">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/home-tall.webp">
+    <img src="img/home.webp" alt="" width="1600" height="1000">
+  </picture>
+  <canvas></canvas>
+</div>
+
+<main id="top">
+
+<section class="hero">
+  <h1>KrushiSarthi</h1>
+  <p class="line">It watches the farm, and speaks up when something matters.</p>
+  <p class="go"><a class="play" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch the film</a></p>
+  <p class="or">Or scroll, and the wheel turns</p>
+</section>
+
+<section class="film" id="film">
+  <div class="wrap">
+    <div class="head">
+      <h2>One season, told twice</h2>
+      <p>The same farmer, the same field, the same hail. First on his own. Then with KrushiSarthi. A film with toys, one minute and sixteen seconds long.</p>
+    </div>
+    <div class="screen">
+      <video preload="none" playsinline poster="media/poster.jpg" width="1920" height="1080" aria-label="One season, told twice. A short film about KrushiSarthi.">
+        <source src="media/krushisarthi-film.mp4" type="video/mp4">
+        <p>Your browser cannot play this film here. <a href="media/krushisarthi-film.mp4">Download it</a> instead.</p>
+      </video>
+      <button class="start" type="button"><span class="wheel" aria-hidden="true"></span><span class="disc" aria-hidden="true"></span><span class="label">Play with sound</span></button>
+    </div>
+    <div class="foot-note">
+      <p>The story is made up. The tomato rates in it are real: Agmarknet, 3 December 2026. The phone calls are still being tested.</p>
+      <details>
+        <summary>Read the film instead</summary>
+        <ol>
+          <li>One farm. One season. Told twice.</li>
+          <li>He sows on time. He waters it. He does everything right.</li>
+          <li>Then one morning, spots. One neighbour says this spray. Another says that one. By the time he knows, it has spread.</li>
+          <li>A hail warning went out that night. It never reached him.</li>
+          <li>He had 72 hours to report the damage. Nobody told him.</li>
+          <li>He sold 100 kg for ₹625. That day, Mumbai paid ₹1,500.</li>
+          <li>The wheel runs backwards. Now the same season, with KrushiSarthi.</li>
+          <li>Spots? One photo. It names the disease, and says how sure it is.</li>
+          <li>A satellite checks the field. Under cloud, it says it could not see.</li>
+          <li>No sensor in the soil. It asks him to dig and feel.</li>
+          <li>The phone rings: <span lang="mr">तुमच्या शेताच्या भागासाठी सरकारी इशारा आहे: गारपीट.</span> An official warning for your farm area: hail. The phone rings before the hail. The crop is covered in time.</li>
+          <li>Next morning it calls again. 53 hours left to report.</li>
+          <li>He knows the rates before he loads the cart.</li>
+          <li>Same farm. Same sky. This time, he knew.</li>
+        </ol>
+      </details>
+    </div>
+    <p class="next">Now the same farm, slowly. Seven questions a farmer asks, and where each answer comes from.</p>
+  </div>
+</section>
+
+<section class="farm" id="farm" aria-label="Seven questions a farmer asks">
+
+  <article class="stop" id="leaf" data-steps="3">
+    <div class="say">
+      <h2>“What is wrong with this leaf?”</h2>
+      <div class="steps">
+        <p>Take one photo in the app. First it checks the photo. Too dark, too blurred or too small, and it asks for another.</p>
+        <p>Then it reads the marks. Dark rings like a target, with yellow around them, point to early blight. It has learned 64 kinds of leaf, healthy and sick. It knows onion, soybean, groundnut, wheat and maize best among field crops. Rice and cotton are still weak. It does not know chickpea or sugarcane.</p>
+        <div>
+          <p>Then it says how sure it is. Out of 100 photos, about:</p>
+          <dl class="sure">
+            <div><dt>“Early blight.”</dt><dd><b>70</b> get this. Right 88%.</dd></div>
+            <div><dt>“Likely early blight. Compare the signs before you spray.”</dt><dd><b>13</b> get this. Right 69%.</dd></div>
+            <div><dt>“Possibly. Take another photo, or ask an expert.”</dt><dd><b>16</b> get this. Right 34%.</dd></div>
+          </dl>
+          <p class="small">Measured on 236 field photos it had never seen.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop" id="satellite" data-steps="4">
+    <div class="say">
+      <h2>“How does my field look from above?”</h2>
+      <div class="steps">
+        <p>Sentinel-2, a European satellite, passes every few days, 786 km up. Each square on the board is 10 metres of a real field near Shirpur. Darker green means more living leaf.</p>
+        <p>From 3 August to 1 December it passed 30 times. Cloud hid the field on 15 of them. Those squares turn white. KrushiSarthi says it could not see, and does not fill the gap with a guess.</p>
+        <p>On 15 September the field read 0.92. A month later, 0.25. A fall that fast is what ripening and harvest look like from above.</p>
+        <p>Two edges stayed green. Trees or a hedge, most likely. The satellite cannot say, so KrushiSarthi asks the farmer.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop" id="soil" data-steps="3">
+    <div class="say">
+      <h2>“Does my soil need water?”</h2>
+      <div class="steps">
+        <p>There is no sensor in the soil. A probe in every field costs money, power and repairs.</p>
+        <p>KrushiSarthi starts from a weather estimate. If that says dry, it does not order watering. It asks the farmer to dig four inches and feel.</p>
+        <div class="ask">
+          <p>Tomato, black soil, no rain for three days. Four inches down, how does it feel?</p>
+          <div class="feel" role="group" aria-label="How does the soil feel?">
+            <button type="button" data-k="0">Wet</button><button type="button" data-k="1">Medium</button><button type="button" data-k="2">Dry</button>
+          </div>
+          <p class="answer" aria-live="polite">Pick one.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop light" id="hail" data-steps="3">
+    <div class="say">
+      <h2>“Will the hail reach my farm?”</h2>
+      <div class="steps">
+        <p>Every five minutes KrushiSarthi reads the national disaster warnings. When one comes, it checks if this field lies inside the marked area.</p>
+        <div>
+          <p>It does, so the phone rings.</p>
+          <p class="voice" lang="mr">तुमच्या शेताच्या भागासाठी सरकारी इशारा आहे: गारपीट.</p>
+          <p>An official warning for your farm area: hail.</p>
+        </div>
+        <p>The sheet goes over the crates before the stones come down. These calls are still being tested. In danger, always call 112.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop" id="hours" data-steps="2">
+    <div class="say">
+      <h2>“The hail hit me. What now?”</h2>
+      <div class="steps">
+        <p>Next morning it calls again and asks about the damage. Insurers usually want to hear within 72 hours. About 53 are left.</p>
+        <p>It explains how to report, and reminds the farmer twice. It cannot file the claim. The farmer does that, on 14447.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop" id="market" data-steps="2">
+    <div class="say">
+      <h2>“Where do I sell?”</h2>
+      <div class="steps">
+        <p>On one day, 100 kg of tomato sold for ₹625 in Dharashiv and ₹1,500 in Mumbai.</p>
+        <div>
+          <p>The app shows the lowest, most common and highest rate each mandi reported. So the farmer knows before the cart is loaded.</p>
+          <p class="small">Six of the 27 Maharashtra entries that day. Agmarknet, through data.gov.in, 3 December 2026.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="stop light" id="council" data-steps="8">
+    <div class="say">
+      <h2>“Who is answering me?”</h2>
+      <div class="steps">
+        <p>A question goes round a small village council. Five of them look something up. Only then does one speak.</p>
+        <p><b>Weather</b> reads the forecast and works out if the crop needs water.</p>
+        <p><b>Soil</b> reads the soil map and today’s moisture estimate.</p>
+        <p><b>Leaf</b> looks up the farmer’s recent leaf photos.</p>
+        <p><b>Satellite</b> finds the last clear view of the field.</p>
+        <p><b>Market</b> brings the latest mandi rates.</p>
+        <p><b>The advisor</b> listens to all five and writes one short answer from what they found. Only the advisor uses a language model. The five are plain programs.</p>
+        <p><b>The gatekeeper</b> flags risky words, such as a pesticide dose, and points the farmer to a Krishi Vigyan Kendra expert.</p>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <div class="two">
+      <div class="ask-col">
+        <img class="toy" src="img/crier.webp" alt="A wooden village crier beating a drum" width="640" height="640" loading="lazy">
+        <h2>“Is there a scheme for this?”</h2>
+        <p>Ask in your own words. It matches meaning, so you do not need the scheme’s name. Seven central schemes are loaded today.</p>
+        <ul class="boards">
+          <li><q>How do I know what my soil is missing?</q><b>Soil Health Card</b></li>
+          <li><q>Help to buy drip irrigation</q><b>PM Krishi Sinchayee Yojana</b></li>
+          <li><q>Sell my crop online in another market</q><b>e-NAM</b></li>
+          <li><q>Money every year for small farmers</q><b>PM-KISAN</b></li>
+        </ul>
+        <p class="small">Also crop insurance (PMFBY), Kisan Credit Card and RKVY.</p>
+      </div>
+      <div class="ask-col">
+        <img class="toy" src="img/sow.webp" alt="Toy mango, banana, coconut and cotton plants" width="640" height="640" loading="lazy">
+        <h2>“What should I sow?”</h2>
+        <p>Give it the nitrogen, phosphorus, potassium and pH from a Soil Health Card. It suggests one of 22 crops and one of 7 fertilisers, with runners-up.</p>
+        <p>Take it as a second opinion. Both models learned from small public tables.</p>
+        <p class="small">It knows rice, maize, chickpea, kidney beans, pigeon peas, moth beans, mung bean, black gram, lentil, pomegranate, banana, mango, grapes, watermelon, muskmelon, apple, orange, papaya, coconut, cotton, jute and coffee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <h2>We threw our first model away</h2>
+      <p>It had learned from tidy lab photos. On 215 photos from real fields it got 18.6% right. So we put seven others through the same test.</p>
+    </div>
+    <figure class="abacus">
+      <figcaption>Every bead is one photo in 100. Beads pushed to the left were named correctly.</figcaption>
+      <div class="rods" role="table" aria-label="Share of 215 field photos named correctly, by model"></div>
+      <p class="small">The plantdoctor model is advertised at 99.83%. On these photos it got 31.6%.</p>
+    </figure>
+    <div class="facts">
+      <p><b>72.5% to 78.0%</b>We then retrained the last layer of the one we kept. This is its score on 236 test photos, before and after.</p>
+      <p><b>Numbers get checked</b>On a phone answer, every number must match a fact it just looked up. If one does not, it says it has no reliable answer.</p>
+      <p><b>Not yet proven</b>It has not been through a season with farmers. Until then, treat its advice as a helping hand and ask your local expert.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reach" id="reach">
+  <div class="wrap">
+    <h2>Three ways to reach it</h2>
+    <ul class="doors">
+      <li><img class="toy" src="img/call.webp" alt="A wooden farmer with a phone at the ear" width="640" height="640" loading="lazy">
+        <h3>Phone call</h3><p class="state">Being tested</p><p>Any phone, even one with buttons. Marathi, Hindi or English. It rings for danger, and answers questions about the farm.</p></li>
+      <li><img class="toy" src="img/app.webp" alt="A big wooden phone showing a leaf" width="640" height="640" loading="lazy">
+        <h3>Mobile app</h3><p class="state">Built</p><p>Farms on a map, leaf photos, satellite history, rates, schemes and a chat with the advisor.</p></li>
+      <li><img class="toy" src="img/bird.webp" alt="A wooden bird carrying a letter" width="640" height="640" loading="lazy">
+        <h3>Telegram</h3><p class="state">Coming next</p><p>Send a leaf photo or a location in a chat, and get alerts there.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sources" id="sources">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Where the facts come from</h2>
+        <dl class="list">
+          <div><dt><img src="img/i-weather.webp" alt="" width="240" height="240" loading="lazy">Weather, rain, soil moisture</dt><dd>Open-Meteo. A forecast and a model, not a reading from the field.</dd></div>
+          <div><dt><img src="img/i-soil.webp" alt="" width="240" height="240" loading="lazy">Soil type and pH</dt><dd>SoilGrids, a world map in 250-metre squares.</dd></div>
+          <div><dt><img src="img/i-satellite.webp" alt="" width="240" height="240" loading="lazy">Crop greenness</dt><dd>Sentinel-2, read square by square, with cloud removed.</dd></div>
+          <div><dt><img src="img/i-market.webp" alt="" width="240" height="240" loading="lazy">Market rates</dt><dd>Agmarknet, through data.gov.in.</dd></div>
+          <div><dt><img src="img/i-alert.webp" alt="" width="240" height="240" loading="lazy">Danger alerts</dt><dd>SACHET, the national disaster authority’s feed. Checked every five minutes.</dd></div>
+          <div><dt><img src="img/i-leaf.webp" alt="" width="240" height="240" loading="lazy">Leaf diseases</dt><dd>A vision model trained on PlantDoc field photos.</dd></div>
+          <div><dt><img src="img/i-farmer.webp" alt="" width="240" height="240" loading="lazy">Soil feel, watering, damage</dt><dd>The farmer.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <img class="toy gate" src="img/gate.webp" alt="A wooden gatekeeper with a staff" width="640" height="640" loading="lazy">
+        <h2>What it does not do</h2>
+        <ul class="nots">
+          <li>It does not measure your soil. It estimates, then asks.</li>
+          <li>It does not file insurance claims. The farmer does.</li>
+          <li>It does not set pesticide doses. It sends you to an expert.</li>
+          <li>It does not call anyone who has not agreed to be called.</li>
+        </ul>
+        <h2>How it is built</h2>
+        <p>The app is Flutter. The server is Python with FastAPI. The helpers run on LangGraph. Leaf photos go through PyTorch, crop advice through scikit-learn, and phone voices will come from Sarvam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <p class="deva" lang="mr">कृषीसारथी</p>
+    <p class="mean"><span lang="mr">कृषी</span> is farming. <span lang="mr">सारथी</span> is the one who drives the cart and watches the road.</p>
+    <p>KrushiSarthi is a final year engineering project, 2026.</p>
+    <p>In danger, call 112. To report insured crop damage, call 14447.</p>
+    <p class="small">The toys are made in code, after the painted wooden toys of Sawantwadi. Satellite data: Copernicus Sentinel-2. Lettering: Anek, by Ek Type.</p>
+    <p><a href="#top">Back to the first stop</a></p>
+  </div>
+</footer>
+
+<script src="js/three.min.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/data.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/farm.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

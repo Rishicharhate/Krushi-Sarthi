@@ -115,6 +115,9 @@ and is the thing worth putting in the report.
 - Class labels now come straight from the model's own published `id2label`
   (28 classes, 13 crops) — there is no class-order guessing left anywhere,
   unlike the previous checkpoint whose ordering had to be reverse-engineered.
+- **Update, 16 December 2026:** `retrain.py` now trains 64 classes, including
+  cotton, onion, soybean, rice, wheat and groundnut. The gap below is about the
+  published models. See `backend/notebooks/disease_field_crops.json`.
 - **Coverage gap worth stating in the report:** no public checkpoint tested
   covers rice, wheat, cotton or sugarcane — four of India's biggest crops.
   The model handles tomato, potato, corn, grape, bell pepper, soybean,

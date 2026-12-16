@@ -1,4 +1,5 @@
-"""The 28 classes the disease model predicts, plus a farmer-facing knowledge
+"""The classes the disease model predicts (28 from PlantDoc, below, and the
+field crops in field_crops.py), plus a farmer-facing knowledge
 base per class (crop, plain-language name, description, symptoms, recommendation).
 
 Model: `asafe51/plantdoc-disease-classifier` — a ViT fine-tuned on **PlantDoc**
@@ -12,6 +13,8 @@ in its config, so class names come straight from the model at load time —
 there is no class-order guessing anywhere in this module any more. The keys
 below are that published vocabulary, verbatim.
 """
+
+from app.ml.disease.field_crops import FIELD_CROP_DISEASES, HEALTHY_FIELD_CROPS
 
 # Verbatim from the model's own config.id2label (28 classes, 13 crops).
 PLANT_DISEASE_CLASSES: list[str] = [
@@ -196,3 +199,6 @@ DISEASE_INFO: dict[str, dict[str, str | None]] = {
 }
 
 assert set(DISEASE_INFO.keys()) == set(PLANT_DISEASE_CLASSES)
+
+DISEASE_INFO |= FIELD_CROP_DISEASES
+DISEASE_INFO |= {label: _healthy(crop) for label, crop in HEALTHY_FIELD_CROPS.items()}

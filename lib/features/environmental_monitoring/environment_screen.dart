@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../app/providers.dart';
 import '../../app/theme/app_colors.dart';
 import '../../core/utils/date_formatter.dart';
@@ -16,6 +17,7 @@ class EnvironmentScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final envAsync = ref.watch(environmentDataProvider);
     final alertsAsync = ref.watch(environmentAlertsProvider);
+    final farm = ref.watch(activeFarmProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -44,7 +46,8 @@ class EnvironmentScreen extends ConsumerWidget {
               Text('Environmental Conditions', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text(
-                'Updated ${DateFormatter.timeAgo(env.updatedAt)}',
+                'Forecast estimate for ${farm?.location ?? farm?.name ?? 'your farm'}, not your current location. '
+                'Updated ${DateFormatter.timeAgo(env.updatedAt)}.',
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -52,19 +55,45 @@ class EnvironmentScreen extends ConsumerWidget {
               // ── Condition Cards ──
               Row(
                 children: [
-                  Expanded(child: _EnvCard(icon: '🌡', label: 'Temperature', value: '${env.temperature.toInt()}°C', color: AppColors.chartTemperature)),
+                  Expanded(child: _EnvCard(icon: '🌡', label: 'Temperature', value: '${env.temperature.round()}°C', color: AppColors.chartTemperature)),
                   const SizedBox(width: 12),
-                  Expanded(child: _EnvCard(icon: '💧', label: 'Humidity', value: '${env.humidity.toInt()}%', color: AppColors.chartMoisture)),
+                  Expanded(child: _EnvCard(icon: '💧', label: 'Humidity', value: '${env.humidity.round()}%', color: AppColors.chartMoisture)),
                 ],
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: _EnvCard(icon: '🌧', label: 'Rainfall', value: '${env.rainfall} mm', color: AppColors.skyBlue)),
+                  Expanded(child: _EnvCard(icon: '🌧', label: 'Rain now', value: '${env.rainfall} mm', color: AppColors.skyBlue)),
                   const SizedBox(width: 12),
-                  Expanded(child: _EnvCard(icon: '💨', label: 'Wind Speed', value: '${env.windSpeed.toInt()} km/h', color: AppColors.chartPotassium)),
+                  Expanded(child: _EnvCard(icon: '💨', label: 'Wind Speed', value: '${env.windSpeed.round()} km/h', color: AppColors.chartPotassium)),
                 ],
               ),
+
+              if (env.rainOutlook.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                Text('Rain, next 3 days', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Card(
+                  child: Column(
+                    children: [
+                      for (final d in env.rainOutlook)
+                        ListTile(
+                          leading: Icon(
+                            d.level == 'none' ? Icons.wb_sunny_rounded : Icons.umbrella_rounded,
+                            color: d.level == 'none' ? AppColors.harvestGold : AppColors.skyBlueDark,
+                          ),
+                          title: Text(DateFormat('EEEE, d MMM').format(d.date)),
+                          subtitle: Text(d.words),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Four weather models are compared. "Likely" means most of them agree.',
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ],
 
               const SizedBox(height: 24),
 

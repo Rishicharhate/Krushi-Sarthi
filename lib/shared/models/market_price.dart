@@ -12,6 +12,9 @@ class MarketPrice {
   final double? modalPrice;
   final String? arrivalDate;
 
+  /// Estimated road distance from the farm. Null when unknown.
+  final int? distanceKm;
+
   const MarketPrice({
     this.commodity,
     this.variety,
@@ -22,6 +25,7 @@ class MarketPrice {
     this.maxPrice,
     this.modalPrice,
     this.arrivalDate,
+    this.distanceKm,
   });
 
   factory MarketPrice.fromJson(Map<String, dynamic> json) {
@@ -35,6 +39,7 @@ class MarketPrice {
       maxPrice: (json['max_price'] as num?)?.toDouble(),
       modalPrice: (json['modal_price'] as num?)?.toDouble(),
       arrivalDate: json['arrival_date'] as String?,
+      distanceKm: (json['distance_km'] as num?)?.round(),
     );
   }
 
