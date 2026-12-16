@@ -5,11 +5,12 @@ app/ml/disease/cascade.py). Stages [2] VLM second opinion and [3] paid API
 fallback are not wired up — they need API keys/spend this deployment doesn't
 have configured.
 """
+import asyncio
 import uuid
 from datetime import datetime, timezone
 from io import BytesIO
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from PIL import Image, UnidentifiedImageError
 from sqlalchemy.orm import Session
 
@@ -18,7 +19,7 @@ from app.core.config import get_settings
 from app.db.database import get_db
 from app.db.models import DiseaseFeedback, DiseaseScan, User
 from app.ml.disease import dataset, loader
-from app.ml.disease.cascade import run_cascade
+from app.ml.disease.cascade import CascadeResult, run_cascade
 from app.ml.disease.labels import DISEASE_INFO
 from app.ml.disease.quality import QualityRejected
 from app.schemas import (
@@ -39,13 +40,30 @@ def _image_url(request: Request, filename: str) -> str:
     return f"{str(request.base_url).rstrip('/')}/static/uploads/disease/{filename}"
 
 
+def save_scan(db: Session, user_id: str, image: Image.Image, result: CascadeResult) -> DiseaseScan:
+    """Keeps the photo and its verdict. Used by the app and the bot."""
+    filename = f"{uuid.uuid4().hex}.jpg"
+    image.convert("RGB").save(_UPLOAD_DIR / filename, format="JPEG", quality=85)
+    scan = DiseaseScan(
+        id=str(uuid.uuid4()), user_id=user_id, disease=result.disease, confidence=result.confidence,
+        crop=result.crop, description=result.description, symptoms=result.symptoms,
+        recommendation=result.recommendation, image_path=filename, scanned_at=datetime.now(timezone.utc),
+    )
+    db.add(scan)
+    db.commit()
+    return scan
+
+
 @router.post("/detect", response_model=DiseaseDetectionOut)
 async def detect_disease(
     request: Request,
     file: UploadFile = File(...),
+    crop: str | None = Form(None),  # a crop name from /labels; the answer is far better with it
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> DiseaseDetectionOut:
+    if crop and crop not in {info["crop"] for info in DISEASE_INFO.values()}:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Unknown crop.")
     raw = await file.read()
     if len(raw) > _MAX_UPLOAD_BYTES:
         raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "Image too large (max 10 MB).")
@@ -57,28 +75,17 @@ async def detect_disease(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Not a valid image file.") from exc
 
     try:
-        result = run_cascade(image)
+        result = await asyncio.to_thread(run_cascade, image, crop or None)
     except QualityRejected as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
 
-    filename = f"{uuid.uuid4().hex}.jpg"
-    image.convert("RGB").save(_UPLOAD_DIR / filename, format="JPEG", quality=85)
+    if result.other_plant:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            f"This does not look like a {crop} leaf. Take a close photo of one leaf, or choose another crop.",
+        )
 
-    scanned_at = datetime.now(timezone.utc)
-    scan = DiseaseScan(
-        id=str(uuid.uuid4()),
-        user_id=user.id,
-        disease=result.disease,
-        confidence=result.confidence,
-        crop=result.crop,
-        description=result.description,
-        symptoms=result.symptoms,
-        recommendation=result.recommendation,
-        image_path=filename,
-        scanned_at=scanned_at,
-    )
-    db.add(scan)
-    db.commit()
+    scan = save_scan(db, user.id, image, result)
 
     return DiseaseDetectionOut(
         disease=result.disease,
@@ -87,8 +94,8 @@ async def detect_disease(
         description=result.description,
         symptoms=result.symptoms,
         recommendation=result.recommendation,
-        image_url=_image_url(request, filename),
-        scanned_at=scanned_at,
+        image_url=_image_url(request, scan.image_path),
+        scanned_at=scan.scanned_at,
         certainty=result.certainty,
         caution=result.caution,
         alternatives=[

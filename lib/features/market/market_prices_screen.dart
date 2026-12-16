@@ -16,6 +16,12 @@ class MarketPricesScreen extends ConsumerStatefulWidget {
 
 class _MarketPricesScreenState extends ConsumerState<MarketPricesScreen> {
   final _controller = TextEditingController();
+  bool _nearFirst = true;
+
+  /// Nearest first (as the server sends them), or the best price first.
+  List<MarketPrice> _sorted(List<MarketPrice> prices) => _nearFirst
+      ? prices
+      : ([...prices]..sort((a, b) => (b.modalPrice ?? 0).compareTo(a.modalPrice ?? 0)));
 
   @override
   void initState() {
@@ -67,7 +73,7 @@ class _MarketPricesScreenState extends ConsumerState<MarketPricesScreen> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Showing latest reported prices for $showing',
+                '$showing prices around ${activeFarm?.name ?? 'your farm'}, from the last 3 days',
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
@@ -80,14 +86,30 @@ class _MarketPricesScreenState extends ConsumerState<MarketPricesScreen> {
               isEmpty: (data) => data.isEmpty,
               emptyMessage:
                   'No mandi prices reported for $showing today.\nTry another commodity, or check back tomorrow.',
-              data: (prices) => ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: prices.length + 1,
-                itemBuilder: (context, index) {
-                  if (index == prices.length) return const _SourceNote();
-                  return _PriceCard(price: prices[index]);
-                },
-              ),
+              data: (prices) {
+                final rows = _sorted(prices);
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: rows.length + 2,
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: SegmentedButton<bool>(
+                          segments: const [
+                            ButtonSegment(value: true, label: Text('Nearest'), icon: Icon(Icons.near_me_rounded)),
+                            ButtonSegment(value: false, label: Text('Best price'), icon: Icon(Icons.trending_up_rounded)),
+                          ],
+                          selected: {_nearFirst},
+                          onSelectionChanged: (v) => setState(() => _nearFirst = v.first),
+                        ),
+                      );
+                    }
+                    if (index == rows.length + 1) return const _SourceNote();
+                    return _PriceCard(price: rows[index - 1]);
+                  },
+                );
+              },
             ),
           ),
         ],
@@ -126,6 +148,11 @@ class _PriceCard extends StatelessWidget {
                             .join(' • '),
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        price.distanceKm == null ? 'Distance not known' : 'About ${price.distanceKm} km from your farm',
+                        style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -197,9 +224,9 @@ class _SourceNote extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 24),
       child: Text(
-        'Source: Agmarknet daily mandi prices (data.gov.in). Mandis shown are from '
-        'across India and are not filtered to your state — check travel distance '
-        'before acting on a high price elsewhere.',
+        'Source: Agmarknet (data.gov.in). Distances are road estimates, to the market '
+        'town or its district centre. Transport cost is not included. Call the market '
+        'before you travel. Place data: GeoNames.',
         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
       ),
     );

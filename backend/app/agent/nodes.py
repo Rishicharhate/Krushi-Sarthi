@@ -9,7 +9,10 @@ computes ET0 or NDVI in its head." The safety gate is a deterministic keyword
 check for the same reason — a dosage recommendation shouldn't hinge on
 whether an LLM call happened to flag itself.
 """
+from datetime import date
+
 from app.agent import tools
+from app.agronomy import markets
 from app.agent.llm import get_llm
 from app.agent.state import FarmState
 from app.db.database import SessionLocal
@@ -20,7 +23,10 @@ async def weather_node(state: FarmState) -> dict:
     db = SessionLocal()
     try:
         result = await tools.fetch_weather_and_irrigation(
-            db, farm["latitude"], farm["longitude"], farm["crop"]
+            db, farm["latitude"], farm["longitude"], farm["crop"],
+            farm_id=farm.get("farm_id"),
+            sowing=date.fromisoformat(farm["sowing_date"]) if farm.get("sowing_date") else None,
+            soil_type=farm.get("soil_type"),
         )
     finally:
         db.close()
@@ -42,7 +48,9 @@ async def weather_node(state: FarmState) -> dict:
                 f"Over the next {irrigation['days']} days: crop water use "
                 f"~{irrigation['crop_water_use_mm']}mm (Kc={irrigation['kc_used']} for {farm['crop']}), "
                 f"effective rainfall ~{irrigation['effective_rainfall_mm']}mm "
-                f"-> irrigation need ~{irrigation['irrigation_need_mm']}mm."
+                f"-> irrigation need ~{irrigation['irrigation_need_mm']}mm. "
+                f"Estimated decision: {irrigation['advice']['decision']} — {irrigation['advice']['reason']} "
+                f"(soil water from: {irrigation['advice']['soil_source']})."
             ),
             "source": "FAO-56 water balance (app/agronomy/water_balance.py) on Open-Meteo ET0 + rainfall forecast",
         },
@@ -63,7 +71,7 @@ async def soil_node(state: FarmState) -> dict:
         findings.append({
             "domain": "soil",
             "summary": f"Soil moisture {soil['moisture_pct']:.0f}% ({soil['moisture_status']}).",
-            "source": "Open-Meteo soil moisture (0-1cm)",
+            "source": "Open-Meteo modelled soil moisture (3-27cm), not a sensor",
         })
     if soil.get("ph") is not None:
         findings.append({
@@ -155,26 +163,26 @@ async def market_node(state: FarmState) -> dict:
     if not prices:
         return {"market": None, "findings": []}
 
-    modal = [p["modal_price"] for p in prices if p.get("modal_price") is not None]
-    if not modal:
+    near = markets.with_distance(prices, farm["latitude"], farm["longitude"])
+    first, better = markets.choose(near)
+    if first is None:
         return {"market": prices, "findings": []}
 
-    average = sum(modal) / len(modal)
-    best = max(prices, key=lambda p: p.get("modal_price") or 0)
-    states = sorted({p.get("state") for p in prices if p.get("state")})
+    text = "; ".join(
+        f"{r['market'].strip()} ({r['district']}, {r['state']}), about {r['distance_km']} km by road, "
+        f"Rs {r['modal_price']:.0f}/quintal on {r['arrival_date']}"
+        for r in (first, better) if r
+    )
     return {
-        "market": prices,
+        "market": near[:20],
         "findings": [{
             "domain": "market",
             "summary": (
-                f"{farm['crop']} modal price averages Rs {average:.0f}/quintal across "
-                f"{len(modal)} reporting mandis; highest is Rs {best['modal_price']:.0f} at "
-                f"{best.get('market')}, {best.get('district')}, {best.get('state')} "
-                f"({best.get('arrival_date')}). These mandis span {', '.join(states)} — "
-                f"they are NOT filtered to this farm's own state, so do not treat a "
-                f"high price in a distant state as somewhere this farmer can realistically sell."
+                f"{farm['crop']} prices, nearest reporting market first: {text}. "
+                f"Distances are estimates and transport cost is not included, so a higher price "
+                f"farther away may not earn more."
             ),
-            "source": "Agmarknet daily mandi prices (data.gov.in), nationwide sample",
+            "source": "Agmarknet daily mandi prices (data.gov.in)",
         }],
     }
 
@@ -206,6 +214,11 @@ _WRITER_PROMPT = """You are KrushiSarthi, an agricultural advisor for Indian far
 question directly and honestly, in plain English, using ONLY the facts given below. Cite specific numbers
 from the findings. If the findings don't actually answer the question, say what's missing instead of
 guessing. Keep it under 120 words. End with one concrete recommended action.
+Plain sentences only, no markdown. Never invent or calculate a number, including an amount of water.
+For watering, the "Estimated decision" in the findings is final, even if soil moisture looks good:
+- irrigate: say to water now.
+- wait: say to wait.
+- ask_farmer: do not say yes or no; ask whether the soil 4 inches down is wet, medium or dry.
 
 Farmer's question: {question}
 Crop: {crop}

@@ -12,88 +12,100 @@ Note that several PlantVillage-trained models advertise 99%+ accuracy on
 their model cards and score close to 30% here — those numbers are measured on
 lab photos with plain backgrounds, which is not what a farmer's camera
 produces. Always re-measure on field data before trusting a checkpoint.
+
+On top of it sits our own last layer (backend/disease_head.pt, made by
+retrain.py), which adds cotton, onion, soybean, rice, wheat, groundnut and more
+maize classes to the 28 PlantDoc ones. Without that file the published 28-class
+layer is used.
 """
 import logging
 import threading
+from dataclasses import dataclass
 
 import torch
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModelForImageClassification
 
 from app.core.config import get_settings
+from app.ml.disease.labels import DISEASE_INFO
 
 logger = logging.getLogger(__name__)
 
 _MODEL_REPO = "asafe51/plantdoc-disease-classifier"
 
-# Temperature scaling (Guo et al. 2017). The model is *underconfident*: on the
-# 215 PlantDoc field photos its mean top-1 probability was 0.60 even when it
-# was right, so a correct answer routinely showed as "38%". Dividing the
-# logits by T < 1 sharpens them without changing which class wins (accuracy
-# and the top-3 list are untouched). T was fitted by NLL with 5-fold
-# cross-validation and came out 0.56-0.58 on every fold; expected calibration
-# error dropped from 0.197 to 0.056 and mean confidence on correct answers
-# rose from 0.60 to 0.83. See notebooks/disease_calibration.json.
+# Temperature for the published layer when there is no head file: fitted by NLL
+# on 215 PlantDoc field photos, see notebooks/disease_calibration.json. Our own
+# head brings its own temperature.
 TEMPERATURE = 0.56
 
-_temperature = TEMPERATURE  # replaced by a promoted retrained head's own T
+
+@dataclass
+class _Net:
+    processor: object
+    vit: torch.nn.Module
+    weight: torch.Tensor  # classes x 768
+    bias: torch.Tensor
+    temperature: float
+    labels: list[str]
+    unit: bool  # the head was trained on length-1 features
+
 
 _lock = threading.Lock()
-_model = None
-_processor = None
+_net: _Net | None = None
 
 
-def _load():
-    global _model, _processor
-    if _model is not None:
-        return _processor, _model
+def _load() -> _Net:
+    global _net
+    if _net is not None:
+        return _net
     with _lock:
-        if _model is not None:  # re-check after acquiring the lock
-            return _processor, _model
-        processor = AutoImageProcessor.from_pretrained(_MODEL_REPO)
-        model = AutoModelForImageClassification.from_pretrained(_MODEL_REPO)
-        _apply_retrained_head(model)
-        model.eval()
-        _processor, _model = processor, model
-        return _processor, _model
+        if _net is None:  # re-check after acquiring the lock
+            processor = AutoImageProcessor.from_pretrained(_MODEL_REPO)
+            model = AutoModelForImageClassification.from_pretrained(_MODEL_REPO).eval()
+            names = [model.config.id2label[i] for i in range(model.config.num_labels)]
+            path = get_settings().disease_head_path
+            if path.exists():
+                h = torch.load(path, map_location="cpu")
+                # A head saved before the field crops were added has no label list.
+                _net = _Net(processor, model.vit, h["weight"], h["bias"], float(h["temperature"]), list(h.get("labels", names)), "labels" in h)
+                logger.info("Using disease head %s (%d classes): %s", path, len(_net.labels), h.get("metrics"))
+            else:
+                _net = _Net(processor, model.vit, model.classifier.weight.data, model.classifier.bias.data, TEMPERATURE, names, False)
+        return _net
 
 
-def _apply_retrained_head(model) -> None:
-    """Swap in the classifier head that app/ml/disease/retrain.py promoted,
-    if any. Only the final Linear(768 -> 28) layer is ever retrained; the ViT
-    backbone stays exactly as published."""
-    global _temperature
-    path = get_settings().disease_head_path
-    if not path.exists():
-        return
-    head = torch.load(path, map_location="cpu")
-    model.classifier.weight.data.copy_(head["weight"])
-    model.classifier.bias.data.copy_(head["bias"])
-    _temperature = float(head["temperature"])
-    logger.info("Using retrained disease head %s (%s)", path, head.get("metrics"))
+def views(image: Image.Image) -> list[Image.Image]:
+    """The whole photo and its middle. Averaging both is steadier than either."""
+    image = image.convert("RGB")
+    w, h = image.size
+    m = int(min(w, h) * 0.8)
+    return [image, image.crop(((w - m) // 2, (h - m) // 2, (w + m) // 2, (h + m) // 2))]
 
 
-def embed_and_logits(image: Image.Image) -> tuple[torch.Tensor, torch.Tensor]:
-    """The 768-d feature the classifier head reads, and the raw logits —
-    what retrain.py trains on."""
-    processor, model = _load()
-    inputs = processor(images=image.convert("RGB"), return_tensors="pt")
+def embed(image: Image.Image) -> torch.Tensor:
+    """One 768-number feature per view. This is what retrain.py trains on."""
+    net = _load()
     with torch.no_grad():
-        feat = model.vit(**inputs).last_hidden_state[:, 0]
-        return feat[0], model.classifier(feat)[0]
+        return net.vit(**net.processor(images=views(image), return_tensors="pt")).last_hidden_state[:, 0]
 
 
-def predict(image: Image.Image, top_k: int = 2) -> list[tuple[str, float]]:
-    """Returns up to top_k (class_name, probability 0-1) pairs, sorted
-    descending. Class names come from the model's own published id2label —
-    no class-order assumptions anywhere."""
-    processor, model = _load()
-    inputs = processor(images=image.convert("RGB"), return_tensors="pt")
-    with torch.no_grad():
-        probs = torch.softmax(model(**inputs).logits / _temperature, dim=1)[0]
-    k = min(top_k, probs.shape[0])
-    top = torch.topk(probs, k)
-    return [
-        (model.config.id2label[int(i)], float(p))
-        for p, i in zip(top.values.tolist(), top.indices.tolist())
-    ]
+def predict(image: Image.Image, top_k: int = 2, crop: str | None = None) -> tuple[list[tuple[str, float]], float]:
+    """(up to top_k (class, probability 0-1) pairs, best first; share of the
+    probability that fell on `crop`).
+
+    With a crop, only that crop's classes compete. Telling the model the crop
+    raises web-photo accuracy a lot (see notebooks/disease_field_crops.json).
+    The share lets the caller notice a leaf of some other plant."""
+    net = _load()
+    feats = embed(image)
+    if net.unit:
+        feats = torch.nn.functional.normalize(feats, dim=1)
+    logits = (feats @ net.weight.T + net.bias).mean(0) / net.temperature
+    share = 1.0
+    if crop:
+        mine = torch.tensor([DISEASE_INFO[n]["crop"] == crop for n in net.labels])
+        if mine.any():
+            share = float(torch.softmax(logits, 0)[mine].sum())
+            logits = logits.masked_fill(~mine, float("-inf"))
+    top = torch.topk(torch.softmax(logits, 0), min(top_k, len(net.labels)))
+    return [(net.labels[i], p) for p, i in zip(top.values.tolist(), top.indices.tolist()) if p > 0], share

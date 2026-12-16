@@ -62,6 +62,20 @@ class DiseaseDetectionScreen extends ConsumerWidget {
 
           // ── Capture Buttons ──
           if (state.status == DiseaseDetectionStatus.idle || state.status == DiseaseDetectionStatus.imageSelected) ...[
+            Text('Which crop is this leaf from?', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final crop in [...leafCrops.keys, null])
+                  ChoiceChip(
+                    label: Text(crop ?? 'Not sure'),
+                    selected: ref.watch(leafCropProvider) == crop,
+                    onSelected: (_) => ref.read(leafCropProvider.notifier).state = crop,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(

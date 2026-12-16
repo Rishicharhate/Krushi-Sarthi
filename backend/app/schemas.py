@@ -49,6 +49,13 @@ class FarmOut(BaseModel):
 
 
 # ── Environment ── (mirrors lib/shared/models/environment_data.dart)
+class RainDayOut(BaseModel):
+    date: str  # YYYY-MM-DD
+    level: str
+    mm: float
+    models: int
+
+
 class EnvironmentDataOut(BaseModel):
     temperature: float
     humidity: float
@@ -57,6 +64,8 @@ class EnvironmentDataOut(BaseModel):
     temperature_status: str | None = None
     humidity_status: str | None = None
     updated_at: datetime
+    # Next 3 days, compared across forecast models: none / possible / likely.
+    rain_outlook: list[RainDayOut] = []
 
 
 class EnvironmentHistoryPointOut(BaseModel):
@@ -178,6 +187,8 @@ class MarketPriceOut(BaseModel):
     max_price: float | None = None
     modal_price: float | None = None
     arrival_date: str | None = None
+    # Estimated road distance from the farm; None when the market is not on our map.
+    distance_km: int | None = None
 
 
 # ── Government schemes ── (Phase 5, mirrors

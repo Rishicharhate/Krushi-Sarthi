@@ -1,3 +1,7 @@
+import asyncio
+import logging
+from datetime import datetime, timedelta, timezone
+
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 from fastapi import FastAPI
@@ -7,11 +11,14 @@ from fastapi.staticfiles import StaticFiles
 from app.agent.graph import init_agent, shutdown_agent
 from app.api import (
     advisory, auth, crop, disease, environment, farms, market, notifications,
-    recommend, schemes, soil,
+    recommend, schemes, simulator, soil, voice,
 )
+from app.bot import telegram
 from app.core.config import get_settings
 from app.db.database import init_db
 from app.workers.daily_advisory import run_daily_advisory_for_all_farms
+from app.workers.price_worker import refresh_prices
+from app.workers.voice_worker import poll_alerts, run_follow_ups
 
 settings = get_settings()
 
@@ -49,6 +56,36 @@ async def _shutdown_agent() -> None:
     await shutdown_agent()
 
 
+_bot_task: asyncio.Task | None = None
+
+
+@app.on_event("startup")
+async def _startup_bot() -> None:
+    global _bot_task
+    if settings.telegram_bot_token:
+        _bot_task = asyncio.create_task(telegram.run())
+    if settings.telegram_bot_token or settings.simulator_enabled:
+        asyncio.get_running_loop().run_in_executor(None, _load_models)
+
+
+def _load_models() -> None:
+    """Loads both models in the background, so the first farmer does not wait.
+    The very first run also downloads them (about 450 MB)."""
+    try:
+        from app.ml.disease import loader
+        from app.rag import search
+        loader._load()
+        search._load()
+    except Exception:  # noqa: BLE001 — offline: they are tried again when needed
+        logging.getLogger(__name__).exception("models not loaded yet")
+
+
+@app.on_event("shutdown")
+async def _shutdown_bot() -> None:
+    if _bot_task is not None:
+        _bot_task.cancel()
+
+
 # Phase 5 automation (docs/IMPLEMENTATION_PLAN.md §5) — runs the daily
 # advisory worker for every farm at 05:30 IST. See
 # app/workers/daily_advisory.py and POST /api/notifications/run-daily for a
@@ -64,6 +101,10 @@ def _startup_scheduler() -> None:
         id="daily_advisory",
         replace_existing=True,
     )
+    _scheduler.add_job(poll_alerts, "interval", minutes=5, id="alerts", max_instances=1, replace_existing=True)
+    _scheduler.add_job(run_follow_ups, "interval", minutes=15, id="follow_ups", max_instances=1, replace_existing=True)
+    _scheduler.add_job(refresh_prices, "interval", hours=1, id="prices", max_instances=1, replace_existing=True,
+                       next_run_time=datetime.now(timezone.utc) + timedelta(seconds=10))
     _scheduler.start()
 
 
@@ -88,3 +129,6 @@ app.include_router(schemes.router, prefix=settings.api_v1_prefix)
 app.include_router(notifications.router, prefix=settings.api_v1_prefix)
 app.include_router(crop.router, prefix=settings.api_v1_prefix)
 app.include_router(market.router, prefix=settings.api_v1_prefix)
+app.include_router(voice.router, prefix=settings.api_v1_prefix)
+app.include_router(simulator.page)
+app.include_router(simulator.router, prefix=settings.api_v1_prefix)

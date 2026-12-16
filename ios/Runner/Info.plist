@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To hear your answer during a KrushiSarthi call.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>To understand your answer during a KrushiSarthi call.</string>
 </dict>
 </plist>

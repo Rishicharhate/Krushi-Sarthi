@@ -7,6 +7,8 @@ class FarmerProfile {
   final String? district;
   final String? state;
   final String? avatarUrl;
+  final String language;
+  final bool callsAllowed;
 
   const FarmerProfile({
     this.id,
@@ -16,6 +18,8 @@ class FarmerProfile {
     this.district,
     this.state,
     this.avatarUrl,
+    this.language = 'Marathi',
+    this.callsAllowed = false,
   });
 
   factory FarmerProfile.fromJson(Map<String, dynamic> json) {
@@ -27,6 +31,8 @@ class FarmerProfile {
       district: json['district'] as String?,
       state: json['state'] as String?,
       avatarUrl: json['avatar_url'] as String?,
+      language: json['language'] as String? ?? 'Marathi',
+      callsAllowed: json['calls_allowed'] as bool? ?? false,
     );
   }
 
@@ -38,6 +44,8 @@ class FarmerProfile {
     'district': district,
     'state': state,
     'avatar_url': avatarUrl,
+    'language': language,
+    'calls_allowed': callsAllowed,
   };
 
   FarmerProfile copyWith({
@@ -48,6 +56,8 @@ class FarmerProfile {
     String? district,
     String? state,
     String? avatarUrl,
+    String? language,
+    bool? callsAllowed,
   }) {
     return FarmerProfile(
       id: id ?? this.id,
@@ -57,6 +67,8 @@ class FarmerProfile {
       district: district ?? this.district,
       state: state ?? this.state,
       avatarUrl: avatarUrl ?? this.avatarUrl,
+      language: language ?? this.language,
+      callsAllowed: callsAllowed ?? this.callsAllowed,
     );
   }
 }

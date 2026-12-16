@@ -24,6 +24,7 @@ class FarmContext(TypedDict):
     latitude: float
     longitude: float
     soil_type: str | None
+    sowing_date: str | None  # ISO date
 
 
 class FarmState(TypedDict):

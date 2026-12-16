@@ -20,10 +20,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   static const _pages = [
     _OnboardingPageData(
-      icon: Icons.sensors_rounded,
+      icon: Icons.grass_rounded,
       iconBg: AppColors.earthBrown,
       title: 'Monitor Your Soil',
-      description: 'Track soil conditions using real-time sensor data.',
+      description: 'See soil estimates from weather, satellite and soil-map data.',
     ),
     _OnboardingPageData(
       icon: Icons.satellite_alt_rounded,

@@ -223,6 +223,10 @@ Measured numbers are in `notebooks/disease_calibration.json`.
   layer on PlantDoc's training photos, with balanced classes, raised
   PlantDoc test accuracy from 72.5% to 78.0%. The loader uses this file
   whenever it exists.
+- **Field crops (16 December 2026).** The last layer now has 64 classes, adding
+  cotton, onion, soybean, rice, wheat, groundnut and more maize. `/api/disease/detect`
+  takes an optional `crop`; with it, only that crop's diseases compete. Scores and
+  limits: `notebooks/disease_field_crops.json`.
 - **Tester feedback (testing phase only).** With `FEEDBACK_MODE=true` in a
   local `.env`, the app asks "was this correct?" after every scan. If the
   answer is no, the tester types or picks the real disease. Production

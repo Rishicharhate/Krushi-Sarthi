@@ -85,10 +85,10 @@ class _AddEditFarmScreenState extends ConsumerState<AddEditFarmScreen> {
         SnackBar(content: Text(isEditing ? 'Farm updated' : 'Farm added successfully')),
       );
       Navigator.of(context).pop();
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not save farm: $e')),
+        const SnackBar(content: Text('Could not save the farm. Check your internet and try again.')),
       );
     } finally {
       if (mounted) setState(() => _saving = false);

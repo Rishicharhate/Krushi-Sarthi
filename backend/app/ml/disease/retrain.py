@@ -1,260 +1,197 @@
-"""Human-feedback retraining for the disease model — testing phase only.
+"""Trains the last layer of the disease model, from the saved photo features
+plus photos that testers corrected (FEEDBACK_MODE).
 
 Loop:  tester scans a leaf -> app asks "was this right?" -> if not, tester
-picks the real disease (POST /api/disease/feedback, FEEDBACK_MODE only) ->
-this script retrains -> the new head is promoted ONLY if it measurably helps.
+picks the real disease (POST /api/disease/feedback) -> this script retrains ->
+the new layer is used ONLY if it does not get worse on photos it never saw.
 
-    python -m app.ml.disease.retrain --build-base   # once: PlantDoc features
-    python -m app.ml.disease.retrain                # dry run, prints metrics
+    python -m app.ml.disease.retrain                # dry run, prints scores
     python -m app.ml.disease.retrain --promote      # write disease_head.pt
-    (then restart the API — the loader reads the head once at start-up)
+    (then restart the API: the loader reads the file once at start-up)
+    python -m app.ml.disease.retrain --build D:/leaf_photos   # only to rebuild the features
 
 What it does and why:
-- Only the final Linear(768 -> 28) layer is retrained. The ViT backbone is
-  frozen, so a few hundred tester photos can't wreck what it learned from
-  thousands, and retraining takes seconds on a laptop CPU.
-- Every run starts from the *published* head, never from a previous
-  retrain, with an L2 pull back towards it — the model can't drift over
-  many rounds.
-- Training data = the PlantDoc TRAIN split (so the other classes aren't
-  forgotten) + every tester-labelled photo, up-weighted because it is the
-  target domain (real photos from this app's users).
-- It is NOT reinforcement learning. RLHF trains a reward model to steer an
-  LLM's generated text; a classifier with a known correct answer is just
-  supervised learning on human labels (human-in-the-loop / active learning).
+- Only the last layer (768 numbers -> classes) is trained. The ViT backbone is
+  frozen, so a few thousand photos can't wreck what it already learned, and
+  training takes a minute on a laptop CPU.
+- Every run starts from zero, never from an earlier run, so it can't drift.
+- Each photo counts twice: for "which class of all?" and for "which class of
+  this crop?", because the bot usually knows the crop.
+- It is NOT reinforcement learning. A classifier with a known correct answer is
+  plain supervised learning on human labels (human-in-the-loop).
 
-Choosing and promoting a head:
-  - Tester feedback is only used if, cross-validated on the tester's own
-    photos (each fold scored by a head that never saw it), it beats a head
-    retrained on PlantDoc alone.
-  - Promotion requires PlantDoc TEST top-1 to stay within 1 point of the
-    published model — the test photos are never trained on, so this catches
-    "learned the tester's photos, forgot everything else".
+Photos (see notebooks/data/SOURCES.md):
+- train: the PlantDoc train split + open labelled sets for the field crops.
+- test:  the PlantDoc test split.
+- web:   photos from Flickr/Wikimedia picked by hand. They come from no dataset
+         above, so they are the closest thing to "a random photo from the internet".
+Test and web are never trained on.
 """
 import argparse
-import io
 import json
-import time
-import urllib.parse
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
 import numpy as np
 import torch
 from PIL import Image
+from torch.nn.functional import cross_entropy
 
 from app.core.config import get_settings
 from app.ml.disease import dataset, loader
+from app.ml.disease.labels import DISEASE_INFO
 
-_BASE_PATH = Path(__file__).resolve().parents[3] / "notebooks" / "data" / "plantdoc_features.npz"
-_PLANTDOC = "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/master/"
-_TREE = "https://api.github.com/repos/pratikkayal/PlantDoc-Dataset/git/trees/master?recursive=1"
+_NOTEBOOKS = Path(__file__).resolve().parents[3] / "notebooks"
+_FEATURES = _NOTEBOOKS / "data" / "leaf_features.npz"
 
-FEEDBACK_WEIGHT = 5.0   # one tester photo counts as five PlantDoc photos
-L2_TO_PUBLISHED = 1e-3
-STEPS = 300
-MAX_TEST_DROP = 1.0     # percentage points
+LABELS = list(DISEASE_INFO)
+_ID = {name: i for i, name in enumerate(LABELS)}
+_CROP = np.array([DISEASE_INFO[name]["crop"] for name in LABELS])
+_SAME_CROP = torch.tensor(_CROP[:, None] == _CROP[None, :])
+
+FEEDBACK_WEIGHT = 5.0  # one tester photo counts as five others
+WEIGHT_DECAY = 5e-3
+STEPS = 800
+MAX_TEST_DROP = 1.0  # percentage points
 _FOLDS = 5
-_DUPLICATE_SIM = 0.99   # re-uploads of one photo measured 1.000; distinct photos <= 0.59
+_DUPLICATE_SIM = 0.98
 
 
-# ── Features ─────────────────────────────────────────────────────────────────
-
-def _published_head() -> tuple[torch.Tensor, torch.Tensor]:
-    from transformers import AutoModelForImageClassification
-    m = AutoModelForImageClassification.from_pretrained(loader._MODEL_REPO)
-    return m.classifier.weight.detach().clone(), m.classifier.bias.detach().clone()
-
-
-# One pooled, keep-alive client: opening a fresh TLS connection per photo
-# (8 at a time) had handshakes timing out on a home connection.
-_client = httpx.Client(headers={"User-Agent": "KrushiSarthi/1.0"}, timeout=60,
-                       limits=httpx.Limits(max_connections=3))
-
-
-def _fetch(path: str) -> bytes | None:
-    for attempt in range(4):
-        try:
-            r = _client.get(_PLANTDOC + urllib.parse.quote(path))
-            r.raise_for_status()
-            return r.content
-        except httpx.HTTPError:
-            time.sleep(2 * (attempt + 1))
-    return None
+def build(root: Path) -> None:
+    """root/{train,test,web}/<class name>/*.jpg -> one small feature file."""
+    out = {}
+    for split in ("train", "test", "web"):
+        E, Y = [], []
+        for path in sorted((root / split).glob("*/*.jpg")):
+            with Image.open(path) as image:
+                E.append(loader.embed(image).numpy())
+            Y.append(path.parent.name)
+        out[f"{split}_E"], out[f"{split}_Y"] = np.array(E, np.float16), np.array(Y)
+        print(f"{split}: {len(Y)} photos")
+    np.savez_compressed(_FEATURES, **out)
 
 
-def build_base() -> None:
-    """Stream every PlantDoc photo, keep only its 768-d feature (~7 MB total
-    instead of ~1 GB of images), and save alongside the published head."""
-    tree = _client.get(_TREE).raise_for_status().json()["tree"]
-    model = loader._load()[1]
-    label_to_id = {v: int(k) for k, v in model.config.id2label.items()}
-    out: dict[str, list] = {"train_E": [], "train_Y": [], "test_E": [], "test_Y": []}
-    skipped = 0
-    for split in ("train", "test"):
-        paths = [e["path"] for e in tree
-                 if e["type"] == "blob" and e["path"].startswith(split + "/") and e["path"].count("/") == 2]
-        with ThreadPoolExecutor(3) as pool:
-            for n, (path, data) in enumerate(zip(paths, pool.map(_fetch, paths))):
-                label = path.split("/")[1]
-                if data is None or label not in label_to_id:
-                    skipped += 1
-                    continue
-                try:
-                    image = Image.open(io.BytesIO(data))
-                except OSError:
-                    skipped += 1
-                    continue
-                feat, _ = loader.embed_and_logits(image)
-                out[f"{split}_E"].append(feat.numpy())
-                out[f"{split}_Y"].append(label_to_id[label])
-                if n % 100 == 0:
-                    print(f"{split}: {n}/{len(paths)}", flush=True)
-    W0, b0 = _published_head()
-    _BASE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        _BASE_PATH,
-        **{k: np.array(v, dtype=np.float32 if k.endswith("E") else np.int64) for k, v in out.items()},
-        W0=W0.numpy(), b0=b0.numpy(),
-    )
-    print(f"saved {_BASE_PATH}: {len(out['train_Y'])} train, {len(out['test_Y'])} test, {skipped} skipped")
+def _unit(E: np.ndarray) -> np.ndarray:
+    E = E.astype(np.float32)
+    return E / np.linalg.norm(E, axis=-1, keepdims=True)
 
 
-def _feedback_features() -> tuple[np.ndarray, np.ndarray]:
-    """Features of every photo in the labelled dataset folder (tester
-    feedback, plus anything dropped in by hand — see dataset.py)."""
-    model = loader._load()[1]
-    label_to_id = {v: int(k) for k, v in model.config.id2label.items()}
-    E, Y = [], []
-    skipped = 0
+def _feedback() -> tuple[np.ndarray, np.ndarray]:
+    """Every photo in the labelled dataset folder (tester feedback, plus
+    anything dropped in by hand, see dataset.py)."""
+    E, Y, skipped = [], [], 0
     for path, label in dataset.labelled_images():
         with Image.open(path) as image:
-            feat = loader.embed_and_logits(image)[0].numpy()
-        # Testers re-scan the same photo; a copy on both sides of a CV
-        # split would score the head on a photo it trained on.
-        unit = feat / np.linalg.norm(feat)
-        if any(float(unit @ (e / np.linalg.norm(e))) > _DUPLICATE_SIM for e in E):
+            f = _unit(loader.embed(image).numpy())
+        # Testers re-scan the same photo; a copy on both sides of a split
+        # would score the model on a photo it trained on.
+        if any(float(f[0] @ e[0]) > _DUPLICATE_SIM for e in E):
             skipped += 1
             continue
-        E.append(feat)
-        Y.append(label_to_id[label])
+        E.append(f)
+        Y.append(_ID[label])
     if skipped:
         print(f"skipped {skipped} duplicate photo(s)")
-    return np.array(E, dtype=np.float32).reshape(-1, 768), np.array(Y, dtype=np.int64)
+    return np.array(E, np.float32).reshape(-1, 2, 768), np.array(Y, np.int64)
 
 
-# ── Training / evaluation ────────────────────────────────────────────────────
-
-def train_head(E: np.ndarray, Y: np.ndarray, w: np.ndarray, W0: np.ndarray, b0: np.ndarray):
-    """Weighted, class-balanced cross-entropy, starting from and L2-anchored
-    to the published head."""
-    W0t, b0t = torch.tensor(W0), torch.tensor(b0)
-    W, b = W0t.clone().requires_grad_(), b0t.clone().requires_grad_()
-    X, T, sw = torch.tensor(E), torch.tensor(Y), torch.tensor(w, dtype=torch.float32)
-    counts = torch.bincount(T, minlength=W0.shape[0]).clamp(min=1).float()
-    sw = sw * (counts.mean() / counts)[T]  # rare classes (spider mites: 2 photos) aren't drowned out
-    opt = torch.optim.Adam([W, b], lr=1e-3)
+def fit(E: np.ndarray, Y: np.ndarray, weight: np.ndarray) -> tuple[torch.Tensor, torch.Tensor]:
+    """E: photos x 2 views x 768, length 1. Returns (classes x 768, classes)."""
+    gen = torch.Generator().manual_seed(0)
+    X = torch.tensor(E).reshape(-1, 768)
+    T = torch.tensor(Y).repeat_interleave(2)
+    mean, std = X.mean(0), X.std(0) + 1e-6
+    X = (X - mean) / std
+    counts = torch.bincount(T, minlength=len(LABELS)).clamp(min=1).float()
+    w = torch.tensor(weight, dtype=torch.float32).repeat_interleave(2) / counts.sqrt()[T]  # rare classes aren't drowned out
+    w = w / w.mean()
+    W = torch.zeros(len(LABELS), 768, requires_grad=True)
+    b = torch.zeros(len(LABELS), requires_grad=True)
+    opt = torch.optim.Adam([W, b], lr=2e-3)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS)
     for _ in range(STEPS):
+        i = torch.randint(len(T), (2048,), generator=gen)
+        z = X[i] @ W.T + b
+        within = z.masked_fill(~_SAME_CROP[T[i]], -1e4)
+        loss = ((cross_entropy(z, T[i], reduction="none") + cross_entropy(within, T[i], reduction="none")) * w[i]).mean()
+        loss = loss + WEIGHT_DECAY * (W ** 2).sum()
         opt.zero_grad()
-        loss = (torch.nn.functional.cross_entropy(X @ W.T + b, T, reduction="none") * sw).sum() / sw.sum()
-        loss = loss + L2_TO_PUBLISHED * ((W - W0t) ** 2).sum()
         loss.backward()
         opt.step()
-    return W.detach().numpy(), b.detach().numpy()
+        schedule.step()
+    W, b = W.detach() / std, b.detach()
+    return W, b - W @ mean
 
 
-def _logits(E, W, b):
-    return E @ W.T + b
+def logits(E: np.ndarray, head, crop_of: np.ndarray | None = None) -> torch.Tensor:
+    z = (torch.tensor(E) @ head[0].T + head[1]).mean(1)
+    return z if crop_of is None else z.masked_fill(~_SAME_CROP[torch.tensor(crop_of)], -1e4)
 
 
-def _top1(E, Y, W, b) -> float:
-    return float((_logits(E, W, b).argmax(1) == Y).mean() * 100) if len(Y) else float("nan")
+def top1(E, Y, head, crop_known=False) -> float | None:
+    if not len(Y):
+        return None
+    z = logits(E, head, Y if crop_known else None)
+    return round(float((z.argmax(1).numpy() == Y).mean() * 100), 1)
 
 
-def _fit_temperature(logits: np.ndarray, Y: np.ndarray) -> float:
-    Ts = np.linspace(0.2, 3.0, 141)
-    def nll(T):
-        z = logits / T
-        z = z - z.max(1, keepdims=True)
-        return -(z[np.arange(len(Y)), Y] - np.log(np.exp(z).sum(1))).mean()
-    return float(Ts[np.argmin([nll(T) for T in Ts])])
+def _temperature(z: torch.Tensor, Y: np.ndarray) -> float:
+    grid = np.linspace(0.3, 4.0, 149)
+    return float(grid[np.argmin([float(cross_entropy(z / t, torch.tensor(Y))) for t in grid])])
 
 
 def run(promote: bool) -> dict:
-    if not _BASE_PATH.exists():
-        raise SystemExit(f"{_BASE_PATH} missing — run with --build-base first.")
-    base = np.load(_BASE_PATH)
-    W0, b0 = base["W0"], base["b0"]
-    trE, trY, teE, teY = base["train_E"], base["train_Y"], base["test_E"], base["test_Y"]
-    fbE, fbY = _feedback_features()
-    print(f"PlantDoc train {len(trY)}, test {len(teY)}; tester feedback {len(fbY)}")
+    data = np.load(_FEATURES)
+    part = {s: (_unit(data[f"{s}_E"]), np.array([_ID[y] for y in data[f"{s}_Y"]])) for s in ("train", "test", "web")}
+    (E, Y), (tE, tY), (wE, wY) = part["train"], part["test"], part["web"]
+    fE, fY = _feedback()
+    print(f"train {len(Y)}, PlantDoc test {len(tY)}, web test {len(wY)}, tester feedback {len(fY)}")
 
-    # Candidate A: retrained on PlantDoc TRAIN only. Measured 72.5% -> 78.0%
-    # top-1 on the TEST split with no feedback at all (class balancing is
-    # most of it), so this — not the published head — is the bar to beat.
-    Wp, bp = train_head(trE, trY, np.ones(len(trY)), W0, b0)
-    head, source = (Wp, bp), "plantdoc_train"
+    ones = np.ones(len(Y))
+    head, source = fit(E, Y, ones), "datasets"
+    plain = top1(fE, fY, head)
+    with_feedback = None
+    if len(fY) >= _FOLDS:
+        # Tester photos are used only if they help on tester photos the model has not seen.
+        folds = np.random.default_rng(0).permutation(len(fY)) % _FOLDS
 
-    # Candidate B: + tester feedback. Kept only if, cross-validated on the
-    # tester's own photos, it beats candidate A. In a simulation that used
-    # PlantDoc TEST photos as fake feedback it did NOT (-0.9pt): extra photos
-    # of classes PlantDoc already covers well add nothing. Feedback earns its
-    # place on classes PlantDoc lacks (spider mites: 2 photos) and on this
-    # app's own real-world photos — exactly what this check measures.
-    fb_plain = _top1(fbE, fbY, Wp, bp)
-    fb_cv = float("nan")
-    if len(fbY) >= _FOLDS:
-        folds = np.random.default_rng(0).permutation(len(fbY)) % _FOLDS
+        def add(keep):
+            return fit(np.concatenate([E, fE[keep]]), np.concatenate([Y, fY[keep]]),
+                       np.concatenate([ones, np.full(int(keep.sum()), FEEDBACK_WEIGHT)]))
+
         hits = 0
         for f in range(_FOLDS):
-            keep = folds != f
-            W, b = train_head(np.concatenate([trE, fbE[keep]]), np.concatenate([trY, fbY[keep]]),
-                              np.concatenate([np.ones(len(trY)), np.full(keep.sum(), FEEDBACK_WEIGHT)]), W0, b0)
-            hits += int((_logits(fbE[~keep], W, b).argmax(1) == fbY[~keep]).sum())
-        fb_cv = hits / len(fbY) * 100
-    use_feedback = len(fbY) >= _FOLDS and fb_cv > fb_plain
-    if use_feedback:
-        head = train_head(np.concatenate([trE, fbE]), np.concatenate([trY, fbY]),
-                          np.concatenate([np.ones(len(trY)), np.full(len(fbY), FEEDBACK_WEIGHT)]), W0, b0)
-        source = "plantdoc_train+feedback"
-    W, b = head
+            h = add(folds != f)
+            hits += int((logits(fE[folds == f], h).argmax(1).numpy() == fY[folds == f]).sum())
+        with_feedback = round(hits / len(fY) * 100, 1)
+        if with_feedback > plain:
+            head, source = add(np.ones(len(fY), bool)), "datasets+feedback"
 
-    # Gate on the never-trained-on TEST split.
-    test_before, test_after = _top1(teE, teY, W0, b0), _top1(teE, teY, W, b)
-    temperature = _fit_temperature(_logits(teE, W, b), teY)
-    def _r(x: float) -> float | None:
-        return None if np.isnan(x) else round(x, 1)
-
+    # How sure it should sound is set on photos it never trained on.
+    z = torch.cat([logits(tE, head, tY), logits(wE, head, wY)])
+    temperature = _temperature(z, np.concatenate([tY, wY]))
     metrics = {
-        "source": source,
-        "plantdoc_test_top1_published_vs_new": [round(test_before, 1), round(test_after, 1)],
-        "tester_photos_top1_published": _r(_top1(fbE, fbY, W0, b0)),
-        "tester_photos_top1_plain_retrain": _r(fb_plain),
-        "tester_photos_top1_with_feedback_cv": _r(fb_cv),
-        "n_feedback": int(len(fbY)),
-        "temperature": round(temperature, 2),
+        "source": source, "classes": len(LABELS), "temperature": round(temperature, 2), "n_feedback": len(fY),
+        "plantdoc_test_top1": top1(tE, tY, head), "plantdoc_test_top1_crop_known": top1(tE, tY, head, True),
+        "web_top1": top1(wE, wY, head), "web_top1_crop_known": top1(wE, wY, head, True),
+        "tester_top1_without_feedback": plain, "tester_top1_with_feedback_cv": with_feedback,
     }
-    ok_test = test_after >= test_before - MAX_TEST_DROP
     print(json.dumps(metrics, indent=2))
-    print(f"feedback used: {'YES' if use_feedback else 'no'}"
-          + ("" if len(fbY) >= _FOLDS else f" (need >= {_FOLDS} labelled photos)"))
-    print(f"gate (PlantDoc test top-1 within {MAX_TEST_DROP}pt of published): {'PASS' if ok_test else 'FAIL'}")
 
-    if promote:
-        if not ok_test:
-            print("Not promoted — the current model stays in use.")
-        else:
-            path = get_settings().disease_head_path
-            torch.save({"weight": torch.tensor(W), "bias": torch.tensor(b),
-                        "temperature": temperature, "metrics": metrics}, path)
-            print(f"Promoted -> {path}. Restart the API to use it.")
+    path = get_settings().disease_head_path
+    before = torch.load(path, map_location="cpu").get("metrics", {}).get("plantdoc_test_top1", 0.0) if path.exists() else 0.0
+    ok = metrics["plantdoc_test_top1"] >= before - MAX_TEST_DROP
+    print(f"gate (PlantDoc test within {MAX_TEST_DROP} point of the model in use, {before}): {'PASS' if ok else 'FAIL'}")
+    if promote and ok:
+        torch.save({"weight": head[0], "bias": head[1], "labels": LABELS, "temperature": temperature, "metrics": metrics}, path)
+        print(f"Saved {path}. Restart the API to use it.")
+    elif promote:
+        print("Not saved: the current model stays in use.")
     return metrics
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--build-base", action="store_true")
+    ap.add_argument("--build", type=Path, metavar="FOLDER")
     ap.add_argument("--promote", action="store_true")
     args = ap.parse_args()
-    build_base() if args.build_base else run(args.promote)
+    build(args.build) if args.build else run(args.promote)

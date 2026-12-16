@@ -18,8 +18,9 @@ farmers type into this app — "Soybean" matches 0 records, "Soyabean" matches
 names; every entry in it was verified against the live API rather than
 guessed.
 """
+import asyncio
 import urllib.parse
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -98,6 +99,21 @@ def _parse_date(value: str | None) -> str | None:
         return value
 
 
+async def _fetch(url: str) -> dict[str, Any]:
+    """The service often drops a connection and then answers the next one."""
+    for attempt in range(4):
+        try:
+            async with httpx.AsyncClient(timeout=45.0, headers=_HEADERS) as client:
+                resp = await client.get(url)
+                resp.raise_for_status()
+                return resp.json()
+        except httpx.TransportError:
+            if attempt == 3:
+                raise
+            await asyncio.sleep(0.5 + attempt)
+    raise AssertionError("unreachable")
+
+
 async def get_mandi_prices(
     db: Session,
     commodity: str | None = None,
@@ -110,7 +126,7 @@ async def get_mandi_prices(
     harder just burns the shared API key's rate limit."""
     resolved = normalize_commodity(commodity) if commodity else None
     key = f"agmarknet:{resolved or '*'}:{state or '*'}:{district or '*'}:{limit}"
-    cached = cache_get(db, key, settings.market_cache_ttl)
+    cached = cache_get(db, key, settings.market_near_cache_ttl if limit >= 1000 else settings.market_cache_ttl)
     if cached is not None:
         return cached
 
@@ -129,10 +145,7 @@ async def get_mandi_prices(
 
     url = f"https://api.data.gov.in/resource/{_RESOURCE_ID}?{urllib.parse.urlencode(params)}"
     try:
-        async with httpx.AsyncClient(timeout=45.0, headers=_HEADERS) as client:
-            resp = await client.get(url)
-            resp.raise_for_status()
-            data = resp.json()
+        data = await _fetch(url)
     except httpx.HTTPError:
         # The shared sample API key (see module docstring) gets rate-limited
         # under real traffic — a 429 here is expected, not exceptional. Serve
@@ -162,6 +175,30 @@ async def get_mandi_prices(
     ]
     cache_set(db, key, result)
     return result
+
+
+async def get_prices_india(db: Session, commodity: str) -> list[dict[str, Any]]:
+    """Every market in India that reported this crop, not only one state: the
+    nearest market is often across a border. The source holds today's reports
+    only, and many markets report late or on alternate days, so a market's last
+    price is kept for up to 3 days (its date is always shown)."""
+    key = f"agmarknet-india:{normalize_commodity(commodity)}"
+    fresh = cache_get(db, key, settings.market_near_cache_ttl)
+    if fresh is not None:
+        return fresh
+    old = cache_get_stale(db, key) or []
+    try:
+        rows = await get_mandi_prices(db, commodity=commodity, limit=1000)
+    except httpx.HTTPError:
+        if old:
+            return old
+        raise
+    oldest = (date.today() - timedelta(days=3)).isoformat()
+    place = lambda r: (r["state"], r["district"], r["market"])  # noqa: E731
+    reported = {place(r) for r in rows}
+    merged = rows + [r for r in old if place(r) not in reported and (r["arrival_date"] or "") >= oldest]
+    cache_set(db, key, merged)
+    return merged
 
 
 def _to_float(value: Any) -> float | None:

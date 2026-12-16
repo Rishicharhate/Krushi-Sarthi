@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-16",
+  "what": "Disease model with field crops added. Frozen ViT, new last layer, 64 classes.",
+  "training_photos": 10202,
+  "tests_never_trained_on": {
+    "plantdoc_test": "236 photos",
+    "web": "143 Flickr/Wikimedia photos picked by hand, label = photographer's title",
+    "farmer": "197 DigiGreen photos by farmers, mostly whole plants or fields, not one leaf"
+  },
+  "scores": {
+    "source": "datasets",
+    "classes": 64,
+    "temperature": 1.33,
+    "n_feedback": 8,
+    "plantdoc_test_top1": 78.0,
+    "plantdoc_test_top1_crop_known": 83.9,
+    "web_top1": 61.5,
+    "web_top1_crop_known": 75.5,
+    "tester_top1_without_feedback": 62.5,
+    "tester_top1_with_feedback_cv": 62.5
+  },
+  "web_by_crop_crop_known": {
+    "Corn (Maize)": {
+      "photos": 13,
+      "right": 11,
+      "top3": 13,
+      "high": "10/11",
+      "medium": "1/1",
+      "low": "0/1"
+    },
+    "Cotton": {
+      "photos": 3,
+      "right": 0,
+      "top3": 3,
+      "high": "0/0",
+      "medium": "0/0",
+      "low": "0/3"
+    },
+    "Groundnut": {
+      "photos": 24,
+      "right": 20,
+      "top3": 24,
+      "high": "10/11",
+      "medium": "9/10",
+      "low": "1/3"
+    },
+    "Onion": {
+      "photos": 20,
+      "right": 17,
+      "top3": 19,
+      "high": "15/15",
+      "medium": "0/2",
+      "low": "2/3"
+    },
+    "Rice": {
+      "photos": 17,
+      "right": 7,
+      "top3": 11,
+      "high": "2/4",
+      "medium": "0/3",
+      "low": "5/10"
+    },
+    "Soybean": {
+      "photos": 37,
+      "right": 32,
+      "top3": 35,
+      "high": "28/30",
+      "medium": "1/2",
+      "low": "3/5"
+    },
+    "Wheat": {
+      "photos": 29,
+      "right": 21,
+      "top3": 24,
+      "high": "15/16",
+      "medium": "5/9",
+      "low": "1/4"
+    }
+  },
+  "plantdoc_by_crop_crop_known": {
+    "Apple": {
+      "photos": 29,
+      "right": 27,
+      "top3": 29,
+      "high": "22/23",
+      "medium": "4/4",
+      "low": "1/2"
+    },
+    "Bell Pepper": {
+      "photos": 17,
+      "right": 14,
+      "top3": 17,
+      "high": "13/13",
+      "medium": "1/4",
+      "low": "0/0"
+    },
+    "Blueberry": {
+      "photos": 11,
+      "right": 11,
+      "top3": 11,
+      "high": "11/11",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Cherry": {
+      "photos": 10,
+      "right": 10,
+      "top3": 10,
+      "high": "10/10",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Corn (Maize)": {
+      "photos": 26,
+      "right": 18,
+      "top3": 26,
+      "high": "13/17",
+      "medium": "4/7",
+      "low": "1/2"
+    },
+    "Grape": {
+      "photos": 20,
+      "right": 20,
+      "top3": 20,
+      "high": "19/19",
+      "medium": "1/1",
+      "low": "0/0"
+    },
+    "Peach": {
+      "photos": 9,
+      "right": 9,
+      "top3": 9,
+      "high": "9/9",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Potato": {
+      "photos": 16,
+      "right": 9,
+      "top3": 16,
+      "high": "7/10",
+      "medium": "2/6",
+      "low": "0/0"
+    },
+    "Raspberry": {
+      "photos": 7,
+      "right": 7,
+      "top3": 7,
+      "high": "7/7",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Soybean": {
+      "photos": 8,
+      "right": 8,
+      "top3": 8,
+      "high": "6/6",
+      "medium": "2/2",
+      "low": "0/0"
+    },
+    "Squash": {
+      "photos": 6,
+      "right": 6,
+      "top3": 6,
+      "high": "6/6",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Strawberry": {
+      "photos": 8,
+      "right": 8,
+      "top3": 8,
+      "high": "8/8",
+      "medium": "0/0",
+      "low": "0/0"
+    },
+    "Tomato": {
+      "photos": 69,
+      "right": 51,
+      "top3": 64,
+      "high": "24/26",
+      "medium": "18/24",
+      "low": "9/19"
+    }
+  },
+  "farmer_photos_crop_known": {
+    "percent_right": 50.8,
+    "by_crop": {
+      "Corn (Maize)": "38/61",
+      "Groundnut": "8/16",
+      "Onion": "7/15",
+      "Potato": "15/20",
+      "Rice": "8/24",
+      "Soybean": "1/1",
+      "Tomato": "7/25",
+      "Wheat": "16/35"
+    }
+  },
+  "cotton_on_unseen_collections_percent": [
+    80.3,
+    73.5,
+    62.7
+  ],
+  "through_the_full_app_path_web": {
+    "photos": 136,
+    "refused_as_bad_photo": 7,
+    "high_certainty_right": "71/76"
+  },
+  "not_a_leaf_photos": "63 photos x 3 crops = 189 tries: 5 got a confident answer",
+  "limits": [
+    "The web photos were also looked at when choosing between two image readers and a few settings, so the web score may be slightly kind.",
+    "The temperature was fitted on the same PlantDoc and web photos used for the high/medium/low counts (one number), so those counts may be slightly kind.",
+    "Few web photos per crop: cotton 3, corn 13, rice 17. Treat per-crop scores as rough.",
+    "Photos of a whole plant or field score far worse than one close leaf.",
+    "Rice and cotton are never called certain (cascade._UNPROVEN_CROPS).",
+    "No chickpea or sugarcane data: the bot refuses."
+  ]
+}

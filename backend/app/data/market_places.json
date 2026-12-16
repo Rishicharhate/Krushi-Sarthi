@@ -1,0 +1,3418 @@
+{
+"districts": {
+"Andhra Pradesh|Alluri Sitharama Raju": [
+18.078,
+82.66
+],
+"Andhra Pradesh|Anakapally": [
+17.691,
+83.004
+],
+"Andhra Pradesh|Ananthapuramu": [
+14.678,
+77.608
+],
+"Andhra Pradesh|Annamayya": [
+14.057,
+78.751
+],
+"Andhra Pradesh|Bapatla": [
+15.904,
+80.467
+],
+"Andhra Pradesh|Chittor": [
+13.211,
+79.096
+],
+"Andhra Pradesh|Dr.B.R.A.Konaseema": [
+16.579,
+82.006
+],
+"Andhra Pradesh|East Godavari": [
+17.005,
+81.778
+],
+"Andhra Pradesh|Eluru": [
+16.713,
+81.104
+],
+"Andhra Pradesh|Guntur": [
+16.3,
+80.457
+],
+"Andhra Pradesh|Kakinada": [
+16.96,
+82.238
+],
+"Andhra Pradesh|Krishna": [
+24.114,
+80.871
+],
+"Andhra Pradesh|Kurnool": [
+15.829,
+78.036
+],
+"Andhra Pradesh|Markapuram": [
+15.746,
+77.935
+],
+"Andhra Pradesh|NTR": [
+16.507,
+80.647
+],
+"Andhra Pradesh|Nandyal": [
+15.478,
+78.484
+],
+"Andhra Pradesh|Palnadu": [
+16.235,
+80.049
+],
+"Andhra Pradesh|Parvathipuram Manyam": [
+18.784,
+83.426
+],
+"Andhra Pradesh|Polavaram": [
+17.248,
+81.644
+],
+"Andhra Pradesh|Prakasam": [
+15.504,
+80.045
+],
+"Andhra Pradesh|SPSR Nellore": [
+14.45,
+79.987
+],
+"Andhra Pradesh|Sri Sathya Sai": [
+14.149,
+77.791
+],
+"Andhra Pradesh|Srikakulam": [
+18.299,
+83.898
+],
+"Andhra Pradesh|Tirupathi": [
+15.363,
+79.0
+],
+"Andhra Pradesh|Vijayanagaram": [
+18.117,
+83.411
+],
+"Andhra Pradesh|Visakhapatnam": [
+17.68,
+83.202
+],
+"Andhra Pradesh|West Godavari": [
+16.541,
+81.523
+],
+"Andhra Pradesh|YSR Kadapa": [
+14.48,
+78.823
+],
+"Assam|Darrang": [
+26.633,
+92.8
+],
+"Assam|Hailakandi": [
+24.684,
+92.561
+],
+"Assam|Nagaon": [
+26.35,
+92.667
+],
+"Assam|Sonitpur": [
+26.782,
+92.449
+],
+"Assam|Tinsukia": [
+27.489,
+95.36
+],
+"Bihar|Banka": [
+24.881,
+86.923
+],
+"Bihar|Bhagalpur": [
+25.244,
+86.972
+],
+"Bihar|Bhojpur": [
+25.556,
+84.663
+],
+"Bihar|Buxar": [
+25.575,
+83.98
+],
+"Bihar|East Champaran/ Motihari": [
+27.098,
+84.549
+],
+"Bihar|Kaimur/Bhabhua": [
+25.04,
+83.607
+],
+"Bihar|Rohtas": [
+24.63,
+83.92
+],
+"Bihar|Sheikhpura": [
+25.14,
+85.841
+],
+"Bihar|Supaul": [
+26.115,
+86.595
+],
+"Chandigarh|Chandigarh": [
+30.736,
+76.788
+],
+"Chattisgarh|Dantewada": [
+18.889,
+81.351
+],
+"Chattisgarh|Kabirdham": [
+22.009,
+81.231
+],
+"Chattisgarh|Khairagarh Chhuikhadan Gandai": [
+21.419,
+80.979
+],
+"Chattisgarh|Koriya": [
+23.262,
+82.561
+],
+"Chattisgarh|Raipur": [
+21.233,
+81.633
+],
+"Chattisgarh|Surajpur": [
+23.213,
+82.868
+],
+"Gujarat|Amreli": [
+21.6,
+71.212
+],
+"Gujarat|Anand": [
+22.553,
+72.955
+],
+"Gujarat|Chhota Udaipur": [
+22.304,
+74.016
+],
+"Gujarat|Dahod": [
+22.833,
+74.26
+],
+"Gujarat|Gandhinagar": [
+23.217,
+72.683
+],
+"Gujarat|Gir Somnath": [
+20.908,
+70.368
+],
+"Gujarat|Jamnagar": [
+22.473,
+70.067
+],
+"Gujarat|Junagarh": [
+21.52,
+70.46
+],
+"Gujarat|Mehsana": [
+23.599,
+72.385
+],
+"Gujarat|Morbi": [
+22.817,
+70.838
+],
+"Gujarat|Narmada": [
+21.867,
+73.5
+],
+"Gujarat|Patan": [
+23.851,
+72.13
+],
+"Gujarat|Rajkot": [
+22.292,
+70.793
+],
+"Gujarat|Sabarkantha": [
+23.599,
+72.966
+],
+"Gujarat|Surat": [
+21.196,
+72.83
+],
+"Gujarat|Surendranagar": [
+22.727,
+71.649
+],
+"Gujarat|Valsad": [
+20.61,
+72.934
+],
+"Haryana|Fatehabad": [
+29.515,
+75.456
+],
+"Haryana|Gurgaon": [
+28.46,
+77.026
+],
+"Haryana|Hissar": [
+29.154,
+75.723
+],
+"Haryana|Jhajar": [
+28.606,
+76.656
+],
+"Haryana|Kaithal": [
+29.802,
+76.4
+],
+"Haryana|Karnal": [
+29.692,
+76.984
+],
+"Haryana|Kurukshetra": [
+29.966,
+76.837
+],
+"Haryana|Mahendragarh-Narnaul": [
+28.044,
+76.108
+],
+"Haryana|Mewat": [
+28.103,
+77.001
+],
+"Haryana|Palwal": [
+28.145,
+77.325
+],
+"Haryana|Panchkula": [
+30.695,
+76.85
+],
+"Haryana|Panipat": [
+29.387,
+76.968
+],
+"Haryana|Rewari": [
+28.199,
+76.618
+],
+"Haryana|Rohtak": [
+28.894,
+76.589
+],
+"Haryana|Sirsa": [
+29.535,
+75.029
+],
+"Haryana|Sonipat": [
+28.995,
+77.019
+],
+"Haryana|Yamuna Nagar": [
+30.128,
+77.284
+],
+"Himachal Pradesh|Bilaspur": [
+31.33,
+76.757
+],
+"Himachal Pradesh|Chamba": [
+32.555,
+76.126
+],
+"Himachal Pradesh|Hamirpur": [
+31.684,
+76.525
+],
+"Himachal Pradesh|Kangra": [
+32.091,
+76.263
+],
+"Himachal Pradesh|Mandi": [
+31.712,
+76.933
+],
+"Himachal Pradesh|Solan": [
+30.909,
+77.109
+],
+"Himachal Pradesh|Una": [
+31.465,
+76.269
+],
+"Jammu and Kashmir|Anantnag": [
+33.731,
+75.154
+],
+"Jammu and Kashmir|Kathua": [
+32.369,
+75.525
+],
+"Jammu and Kashmir|Kupwara": [
+34.529,
+74.264
+],
+"Jammu and Kashmir|Rajouri": [
+33.378,
+74.315
+],
+"Jammu and Kashmir|Udhampur": [
+32.924,
+75.136
+],
+"Karnataka|Belagavi": [
+15.852,
+74.504
+],
+"Karnataka|Chamarajanagar": [
+11.923,
+76.939
+],
+"Karnataka|Chikkaballapur": [
+13.435,
+77.728
+],
+"Karnataka|Davangere": [
+14.467,
+75.927
+],
+"Karnataka|Kodagu": [
+13.3,
+77.7
+],
+"Karnataka|Kolar": [
+13.138,
+78.13
+],
+"Karnataka|Koppal": [
+15.345,
+76.155
+],
+"Karnataka|Mysuru": [
+12.298,
+76.639
+],
+"Karnataka|Raichur": [
+16.205,
+77.356
+],
+"Karnataka|Shivamogga": [
+13.932,
+75.568
+],
+"Karnataka|Tumakuru": [
+13.341,
+77.102
+],
+"Karnataka|Uttara Kannada": [
+14.814,
+74.13
+],
+"Karnataka|Vijayanagara": [
+13.711,
+77.87
+],
+"Keralam|Alappuzha": [
+9.49,
+76.326
+],
+"Keralam|Ernakulam": [
+9.967,
+76.29
+],
+"Keralam|Idukki": [
+9.85,
+76.967
+],
+"Keralam|Kannur": [
+11.868,
+75.358
+],
+"Keralam|Kottayam": [
+9.587,
+76.521
+],
+"Keralam|Kozhikode(Calicut)": [
+11.248,
+75.78
+],
+"Keralam|Malappuram": [
+11.042,
+76.082
+],
+"Keralam|Palakad": [
+10.773,
+76.654
+],
+"Keralam|Pathanamthitta": [
+9.267,
+76.783
+],
+"Keralam|Thirssur": [
+10.517,
+76.217
+],
+"Keralam|Thiruvananthapuram": [
+8.486,
+76.949
+],
+"Keralam|Wayanad": [
+11.609,
+76.083
+],
+"Madhya Pradesh|Alirajpur": [
+22.304,
+74.356
+],
+"Madhya Pradesh|Anupur": [
+23.006,
+74.472
+],
+"Madhya Pradesh|Ashoknagar": [
+24.576,
+77.731
+],
+"Madhya Pradesh|Badwani": [
+22.032,
+74.9
+],
+"Madhya Pradesh|Balaghat": [
+21.816,
+80.188
+],
+"Madhya Pradesh|Betul": [
+21.901,
+77.902
+],
+"Madhya Pradesh|Bhind": [
+26.567,
+78.787
+],
+"Madhya Pradesh|Bhopal": [
+23.255,
+77.403
+],
+"Madhya Pradesh|Burhanpur": [
+21.309,
+76.23
+],
+"Madhya Pradesh|Chhindwara": [
+22.057,
+78.94
+],
+"Madhya Pradesh|Damoh": [
+23.833,
+79.442
+],
+"Madhya Pradesh|Dewas": [
+22.966,
+76.055
+],
+"Madhya Pradesh|Dhar": [
+22.594,
+75.298
+],
+"Madhya Pradesh|Dindori": [
+22.941,
+81.08
+],
+"Madhya Pradesh|Guna": [
+24.647,
+77.311
+],
+"Madhya Pradesh|Harda": [
+22.344,
+77.095
+],
+"Madhya Pradesh|Indore": [
+22.718,
+75.833
+],
+"Madhya Pradesh|Jabalpur": [
+23.167,
+79.95
+],
+"Madhya Pradesh|Jhabua": [
+22.768,
+74.591
+],
+"Madhya Pradesh|Katni": [
+23.838,
+80.394
+],
+"Madhya Pradesh|Khandwa": [
+21.824,
+76.351
+],
+"Madhya Pradesh|Khargone": [
+21.823,
+75.614
+],
+"Madhya Pradesh|Mandla": [
+22.599,
+80.371
+],
+"Madhya Pradesh|Mandsaur": [
+24.072,
+75.07
+],
+"Madhya Pradesh|Morena": [
+26.499,
+77.995
+],
+"Madhya Pradesh|Narmadapuram": [
+22.747,
+77.727
+],
+"Madhya Pradesh|Narsinghpur": [
+22.949,
+79.184
+],
+"Madhya Pradesh|Neemuch": [
+26.066,
+76.91
+],
+"Madhya Pradesh|Raisen": [
+23.33,
+77.781
+],
+"Madhya Pradesh|Rajgarh": [
+24.008,
+76.733
+],
+"Madhya Pradesh|Ratlam": [
+23.33,
+75.04
+],
+"Madhya Pradesh|Sagar": [
+23.839,
+78.739
+],
+"Madhya Pradesh|Satna": [
+24.577,
+80.827
+],
+"Madhya Pradesh|Sehore": [
+23.2,
+77.083
+],
+"Madhya Pradesh|Seoni": [
+22.085,
+79.55
+],
+"Madhya Pradesh|Shajapur": [
+23.426,
+76.278
+],
+"Madhya Pradesh|Shehdol": [
+23.294,
+81.362
+],
+"Madhya Pradesh|Sheopur": [
+25.665,
+76.696
+],
+"Madhya Pradesh|Shivpuri": [
+25.424,
+77.662
+],
+"Madhya Pradesh|Ujjain": [
+23.182,
+75.776
+],
+"Madhya Pradesh|Umariya": [
+22.604,
+75.792
+],
+"Madhya Pradesh|Vidisha": [
+23.526,
+77.811
+],
+"Maharashtra|Ahilyanagar": [
+19.095,
+74.738
+],
+"Maharashtra|Ahmednagar": [
+19.095,
+74.738
+],
+"Maharashtra|Akola": [
+20.71,
+76.998
+],
+"Maharashtra|Amarawati": [
+20.933,
+77.75
+],
+"Maharashtra|Amravati": [
+20.933,
+77.75
+],
+"Maharashtra|Aurangabad": [
+19.878,
+75.342
+],
+"Maharashtra|Beed": [
+18.989,
+75.756
+],
+"Maharashtra|Bhandara": [
+21.168,
+79.649
+],
+"Maharashtra|Buldhana": [
+20.529,
+76.185
+],
+"Maharashtra|Chandrapur": [
+19.951,
+79.295
+],
+"Maharashtra|Chattrapati Sambhajinagar": [
+19.878,
+75.342
+],
+"Maharashtra|Dharashiv": [
+18.28,
+76.056
+],
+"Maharashtra|Dharashiv(Usmanabad)": [
+18.28,
+76.056
+],
+"Maharashtra|Dhule": [
+20.901,
+74.777
+],
+"Maharashtra|Gadchiroli": [
+20.181,
+80.005
+],
+"Maharashtra|Gondia": [
+21.46,
+80.192
+],
+"Maharashtra|Gondiya": [
+21.46,
+80.192
+],
+"Maharashtra|Hingoli": [
+19.715,
+77.142
+],
+"Maharashtra|Jalana": [
+19.841,
+75.886
+],
+"Maharashtra|Jalgaon": [
+21.003,
+75.566
+],
+"Maharashtra|Jalna": [
+19.841,
+75.886
+],
+"Maharashtra|Kolhapur": [
+16.696,
+74.232
+],
+"Maharashtra|Latur": [
+18.397,
+76.568
+],
+"Maharashtra|Mumbai": [
+19.073,
+72.883
+],
+"Maharashtra|Nagpur": [
+21.146,
+79.085
+],
+"Maharashtra|Nanded": [
+19.16,
+77.315
+],
+"Maharashtra|Nandurbar": [
+21.367,
+74.241
+],
+"Maharashtra|Nashik": [
+19.997,
+73.791
+],
+"Maharashtra|Osmanabad": [
+18.28,
+76.056
+],
+"Maharashtra|Palghar": [
+19.697,
+72.765
+],
+"Maharashtra|Parbhani": [
+19.269,
+76.771
+],
+"Maharashtra|Pune": [
+18.52,
+73.855
+],
+"Maharashtra|Raigad": [
+18.648,
+72.876
+],
+"Maharashtra|Ratnagiri": [
+16.992,
+73.31
+],
+"Maharashtra|Sangli": [
+16.854,
+74.564
+],
+"Maharashtra|Satara": [
+17.686,
+73.993
+],
+"Maharashtra|Sindhudurg": [
+15.999,
+73.535
+],
+"Maharashtra|Solapur": [
+17.672,
+75.91
+],
+"Maharashtra|Thane": [
+19.197,
+72.964
+],
+"Maharashtra|Vashim": [
+20.111,
+77.133
+],
+"Maharashtra|Wardha": [
+20.739,
+78.598
+],
+"Maharashtra|Washim": [
+20.111,
+77.133
+],
+"Maharashtra|Yavatmal": [
+20.393,
+78.132
+],
+"Manipur|Imphal East": [
+24.808,
+93.944
+],
+"Odisha|Balasore": [
+21.493,
+86.933
+],
+"Odisha|Bargarh": [
+21.333,
+83.619
+],
+"Odisha|Bhadrak": [
+21.054,
+86.516
+],
+"Odisha|Bolangir": [
+20.704,
+83.49
+],
+"Odisha|Boudh": [
+20.838,
+84.326
+],
+"Odisha|Cuttack": [
+20.465,
+85.879
+],
+"Odisha|Dhenkanal": [
+20.657,
+85.597
+],
+"Odisha|Gajapati": [
+18.776,
+84.095
+],
+"Odisha|Kalahandi": [
+20.137,
+85.08
+],
+"Odisha|Kandhamal": [
+20.481,
+84.231
+],
+"Odisha|Kendrapara": [
+20.502,
+86.422
+],
+"Odisha|Mayurbhanja": [
+21.935,
+86.729
+],
+"Odisha|Rayagada": [
+19.171,
+83.414
+],
+"Odisha|Sambalpur": [
+21.465,
+83.976
+],
+"Odisha|Sonepur": [
+20.833,
+83.917
+],
+"Odisha|Sundergarh": [
+22.117,
+84.033
+],
+"Punjab|Amritsar": [
+31.622,
+74.875
+],
+"Punjab|Bhatinda": [
+30.207,
+74.939
+],
+"Punjab|Fazilka": [
+30.402,
+74.028
+],
+"Punjab|Gurdaspur": [
+32.039,
+75.403
+],
+"Punjab|Hoshiarpur": [
+31.537,
+75.913
+],
+"Punjab|Jalandhar": [
+31.326,
+75.579
+],
+"Punjab|Ludhiana": [
+30.912,
+75.854
+],
+"Punjab|Mohali": [
+30.68,
+76.722
+],
+"Punjab|Nawanshahr": [
+31.125,
+76.116
+],
+"Punjab|Pathankot": [
+32.275,
+75.653
+],
+"Punjab|Patiala": [
+30.336,
+76.392
+],
+"Punjab|Ropar (Rupnagar)": [
+30.969,
+76.527
+],
+"Punjab|Sangrur": [
+30.245,
+75.845
+],
+"Punjab|Tarntaran": [
+31.452,
+74.928
+],
+"Rajasthan|Alwar": [
+27.562,
+76.625
+],
+"Rajasthan|Barmer": [
+25.746,
+71.392
+],
+"Rajasthan|Bharatpur": [
+27.217,
+77.49
+],
+"Rajasthan|Bikaner": [
+28.018,
+73.315
+],
+"Rajasthan|Chittorgarh": [
+24.89,
+74.624
+],
+"Rajasthan|Churu": [
+28.304,
+74.967
+],
+"Rajasthan|Dungarpur": [
+23.843,
+73.715
+],
+"Rajasthan|Ganganagar": [
+29.92,
+73.875
+],
+"Rajasthan|Hanumangarh": [
+29.582,
+74.329
+],
+"Rajasthan|Jaipur": [
+26.92,
+75.788
+],
+"Rajasthan|Jaisalmer": [
+26.918,
+70.904
+],
+"Rajasthan|Jalore": [
+25.346,
+72.616
+],
+"Rajasthan|Jhunjhunu": [
+28.126,
+75.398
+],
+"Rajasthan|Kota": [
+25.183,
+75.839
+],
+"Rajasthan|Pali": [
+25.773,
+73.323
+],
+"Rajasthan|Rajsamand": [
+25.071,
+73.88
+],
+"Rajasthan|Sikar": [
+27.612,
+75.14
+],
+"Tamil Nadu|Ariyalur": [
+11.138,
+79.076
+],
+"Tamil Nadu|Chengalpet": [
+12.692,
+79.977
+],
+"Tamil Nadu|Coimbatore": [
+11.006,
+76.966
+],
+"Tamil Nadu|Cuddalore": [
+11.756,
+79.767
+],
+"Tamil Nadu|Dharmapuri": [
+12.128,
+78.158
+],
+"Tamil Nadu|Dindigul": [
+10.369,
+77.98
+],
+"Tamil Nadu|Erode": [
+11.343,
+77.727
+],
+"Tamil Nadu|Kallakurichi": [
+11.734,
+78.959
+],
+"Tamil Nadu|Kancheepuram": [
+12.835,
+79.7
+],
+"Tamil Nadu|Kannyiakumari": [
+8.179,
+77.432
+],
+"Tamil Nadu|Karur": [
+10.958,
+78.081
+],
+"Tamil Nadu|Krishnagiri": [
+12.519,
+78.214
+],
+"Tamil Nadu|Madurai": [
+9.919,
+78.12
+],
+"Tamil Nadu|Mayiladuthurai": [
+11.104,
+79.655
+],
+"Tamil Nadu|Nagapattinam": [
+10.764,
+79.843
+],
+"Tamil Nadu|Namakkal": [
+11.221,
+78.165
+],
+"Tamil Nadu|Perambalur": [
+11.233,
+78.883
+],
+"Tamil Nadu|Pudukkottai": [
+10.381,
+78.821
+],
+"Tamil Nadu|Ramanathapuram": [
+9.372,
+78.831
+],
+"Tamil Nadu|Ranipet": [
+12.925,
+79.333
+],
+"Tamil Nadu|Salem": [
+11.654,
+78.155
+],
+"Tamil Nadu|Sivagangai": [
+9.847,
+78.484
+],
+"Tamil Nadu|Thanjavur": [
+10.785,
+79.139
+],
+"Tamil Nadu|The Nilgiris": [
+11.413,
+76.695
+],
+"Tamil Nadu|Theni": [
+10.011,
+77.478
+],
+"Tamil Nadu|Thenkasi": [
+8.96,
+77.315
+],
+"Tamil Nadu|Thiruchirappalli": [
+10.816,
+78.697
+],
+"Tamil Nadu|Thirupathur": [
+12.492,
+78.568
+],
+"Tamil Nadu|Thiruppur": [
+11.115,
+77.355
+],
+"Tamil Nadu|Thiruvallur": [
+13.144,
+79.909
+],
+"Tamil Nadu|Thiruvannamalai": [
+12.227,
+79.075
+],
+"Tamil Nadu|Thoothukudi": [
+8.767,
+78.134
+],
+"Tamil Nadu|Tirunelveli": [
+8.727,
+77.684
+],
+"Tamil Nadu|Tiruvarur": [
+10.773,
+79.637
+],
+"Tamil Nadu|Vellore": [
+12.918,
+79.133
+],
+"Tamil Nadu|Villupuram": [
+11.94,
+79.492
+],
+"Tamil Nadu|Virudhunagar": [
+9.585,
+77.958
+],
+"Telangana|Adilabad": [
+19.672,
+78.536
+],
+"Telangana|Asifabad": [
+19.359,
+79.284
+],
+"Telangana|Bhadradri Kothagudem": [
+17.551,
+80.618
+],
+"Telangana|Hyderabad": [
+17.384,
+78.456
+],
+"Telangana|Jagtial": [
+18.795,
+78.917
+],
+"Telangana|Jogulamba Gadwal": [
+16.235,
+77.796
+],
+"Telangana|Karimnagar": [
+18.439,
+79.129
+],
+"Telangana|Khammam": [
+17.248,
+80.144
+],
+"Telangana|Mahbubnagar": [
+16.744,
+77.986
+],
+"Telangana|Mancherial": [
+18.871,
+79.429
+],
+"Telangana|Medak": [
+18.045,
+78.261
+],
+"Telangana|Nagarkurnool": [
+16.482,
+78.325
+],
+"Telangana|Nalgonda": [
+17.054,
+79.267
+],
+"Telangana|Nirmal": [
+19.097,
+78.344
+],
+"Telangana|Peddapalli": [
+18.614,
+79.374
+],
+"Telangana|Rajanna Siricilla": [
+18.389,
+78.81
+],
+"Telangana|Ranga Reddy": [
+17.338,
+77.904
+],
+"Telangana|Siddipet": [
+18.105,
+78.849
+],
+"Telangana|Suryapet": [
+17.141,
+79.62
+],
+"Telangana|Warangal": [
+18.0,
+79.583
+],
+"Tripura|Dhalai": [
+23.936,
+91.854
+],
+"Tripura|North Tripura": [
+24.367,
+92.167
+],
+"Tripura|South Tripura": [
+23.252,
+91.454
+],
+"Uttar Pradesh|Agra": [
+27.183,
+78.017
+],
+"Uttar Pradesh|Aligarh": [
+27.881,
+78.075
+],
+"Uttar Pradesh|Ambedkarnagar": [
+26.43,
+82.534
+],
+"Uttar Pradesh|Amethi": [
+26.157,
+81.805
+],
+"Uttar Pradesh|Amroha": [
+28.903,
+78.47
+],
+"Uttar Pradesh|Auraiya": [
+26.465,
+79.509
+],
+"Uttar Pradesh|Ayodhya": [
+26.799,
+82.205
+],
+"Uttar Pradesh|Azamgarh": [
+26.068,
+83.184
+],
+"Uttar Pradesh|Badaun": [
+28.832,
+78.444
+],
+"Uttar Pradesh|Bahraich": [
+27.574,
+81.595
+],
+"Uttar Pradesh|Balrampur": [
+27.429,
+82.185
+],
+"Uttar Pradesh|Banda": [
+25.478,
+80.335
+],
+"Uttar Pradesh|Barabanki": [
+26.924,
+81.179
+],
+"Uttar Pradesh|Bareilly": [
+28.367,
+79.432
+],
+"Uttar Pradesh|Basti": [
+26.788,
+82.716
+],
+"Uttar Pradesh|Bhadohi(Sant Ravi Nagar)": [
+25.395,
+82.57
+],
+"Uttar Pradesh|Bijnor": [
+29.373,
+78.136
+],
+"Uttar Pradesh|Bulandshahar": [
+28.404,
+77.858
+],
+"Uttar Pradesh|Chandauli": [
+25.258,
+83.268
+],
+"Uttar Pradesh|Chitrakut": [
+25.215,
+80.916
+],
+"Uttar Pradesh|Deoria": [
+26.502,
+83.779
+],
+"Uttar Pradesh|Etawah": [
+26.776,
+79.021
+],
+"Uttar Pradesh|Farukhabad": [
+27.391,
+79.579
+],
+"Uttar Pradesh|Fatehpur": [
+25.928,
+80.813
+],
+"Uttar Pradesh|Firozabad": [
+27.151,
+78.398
+],
+"Uttar Pradesh|Ghaziabad": [
+28.665,
+77.439
+],
+"Uttar Pradesh|Ghazipur": [
+25.583,
+83.585
+],
+"Uttar Pradesh|Gonda": [
+27.831,
+77.879
+],
+"Uttar Pradesh|Hamirpur": [
+25.955,
+80.148
+],
+"Uttar Pradesh|Hardoi": [
+27.395,
+80.132
+],
+"Uttar Pradesh|Hathras": [
+27.596,
+78.052
+],
+"Uttar Pradesh|Jalaun (Orai)": [
+26.145,
+79.337
+],
+"Uttar Pradesh|Jaunpur": [
+25.754,
+82.687
+],
+"Uttar Pradesh|Jhansi": [
+25.459,
+78.58
+],
+"Uttar Pradesh|Kannuj": [
+27.055,
+79.919
+],
+"Uttar Pradesh|Kanpur": [
+26.465,
+80.35
+],
+"Uttar Pradesh|Khiri (Lakhimpur)": [
+25.031,
+81.828
+],
+"Uttar Pradesh|Lucknow": [
+26.839,
+80.923
+],
+"Uttar Pradesh|Maharajganj": [
+26.381,
+81.274
+],
+"Uttar Pradesh|Mahoba": [
+25.291,
+79.875
+],
+"Uttar Pradesh|Mainpuri": [
+27.229,
+79.029
+],
+"Uttar Pradesh|Mathura": [
+27.503,
+77.672
+],
+"Uttar Pradesh|Mirzapur": [
+25.145,
+82.565
+],
+"Uttar Pradesh|Muzaffarnagar": [
+29.471,
+77.703
+],
+"Uttar Pradesh|Pratapgarh": [
+25.921,
+81.996
+],
+"Uttar Pradesh|Prayagraj": [
+25.445,
+81.843
+],
+"Uttar Pradesh|Raebarelli": [
+26.231,
+81.233
+],
+"Uttar Pradesh|Rampur": [
+28.81,
+79.027
+],
+"Uttar Pradesh|Saharanpur": [
+29.968,
+77.545
+],
+"Uttar Pradesh|Sambhal": [
+28.585,
+78.57
+],
+"Uttar Pradesh|Sant Kabir Nagar": [
+26.773,
+83.072
+],
+"Uttar Pradesh|Shahjahanpur": [
+27.882,
+79.909
+],
+"Uttar Pradesh|Shamli": [
+29.45,
+77.31
+],
+"Uttar Pradesh|Shravasti": [
+27.502,
+82.027
+],
+"Uttar Pradesh|Siddharth Nagar": [
+27.302,
+83.096
+],
+"Uttar Pradesh|Sitapur": [
+27.562,
+80.683
+],
+"Uttar Pradesh|Sonbhadra": [
+24.689,
+83.068
+],
+"Uttar Pradesh|Unnao": [
+26.547,
+80.488
+],
+"Uttar Pradesh|Varanasi": [
+25.317,
+83.01
+],
+"Uttarakhand|Dehradoon": [
+30.324,
+78.034
+],
+"Uttarakhand|Garhwal (Pauri)": [
+29.262,
+79.185
+],
+"Uttarakhand|Haridwar": [
+29.948,
+78.16
+],
+"Uttarakhand|Nanital": [
+29.397,
+79.447
+],
+"Uttarakhand|Udhamsinghnagar": [
+28.98,
+79.4
+],
+"West Bengal|Dakshin Dinajpur": [
+25.221,
+88.777
+],
+"West Bengal|Jhargram": [
+22.454,
+86.995
+],
+"West Bengal|Medinipur(W)": [
+22.421,
+87.323
+],
+"West Bengal|Murshidabad": [
+24.184,
+88.272
+],
+"West Bengal|Puruliya": [
+23.331,
+86.363
+],
+"West Bengal|Sounth 24 Parganas": [
+22.365,
+88.433
+]
+},
+"markets": {
+"Andhra Pradesh|Anakapally|Chodavaram APMC": [
+17.829,
+82.935
+],
+"Andhra Pradesh|Anakapally|Madugula APMC": [
+17.916,
+82.816
+],
+"Andhra Pradesh|Anakapally|Narsipatnam APMC": [
+17.667,
+82.612
+],
+"Andhra Pradesh|Anakapally|Payakaraopeta APMC": [
+17.368,
+82.568
+],
+"Andhra Pradesh|Anakapally|Yellamanchili APMC": [
+17.549,
+82.857
+],
+"Andhra Pradesh|Ananthapuramu|Anantapur APMC": [
+14.678,
+77.608
+],
+"Andhra Pradesh|Ananthapuramu|Guntakal APMC": [
+15.171,
+77.362
+],
+"Andhra Pradesh|Ananthapuramu|Kalyandurg APMC": [
+14.545,
+77.106
+],
+"Andhra Pradesh|Ananthapuramu|RAYADURG APMC": [
+14.7,
+76.852
+],
+"Andhra Pradesh|Annamayya|Piler APMC": [
+13.656,
+78.939
+],
+"Andhra Pradesh|Bapatla|Bapatla APMC": [
+15.904,
+80.467
+],
+"Andhra Pradesh|Bapatla|Chirala APMC": [
+15.824,
+80.352
+],
+"Andhra Pradesh|Chittor|Chittoor APMC": [
+13.211,
+79.096
+],
+"Andhra Pradesh|Dr.B.R.A.Konaseema|Amalapuram APMC": [
+16.579,
+82.006
+],
+"Andhra Pradesh|Dr.B.R.A.Konaseema|Ramachandrapuram APMC": [
+16.836,
+82.029
+],
+"Andhra Pradesh|Dr.B.R.A.Konaseema|Razole APMC": [
+16.476,
+81.839
+],
+"Andhra Pradesh|East Godavari|Kovvur APMC": [
+17.016,
+81.729
+],
+"Andhra Pradesh|East Godavari|Mandapeta APMC": [
+16.863,
+81.929
+],
+"Andhra Pradesh|East Godavari|Rajahmundry APMC": [
+17.005,
+81.778
+],
+"Andhra Pradesh|Eluru|Eluru APMC": [
+16.713,
+81.104
+],
+"Andhra Pradesh|Eluru|Nuzvid APMC": [
+16.789,
+80.846
+],
+"Andhra Pradesh|Eluru|Polavaram APMC": [
+17.248,
+81.644
+],
+"Andhra Pradesh|Guntur|Mangalagiri APMC": [
+16.431,
+80.568
+],
+"Andhra Pradesh|Guntur|Phirangipuram APMC": [
+16.291,
+80.262
+],
+"Andhra Pradesh|Guntur|Ponnur APMC": [
+16.071,
+80.549
+],
+"Andhra Pradesh|Kakinada|Peddapuram APMC": [
+17.077,
+82.138
+],
+"Andhra Pradesh|Kakinada|Pithapuram APMC": [
+17.117,
+82.253
+],
+"Andhra Pradesh|Kakinada|Samalkot APMC": [
+17.057,
+82.176
+],
+"Andhra Pradesh|Kakinada|Tuni APMC": [
+17.359,
+82.546
+],
+"Andhra Pradesh|NTR|Nandigama APMC": [
+16.772,
+80.286
+],
+"Andhra Pradesh|NTR|Vijayawada APMC": [
+16.507,
+80.647
+],
+"Andhra Pradesh|Nandyal|Atmakur (Nandyal District) APMC": [
+15.881,
+78.587
+],
+"Andhra Pradesh|Nandyal|Dhone APMC": [
+15.395,
+77.871
+],
+"Andhra Pradesh|Nandyal|Nandikotkur APMC": [
+15.857,
+78.266
+],
+"Andhra Pradesh|Nandyal|Nandyal APMC": [
+15.478,
+78.484
+],
+"Andhra Pradesh|Palnadu|Narasaraopet APMC": [
+16.235,
+80.049
+],
+"Andhra Pradesh|Parvathipuram Manyam|Palakonda APMC": [
+18.604,
+83.756
+],
+"Andhra Pradesh|Prakasam|Addanki APMC": [
+15.811,
+79.973
+],
+"Andhra Pradesh|Prakasam|Darsi APMC": [
+15.77,
+79.679
+],
+"Andhra Pradesh|Prakasam|Kandukur APMC": [
+15.215,
+79.904
+],
+"Andhra Pradesh|Prakasam|Ongole APMC": [
+15.504,
+80.045
+],
+"Andhra Pradesh|SPSR Nellore|Gudur APMC": [
+14.151,
+79.852
+],
+"Andhra Pradesh|SPSR Nellore|Kavali APMC": [
+14.916,
+79.994
+],
+"Andhra Pradesh|SPSR Nellore|Kovur APMC": [
+14.501,
+79.985
+],
+"Andhra Pradesh|SPSR Nellore|Nellore APMC": [
+14.45,
+79.987
+],
+"Andhra Pradesh|Sri Sathya Sai|Dharmavaram APMC": [
+14.414,
+77.72
+],
+"Andhra Pradesh|Sri Sathya Sai|Gorantla  APMC": [
+13.984,
+77.772
+],
+"Andhra Pradesh|Sri Sathya Sai|Kadiri APMC": [
+14.112,
+78.16
+],
+"Andhra Pradesh|Sri Sathya Sai|Penukonda APMC": [
+14.083,
+77.595
+],
+"Andhra Pradesh|Sri Sathya Sai|Puttaparthi  APMC": [
+14.165,
+77.812
+],
+"Andhra Pradesh|Srikakulam|Hiramandalam APMC": [
+18.671,
+83.951
+],
+"Andhra Pradesh|Srikakulam|Narasannapet APMC": [
+18.414,
+84.045
+],
+"Andhra Pradesh|Srikakulam|Palasa APMC": [
+18.773,
+84.41
+],
+"Andhra Pradesh|Srikakulam|Ponduru APMC": [
+18.35,
+83.756
+],
+"Andhra Pradesh|Srikakulam|Srikakulam APMC": [
+18.299,
+83.898
+],
+"Andhra Pradesh|Vijayanagaram|Bobbili APMC": [
+18.574,
+83.359
+],
+"Andhra Pradesh|Vijayanagaram|Kothavalasa APMC": [
+17.89,
+83.191
+],
+"Andhra Pradesh|Visakhapatnam|Bhimunipatnam APMC": [
+17.89,
+83.452
+],
+"Andhra Pradesh|Visakhapatnam|Visakhapatnam APMC": [
+17.68,
+83.202
+],
+"Andhra Pradesh|West Godavari|Penugonda APMC": [
+16.654,
+81.746
+],
+"Andhra Pradesh|West Godavari|Tadepalligudem APMC": [
+16.815,
+81.527
+],
+"Andhra Pradesh|West Godavari|Tanuku APMC": [
+16.754,
+81.681
+],
+"Andhra Pradesh|YSR Kadapa|Badvel APMC": [
+14.745,
+79.063
+],
+"Andhra Pradesh|YSR Kadapa|Jammalamadugu APMC": [
+14.847,
+78.383
+],
+"Andhra Pradesh|YSR Kadapa|Kamalapuram APMC": [
+14.598,
+78.669
+],
+"Andhra Pradesh|YSR Kadapa|Proddatur APMC": [
+14.75,
+78.548
+],
+"Andhra Pradesh|YSR Kadapa|Yerraguntla APMC": [
+14.639,
+78.54
+],
+"Assam|Sonitpur|Dhekiajuli APMC": [
+26.704,
+92.478
+],
+"Assam|Tinsukia|Tinsukia Market": [
+27.489,
+95.36
+],
+"Bihar|Banka|Amarpur APMC": [
+25.04,
+86.902
+],
+"Bihar|East Champaran/ Motihari|Raxaul APMC": [
+26.98,
+84.851
+],
+"Bihar|Sheikhpura|Barbigha APMC": [
+25.217,
+85.733
+],
+"Bihar|Supaul|Birpur APMC": [
+26.508,
+87.012
+],
+"Bihar|Supaul|Supaul APMC": [
+26.115,
+86.595
+],
+"Chandigarh|Chandigarh|Chandigarh (Grain/F&V) APMC": [
+30.736,
+76.788
+],
+"Chattisgarh|Dantewada|Gidam APMC": [
+18.974,
+81.399
+],
+"Chattisgarh|Kabirdham|Kawardha APMC": [
+22.009,
+81.231
+],
+"Chattisgarh|Koriya|Baikunthpur APMC": [
+23.262,
+82.561
+],
+"Chattisgarh|Raipur|Abhanpur APMC": [
+21.053,
+81.741
+],
+"Chattisgarh|Surajpur|Pratappur APMC": [
+23.485,
+83.21
+],
+"Chattisgarh|Surajpur|Surajpur APMC": [
+23.213,
+82.868
+],
+"Gujarat|Amreli|APMC Bagasara": [
+21.487,
+70.955
+],
+"Gujarat|Amreli|Babra APMC": [
+21.846,
+71.305
+],
+"Gujarat|Amreli|Damnagar APMC": [
+21.692,
+71.517
+],
+"Gujarat|Anand|Khambhat(Veg Yard Khambhat) APMC": [
+22.317,
+72.619
+],
+"Gujarat|Dahod|Limkheda APMC": [
+22.835,
+73.992
+],
+"Gujarat|Gandhinagar|Kalol APMC": [
+23.247,
+72.495
+],
+"Gujarat|Gandhinagar|Kalol(Veg,Market,Kalol) APMC": [
+23.247,
+72.495
+],
+"Gujarat|Gir Somnath|Veraval APMC": [
+20.908,
+70.368
+],
+"Gujarat|Jamnagar|Dhrol APMC": [
+22.567,
+70.418
+],
+"Gujarat|Mehsana|Mehsana(Jornang) APMC": [
+23.599,
+72.385
+],
+"Gujarat|Mehsana|Visnagar APMC": [
+23.699,
+72.552
+],
+"Gujarat|Morbi|Vankaner APMC": [
+22.612,
+70.944
+],
+"Gujarat|Narmada|Rajpipla APMC": [
+21.867,
+73.5
+],
+"Gujarat|Rajkot|Dhoraji APMC": [
+21.734,
+70.45
+],
+"Gujarat|Rajkot|JASDAN APMC": [
+22.037,
+71.208
+],
+"Gujarat|Rajkot|Jasdan(Vichhiya) APMC": [
+22.037,
+71.208
+],
+"Gujarat|Rajkot|Rajkot APMC": [
+22.292,
+70.793
+],
+"Gujarat|Rajkot|Rajkot(Veg.Sub Yard) APMC": [
+22.292,
+70.793
+],
+"Gujarat|Rajkot|Upleta APMC": [
+21.74,
+70.283
+],
+"Gujarat|Sabarkantha|Himatnagar(Veg.Market Himatnagar) APMC": [
+23.599,
+72.966
+],
+"Gujarat|Sabarkantha|Modasa APMC": [
+23.463,
+73.299
+],
+"Gujarat|Sabarkantha|Modasa(Tintoi) APMC": [
+23.463,
+73.299
+],
+"Gujarat|Surat|Bardoli(Kadod) APMC": [
+21.123,
+73.112
+],
+"Haryana|Fatehabad|Fatehabad APMC": [
+29.515,
+75.456
+],
+"Haryana|Hissar|Hansi APMC": [
+29.102,
+75.963
+],
+"Haryana|Jhajar|Bahadurgarh APMC": [
+28.693,
+76.936
+],
+"Haryana|Jhajar|Jhajjar APMC": [
+28.606,
+76.656
+],
+"Haryana|Kurukshetra|Ladwa APMC": [
+29.994,
+77.046
+],
+"Haryana|Kurukshetra|Pehowa APMC": [
+29.979,
+76.582
+],
+"Haryana|Kurukshetra|Shahabad APMC": [
+30.168,
+76.87
+],
+"Haryana|Kurukshetra|Thanesar APMC": [
+29.973,
+76.832
+],
+"Haryana|Mahendragarh-Narnaul|Narnaul APMC": [
+28.044,
+76.108
+],
+"Haryana|Mewat|FerozpurZirkha(Nagina) APMC": [
+27.917,
+76.982
+],
+"Haryana|Panipat|Panipat APMC": [
+29.387,
+76.968
+],
+"Haryana|Rewari|Rewari APMC": [
+28.199,
+76.618
+],
+"Haryana|Sonipat|Ganaur APMC": [
+29.13,
+77.018
+],
+"Haryana|Sonipat|Gohana APMC": [
+29.138,
+76.702
+],
+"Haryana|Yamuna Nagar|Sadhaura APMC": [
+30.385,
+77.222
+],
+"Himachal Pradesh|Kangra|SMY Nagrota Bagwan": [
+32.107,
+76.377
+],
+"Himachal Pradesh|Kangra|SMY Palampur": [
+32.115,
+76.557
+],
+"Himachal Pradesh|Solan|SMY Nalagarh": [
+31.042,
+76.723
+],
+"Jammu and Kashmir|Kathua|Kathua (F&V)": [
+32.369,
+75.525
+],
+"Karnataka|Chamarajanagar|Chamarajanagar APMC": [
+11.923,
+76.939
+],
+"Karnataka|Chamarajanagar|Gundlupet APMC": [
+11.81,
+76.69
+],
+"Karnataka|Chikkaballapur|Chintamani APMC": [
+13.401,
+78.052
+],
+"Karnataka|Chikkaballapur|Gauribidanur APMC": [
+13.611,
+77.517
+],
+"Karnataka|Davangere|Channagiri APMC": [
+14.024,
+75.926
+],
+"Karnataka|Davangere|Honnali APMC": [
+14.24,
+75.645
+],
+"Karnataka|Kolar|Malur APMC": [
+13.003,
+77.938
+],
+"Karnataka|Mysuru|Hunsur APMC": [
+12.304,
+76.293
+],
+"Karnataka|Mysuru|Mysuru APMC": [
+12.298,
+76.639
+],
+"Karnataka|Shivamogga|Shikaripura APMC": [
+14.27,
+75.356
+],
+"Karnataka|Tumakuru|Madhugiri APMC": [
+13.66,
+77.212
+],
+"Keralam|Alappuzha|Chengannur Market": [
+9.316,
+76.615
+],
+"Keralam|Alappuzha|Cherthala Market": [
+9.684,
+76.336
+],
+"Keralam|Alappuzha|Mannar Market": [
+9.324,
+76.493
+],
+"Keralam|Ernakulam|Perumbavoor Market": [
+10.107,
+76.474
+],
+"Keralam|Kannur|Taliparamba Market": [
+12.042,
+75.359
+],
+"Keralam|Palakad|Palakkad Market": [
+10.773,
+76.654
+],
+"Keralam|Palakad|Pattambi Market": [
+10.8,
+76.184
+],
+"Keralam|Thiruvananthapuram|Attingal Market": [
+8.696,
+76.815
+],
+"Madhya Pradesh|Alirajpur|Alirajpur APMC": [
+22.304,
+74.356
+],
+"Madhya Pradesh|Alirajpur|Jobat APMC": [
+22.416,
+74.568
+],
+"Madhya Pradesh|Ashoknagar|Ashoknagar APMC": [
+24.576,
+77.731
+],
+"Madhya Pradesh|Badwani|Anjad APMC": [
+22.042,
+75.055
+],
+"Madhya Pradesh|Badwani|Sendhwa APMC": [
+21.686,
+75.096
+],
+"Madhya Pradesh|Badwani|Sendhwa(F&V) APMC": [
+21.686,
+75.096
+],
+"Madhya Pradesh|Balaghat|Balaghat APMC": [
+21.816,
+80.188
+],
+"Madhya Pradesh|Betul|Betul APMC": [
+21.901,
+77.902
+],
+"Madhya Pradesh|Betul|Betul(F&V) APMC": [
+21.901,
+77.902
+],
+"Madhya Pradesh|Bhind|Gohad APMC": [
+26.433,
+78.442
+],
+"Madhya Pradesh|Bhopal|Bhopal APMC": [
+23.255,
+77.403
+],
+"Madhya Pradesh|Burhanpur|Burhanpur(F&V) APMC": [
+21.309,
+76.23
+],
+"Madhya Pradesh|Chhindwara|Chaurai APMC": [
+22.055,
+79.252
+],
+"Madhya Pradesh|Chhindwara|Chhindwara APMC": [
+22.057,
+78.94
+],
+"Madhya Pradesh|Damoh|Damoh APMC": [
+23.833,
+79.442
+],
+"Madhya Pradesh|Dewas|Dewas APMC": [
+22.966,
+76.055
+],
+"Madhya Pradesh|Dewas|Kannod APMC": [
+22.668,
+76.743
+],
+"Madhya Pradesh|Dewas|Loharda APMC": [
+22.592,
+76.596
+],
+"Madhya Pradesh|Dhar|Badnawar APMC": [
+23.022,
+75.233
+],
+"Madhya Pradesh|Dhar|Dhamnod APMC": [
+22.209,
+75.471
+],
+"Madhya Pradesh|Dhar|Dhar APMC": [
+22.594,
+75.298
+],
+"Madhya Pradesh|Dhar|Kukshi APMC": [
+22.207,
+74.758
+],
+"Madhya Pradesh|Dhar|Manawar APMC": [
+22.236,
+75.089
+],
+"Madhya Pradesh|Dindori|Dindori APMC": [
+22.941,
+81.08
+],
+"Madhya Pradesh|Guna|Guna APMC": [
+24.647,
+77.311
+],
+"Madhya Pradesh|Guna|Guna(F&V) APMC": [
+24.647,
+77.311
+],
+"Madhya Pradesh|Harda|Harda APMC": [
+22.344,
+77.095
+],
+"Madhya Pradesh|Indore|Gautampura APMC": [
+22.987,
+75.519
+],
+"Madhya Pradesh|Indore|Indore APMC": [
+22.718,
+75.833
+],
+"Madhya Pradesh|Indore|Indore(F&V) APMC": [
+22.718,
+75.833
+],
+"Madhya Pradesh|Indore|Mhow (Ambedkar Nagar) (F&V) APMC": [
+22.559,
+75.765
+],
+"Madhya Pradesh|Indore|Sanwer APMC": [
+22.974,
+75.827
+],
+"Madhya Pradesh|Jabalpur|Jabalpur APMC": [
+23.167,
+79.95
+],
+"Madhya Pradesh|Jhabua|Petlawad APMC": [
+23.011,
+74.798
+],
+"Madhya Pradesh|Jhabua|Thandla APMC": [
+23.01,
+74.577
+],
+"Madhya Pradesh|Katni|Katni APMC": [
+23.838,
+80.394
+],
+"Madhya Pradesh|Khandwa|Khandwa APMC": [
+21.824,
+76.351
+],
+"Madhya Pradesh|Khandwa|Khandwa(F&V) APMC": [
+21.824,
+76.351
+],
+"Madhya Pradesh|Khandwa|Mundi APMC": [
+22.067,
+76.493
+],
+"Madhya Pradesh|Khandwa|Pandhana APMC": [
+21.698,
+76.225
+],
+"Madhya Pradesh|Khargone|Kasrawad APMC": [
+22.127,
+75.611
+],
+"Madhya Pradesh|Khargone|Khargone APMC": [
+21.823,
+75.614
+],
+"Madhya Pradesh|Khargone|Sanawad APMC": [
+22.174,
+76.07
+],
+"Madhya Pradesh|Mandla|Mandla APMC": [
+22.599,
+80.371
+],
+"Madhya Pradesh|Mandla|Nainpur APMC": [
+22.43,
+80.106
+],
+"Madhya Pradesh|Mandsaur|Mandsaur APMC": [
+24.072,
+75.07
+],
+"Madhya Pradesh|Morena|Kailaras APMC": [
+26.305,
+77.616
+],
+"Madhya Pradesh|Morena|Sabalgarh(F&V) APMC": [
+26.249,
+77.408
+],
+"Madhya Pradesh|Narsinghpur|Kareli APMC": [
+22.915,
+79.064
+],
+"Madhya Pradesh|Narsinghpur|Narsinghpur APMC": [
+22.949,
+79.184
+],
+"Madhya Pradesh|Raisen|Udaipura APMC": [
+23.074,
+78.511
+],
+"Madhya Pradesh|Rajgarh|Biaora APMC": [
+23.921,
+76.911
+],
+"Madhya Pradesh|Ratlam|Ratlam APMC": [
+23.33,
+75.04
+],
+"Madhya Pradesh|Ratlam|Sailana APMC": [
+23.462,
+74.923
+],
+"Madhya Pradesh|Sagar|Sagar APMC": [
+23.839,
+78.739
+],
+"Madhya Pradesh|Satna|Nagod APMC": [
+24.569,
+80.588
+],
+"Madhya Pradesh|Satna|Satna APMC": [
+24.577,
+80.827
+],
+"Madhya Pradesh|Sehore|Ashta APMC": [
+23.018,
+76.722
+],
+"Madhya Pradesh|Sehore|Bherunda (Nasrullaganj) APMC": [
+22.684,
+77.271
+],
+"Madhya Pradesh|Sehore|Sehore APMC": [
+23.2,
+77.083
+],
+"Madhya Pradesh|Seoni|Barghat APMC": [
+22.031,
+79.733
+],
+"Madhya Pradesh|Seoni|Keolari APMC": [
+22.37,
+79.906
+],
+"Madhya Pradesh|Seoni|Lakhnadon APMC": [
+22.6,
+79.601
+],
+"Madhya Pradesh|Seoni|Seoni APMC": [
+22.085,
+79.55
+],
+"Madhya Pradesh|Shajapur|Agar APMC": [
+23.712,
+76.016
+],
+"Madhya Pradesh|Shajapur|Shajapur APMC": [
+23.426,
+76.278
+],
+"Madhya Pradesh|Shajapur|Shujalpur APMC": [
+23.407,
+76.71
+],
+"Madhya Pradesh|Shehdol|Beohari APMC": [
+24.024,
+81.378
+],
+"Madhya Pradesh|Ujjain|Mahidpur APMC": [
+23.489,
+75.658
+],
+"Madhya Pradesh|Ujjain|Tarana APMC": [
+23.334,
+76.043
+],
+"Madhya Pradesh|Ujjain|Ujjain APMC": [
+23.182,
+75.776
+],
+"Madhya Pradesh|Vidisha|Sironj APMC": [
+24.103,
+77.691
+],
+"Madhya Pradesh|Vidisha|Vidisha APMC": [
+23.526,
+77.811
+],
+"Maharashtra|Ahilyanagar|APMC Rahuri": [
+19.391,
+74.65
+],
+"Maharashtra|Gadchiroli|Armori(Desaiganj)": [
+20.624,
+79.965
+],
+"Maharashtra|Jalgaon|APMC Bhusaval": [
+21.044,
+75.785
+],
+"Maharashtra|Mumbai|APMC Mumbai": [
+19.073,
+72.883
+],
+"Maharashtra|Nagpur|APMC Kalmeshwar": [
+21.232,
+78.92
+],
+"Maharashtra|Nagpur|APMC Nagpur": [
+21.146,
+79.085
+],
+"Maharashtra|Nashik|APMC Manmad": [
+20.253,
+74.438
+],
+"Maharashtra|Pune|APMC Pune": [
+18.52,
+73.855
+],
+"Maharashtra|Pune|Khed(Chakan)": [
+18.338,
+73.847
+],
+"Maharashtra|Pune|Pune(Pimpri)": [
+18.52,
+73.855
+],
+"Maharashtra|Raigad|APMC Alibagh": [
+18.648,
+72.876
+],
+"Maharashtra|Raigad|APMC Murud": [
+18.328,
+72.962
+],
+"Maharashtra|Ratnagiri|APMC Ratnagiri (Nachane)": [
+16.992,
+73.31
+],
+"Maharashtra|Sangli|Sangli(Phale, Bhajipala Market)": [
+16.854,
+74.564
+],
+"Maharashtra|Thane|APMC Murbad": [
+19.254,
+73.39
+],
+"Odisha|Balasore|Nilagiri APMC": [
+21.462,
+86.768
+],
+"Odisha|Bargarh|Padampur APMC": [
+20.999,
+83.063
+],
+"Odisha|Bargarh|Sohela APMC": [
+21.302,
+83.398
+],
+"Odisha|Bhadrak|Bhadrak APMC": [
+21.054,
+86.516
+],
+"Odisha|Bolangir|Bolangir APMC": [
+20.704,
+83.49
+],
+"Odisha|Cuttack|Banki APMC": [
+20.379,
+85.53
+],
+"Odisha|Dhenkanal|Kamakhyanagar APMC": [
+20.934,
+85.545
+],
+"Odisha|Gajapati|Kasinagar APMC": [
+18.857,
+83.881
+],
+"Odisha|Kendrapara|Kendrapara APMC": [
+20.502,
+86.422
+],
+"Odisha|Kendrapara|Kendrapara(Marshaghai) APMC": [
+20.502,
+86.422
+],
+"Odisha|Mayurbhanja|Karanjia APMC": [
+21.763,
+85.973
+],
+"Odisha|Rayagada|Rayagada(Muniguda) APMC": [
+19.171,
+83.414
+],
+"Punjab|Bhatinda|Bhagta Bhai Ka APMC": [
+30.476,
+75.098
+],
+"Punjab|Fazilka|Jalalabad APMC": [
+30.606,
+74.257
+],
+"Punjab|Gurdaspur|Dhariwal APMC": [
+31.956,
+75.324
+],
+"Punjab|Gurdaspur|Dinanagar APMC": [
+32.137,
+75.473
+],
+"Punjab|Gurdaspur|Gurdaspur APMC": [
+32.039,
+75.403
+],
+"Punjab|Gurdaspur|Kalanaur APMC": [
+32.012,
+75.151
+],
+"Punjab|Hoshiarpur|Dasuya APMC": [
+31.817,
+75.653
+],
+"Punjab|Hoshiarpur|Mukerian APMC": [
+31.954,
+75.617
+],
+"Punjab|Jalandhar|Goraya APMC": [
+31.124,
+75.772
+],
+"Punjab|Jalandhar|Jalandhar City(Jalandhar) APMC": [
+31.326,
+75.579
+],
+"Punjab|Jalandhar|Lohian Khas APMC": [
+31.162,
+75.21
+],
+"Punjab|Jalandhar|Mehatpur APMC": [
+31.049,
+75.476
+],
+"Punjab|Ludhiana|Doraha APMC": [
+30.8,
+76.024
+],
+"Punjab|Ludhiana|Machhiwara APMC": [
+30.916,
+76.2
+],
+"Punjab|Ludhiana|Samrala APMC": [
+30.836,
+76.193
+],
+"Punjab|Mohali|Kharar APMC": [
+30.746,
+76.647
+],
+"Punjab|Pathankot|Pathankot APMC": [
+32.275,
+75.653
+],
+"Punjab|Patiala|Ghanaur APMC": [
+30.331,
+76.612
+],
+"Punjab|Patiala|Nabha APMC": [
+30.376,
+76.153
+],
+"Punjab|Ropar (Rupnagar)|Morinda APMC": [
+30.79,
+76.499
+],
+"Punjab|Tarntaran|Patti APMC": [
+31.281,
+74.858
+],
+"Rajasthan|Alwar|Govindgarh APMC": [
+27.504,
+76.999
+],
+"Rajasthan|Bharatpur|Bayana APMC": [
+26.908,
+77.29
+],
+"Rajasthan|Chittorgarh|Begu APMC": [
+24.983,
+75.0
+],
+"Rajasthan|Churu|Churu APMC": [
+28.304,
+74.967
+],
+"Rajasthan|Churu|Sadulpur APMC": [
+28.642,
+75.386
+],
+"Rajasthan|Dungarpur|Dungarpur APMC": [
+23.843,
+73.715
+],
+"Rajasthan|Ganganagar|Suratgarh APMC": [
+29.322,
+73.9
+],
+"Rajasthan|Hanumangarh|Hanumangarh APMC": [
+29.582,
+74.329
+],
+"Rajasthan|Jaipur|Bassi APMC": [
+26.831,
+76.049
+],
+"Rajasthan|Jaipur|Jaipur (F&V) APMC": [
+26.92,
+75.788
+],
+"Rajasthan|Jaipur|Jaipur (Grain) APMC": [
+26.92,
+75.788
+],
+"Rajasthan|Jaisalmer|Jaisalmer APMC": [
+26.918,
+70.904
+],
+"Rajasthan|Jalore|Jalore APMC": [
+25.346,
+72.616
+],
+"Rajasthan|Jhunjhunu|Surajgarh APMC": [
+28.31,
+75.733
+],
+"Rajasthan|Kota|Kota APMC": [
+25.183,
+75.839
+],
+"Rajasthan|Pali|Pali APMC": [
+25.773,
+73.323
+],
+"Rajasthan|Rajsamand|Rajsamand APMC": [
+25.071,
+73.88
+],
+"Rajasthan|Sikar|Sikar APMC": [
+27.612,
+75.14
+],
+"Tamil Nadu|Ariyalur|Ariyalur(Uzhavar Sandhai)": [
+11.138,
+79.076
+],
+"Tamil Nadu|Chengalpet|Guduvancheri(Uzhavar Sandhai )": [
+12.845,
+80.061
+],
+"Tamil Nadu|Chengalpet|Pallavaram(Uzhavar Sandhai )": [
+12.968,
+80.15
+],
+"Tamil Nadu|Coimbatore|Coimbatore RM": [
+11.006,
+76.966
+],
+"Tamil Nadu|Coimbatore|Kurichi(Uzhavar Sandhai )": [
+10.961,
+76.974
+],
+"Tamil Nadu|Coimbatore|Mettupalayam(Uzhavar Sandhai )": [
+11.3,
+76.935
+],
+"Tamil Nadu|Coimbatore|Pollachi(Uzhavar Sandhai )": [
+10.658,
+77.008
+],
+"Tamil Nadu|Coimbatore|Singanallur(Uzhavar Sandhai )": [
+10.999,
+77.032
+],
+"Tamil Nadu|Coimbatore|Sulur(Uzhavar Sandhai )": [
+11.024,
+77.126
+],
+"Tamil Nadu|Coimbatore|Vadavalli(Uzhavar Sandhai )": [
+11.025,
+76.897
+],
+"Tamil Nadu|Cuddalore|Chidambaram(Uzhavar Sandhai )": [
+11.399,
+79.691
+],
+"Tamil Nadu|Cuddalore|Cuddalore(Uzhavar Sandhai )": [
+11.756,
+79.767
+],
+"Tamil Nadu|Cuddalore|Panruti(Uzhavar Sandhai )": [
+11.777,
+79.553
+],
+"Tamil Nadu|Dharmapuri|Dharmapuri(Uzhavar Sandhai )": [
+12.128,
+78.158
+],
+"Tamil Nadu|Dharmapuri|Harur(Uzhavar Sandhai )": [
+12.053,
+78.48
+],
+"Tamil Nadu|Dharmapuri|Karimangalam(Uzhavar Sandhai)": [
+12.309,
+78.203
+],
+"Tamil Nadu|Dharmapuri|Pennagaram(Uzhavar Sandhai )": [
+12.134,
+77.895
+],
+"Tamil Nadu|Dindigul|Chinnalapatti(Uzhavar Sandhai )": [
+10.285,
+77.923
+],
+"Tamil Nadu|Dindigul|Dindigul(Uzhavar Sandhai )": [
+10.369,
+77.98
+],
+"Tamil Nadu|Dindigul|Palani(Uzhavar Sandhai )": [
+10.45,
+77.521
+],
+"Tamil Nadu|Dindigul|Vedasandur(Uzhavar Sandhai )": [
+10.531,
+77.95
+],
+"Tamil Nadu|Erode|Gobichettipalayam(Uzhavar Sandhai )": [
+11.455,
+77.442
+],
+"Tamil Nadu|Erode|Perundurai(Uzhavar Sandhai )": [
+11.276,
+77.588
+],
+"Tamil Nadu|Kallakurichi|Kallakurichi(Uzhavar Sandhai )": [
+11.734,
+78.959
+],
+"Tamil Nadu|Kallakurichi|Ulundurpet RM": [
+11.691,
+79.287
+],
+"Tamil Nadu|Karur|Karur(Uzhavar Sandhai )": [
+10.958,
+78.081
+],
+"Tamil Nadu|Karur|Pallapatti (Uzhavar Sandhai )": [
+10.721,
+77.88
+],
+"Tamil Nadu|Krishnagiri|Denkanikottai(Uzhavar Sandhai )": [
+12.53,
+77.789
+],
+"Tamil Nadu|Krishnagiri|Hosur(Uzhavar Sandhai )": [
+12.736,
+77.833
+],
+"Tamil Nadu|Krishnagiri|Kaveripattinam(Uzhavar Sandhai )": [
+12.422,
+78.219
+],
+"Tamil Nadu|Krishnagiri|Krishnagiri(Uzhavar Sandhai )": [
+12.519,
+78.214
+],
+"Tamil Nadu|Madurai|Anaiyur(Uzhavar Sandhai )": [
+9.962,
+78.112
+],
+"Tamil Nadu|Madurai|Melur(Uzhavar Sandhai )": [
+10.032,
+78.339
+],
+"Tamil Nadu|Madurai|Thirumangalam(Uzhavar Sandhai )": [
+9.823,
+77.984
+],
+"Tamil Nadu|Madurai|Usilampatti(Uzhavar Sandhai )": [
+9.969,
+77.786
+],
+"Tamil Nadu|Mayiladuthurai|Mayiladuthurai(Uzhavar Sandhai )": [
+11.104,
+79.655
+],
+"Tamil Nadu|Nagapattinam|Nagapattinam(Uzhavar Sandhai )": [
+10.764,
+79.843
+],
+"Tamil Nadu|Namakkal|Kumarapalayam(Uzhavar Sandhai )": [
+11.445,
+77.711
+],
+"Tamil Nadu|Namakkal|Mohanur(Uzhavar Sandhai )": [
+11.059,
+78.14
+],
+"Tamil Nadu|Namakkal|Namakkal(Uzhavar Sandhai )": [
+11.221,
+78.165
+],
+"Tamil Nadu|Namakkal|Rasipuram(Uzhavar Sandhai )": [
+11.46,
+78.186
+],
+"Tamil Nadu|Namakkal|Tiruchengode RM": [
+11.38,
+77.894
+],
+"Tamil Nadu|Perambalur|Perambalur(Uzhavar Sandhai )": [
+11.233,
+78.883
+],
+"Tamil Nadu|Pudukkottai|Alangudi(Uzhavar Sandhai )": [
+10.361,
+78.985
+],
+"Tamil Nadu|Pudukkottai|Karambakkudi(Uzhavar Sandhai )": [
+10.459,
+79.141
+],
+"Tamil Nadu|Pudukkottai|Viralimalai(Uzhavar Sandhai )": [
+10.602,
+78.547
+],
+"Tamil Nadu|Ramanathapuram|Kamuthi(Uzhavar Sandhai )": [
+9.407,
+78.373
+],
+"Tamil Nadu|Ramanathapuram|Ramanathapuram(Uzhavar Sandhai )": [
+9.372,
+78.831
+],
+"Tamil Nadu|Ranipet|Arcot(Uzhavar Sandhai )": [
+12.906,
+79.319
+],
+"Tamil Nadu|Salem|Attayampatti(Uzhavar Sandhai )": [
+11.533,
+78.054
+],
+"Tamil Nadu|Salem|Mecheri(Uzhavar Sandhai)": [
+11.834,
+77.944
+],
+"Tamil Nadu|Salem|Mettur(Uzhavar Sandhai )": [
+11.788,
+77.801
+],
+"Tamil Nadu|Salem|Thammampatti (Uzhavar Sandhai )": [
+11.441,
+78.489
+],
+"Tamil Nadu|Salem|Vazhapadi(Uzhavar Sandhai)": [
+11.655,
+78.401
+],
+"Tamil Nadu|Sivagangai|Devakottai (Uzhavar Sandhai )": [
+9.947,
+78.823
+],
+"Tamil Nadu|Sivagangai|Karaikudi(Uzhavar Sandhai )": [
+10.066,
+78.768
+],
+"Tamil Nadu|Sivagangai|Singampunari(Uzhavar Sandhai )": [
+10.186,
+78.415
+],
+"Tamil Nadu|Thanjavur|Kumbakonam (Uzhavar Sandhai )": [
+10.962,
+79.391
+],
+"Tamil Nadu|Thanjavur|Papanasam(Uzhavar Sandhai )": [
+10.927,
+79.271
+],
+"Tamil Nadu|Thanjavur|Peravurani(Uzhavar Sandhai)": [
+10.29,
+79.202
+],
+"Tamil Nadu|Thanjavur|Thanjavur(Uzhavar Sandhai )": [
+10.785,
+79.139
+],
+"Tamil Nadu|Thanjavur|Tirukattupalli(Uzhavar Sandhai )": [
+10.844,
+78.956
+],
+"Tamil Nadu|The Nilgiris|Coonoor(Uzhavar Sandhai )": [
+11.35,
+76.794
+],
+"Tamil Nadu|The Nilgiris|Gudalur(Uzhavar Sandhai )": [
+11.521,
+76.481
+],
+"Tamil Nadu|The Nilgiris|Udhagamandalam(Uzhavar Sandhai )": [
+11.413,
+76.695
+],
+"Tamil Nadu|Theni|Andipatti(Uzhavar Sandhai )": [
+9.998,
+77.621
+],
+"Tamil Nadu|Theni|Bodinayakanur(Uzhavar Sandhai )": [
+10.012,
+77.35
+],
+"Tamil Nadu|Theni|Chinnamanur(Uzhavar Sandhai )": [
+9.84,
+77.381
+],
+"Tamil Nadu|Theni|Kambam(Uzhavar Sandhai )": [
+9.736,
+77.285
+],
+"Tamil Nadu|Theni|Periyakulam(Uzhavar Sandhai )": [
+10.123,
+77.544
+],
+"Tamil Nadu|Theni|Theni(Uzhavar Sandhai )": [
+10.011,
+77.478
+],
+"Tamil Nadu|Thenkasi|Tenkasi(Uzhavar Sandhai )": [
+8.96,
+77.315
+],
+"Tamil Nadu|Thiruchirappalli|Lalgudi(Uzhavar Sandhai )": [
+10.874,
+78.819
+],
+"Tamil Nadu|Thiruchirappalli|Manapparai(Uzhavar Sandhai )": [
+10.608,
+78.426
+],
+"Tamil Nadu|Thiruchirappalli|Musiri(Uzhavar Sandhai )": [
+10.953,
+78.444
+],
+"Tamil Nadu|Thiruchirappalli|Thiruverumbur(Uzhavar Sandhai )": [
+10.794,
+78.769
+],
+"Tamil Nadu|Thiruchirappalli|Thuraiyur RM": [
+11.148,
+78.599
+],
+"Tamil Nadu|Thirupathur|Natrampalli(Uzhavar Sandhai )": [
+12.592,
+78.512
+],
+"Tamil Nadu|Thiruppur|Dharapuram(Uzhavar Sandhai )": [
+10.738,
+77.532
+],
+"Tamil Nadu|Thiruppur|Kangayam(Uzhavar Sandhai )": [
+11.006,
+77.561
+],
+"Tamil Nadu|Thiruppur|Palladam(Uzhavar Sandhai )": [
+10.992,
+77.286
+],
+"Tamil Nadu|Thiruppur|Tiruppur (North) (Uzhavar Sandhai )": [
+11.115,
+77.355
+],
+"Tamil Nadu|Thiruppur|Tiruppur (South) (Uzhavar Sandhai )": [
+11.115,
+77.355
+],
+"Tamil Nadu|Thiruvallur|Ambattur(Uzhavar Sandhai )": [
+13.098,
+80.162
+],
+"Tamil Nadu|Thiruvallur|Naravarikuppam(Uzhavar Sandhai )": [
+13.191,
+80.185
+],
+"Tamil Nadu|Thiruvallur|Tiruvallur(Uzhavar Sandhai )": [
+13.144,
+79.909
+],
+"Tamil Nadu|Thiruvannamalai|Chengam(Uzhavar Sandhai )": [
+12.309,
+78.791
+],
+"Tamil Nadu|Thiruvannamalai|Cheyyar(Uzhavar Sandhai )": [
+12.661,
+79.543
+],
+"Tamil Nadu|Thiruvannamalai|Polur(Uzhavar Sandhai )": [
+12.512,
+79.124
+],
+"Tamil Nadu|Thiruvannamalai|Tiruvannamalai(Uzhavar Sandhai )": [
+12.227,
+79.075
+],
+"Tamil Nadu|Thiruvannamalai|Vandavasi(Uzhavar Sandhai )": [
+12.504,
+79.606
+],
+"Tamil Nadu|Tirunelveli|Ambasamudram(Uzhavar Sandhai )": [
+8.711,
+77.452
+],
+"Tamil Nadu|Tiruvarur|Needamangalam(Uzhavar Sandhai )": [
+10.774,
+79.419
+],
+"Tamil Nadu|Tiruvarur|Tiruvarur(Uzhavar Sandhai )": [
+10.773,
+79.637
+],
+"Tamil Nadu|Tiruvarur|Valangaiman RM": [
+10.89,
+79.393
+],
+"Tamil Nadu|Vellore|Gudiyatham(Uzhavar Sandhai )": [
+12.946,
+78.874
+],
+"Tamil Nadu|Vellore|Katpadi (Uzhavar Sandhai )": [
+12.97,
+79.146
+],
+"Tamil Nadu|Vellore|Pallikonda(Uzhavar Sandhai)": [
+12.905,
+78.943
+],
+"Tamil Nadu|Vellore|Vellore RM": [
+12.918,
+79.133
+],
+"Tamil Nadu|Villupuram|Gingee(Uzhavar Sandhai )": [
+12.253,
+79.417
+],
+"Tamil Nadu|Villupuram|Tindivanam RM": [
+12.234,
+79.656
+],
+"Tamil Nadu|Villupuram|Villupuram RM": [
+11.94,
+79.492
+],
+"Tamil Nadu|Villupuram|Villupuram(Uzhavar Sandhai )": [
+11.94,
+79.492
+],
+"Tamil Nadu|Virudhunagar|Rajapalayam(Uzhavar Sandhai )": [
+9.453,
+77.553
+],
+"Tamil Nadu|Virudhunagar|Sivakasi(Uzhavar Sandhai )": [
+9.45,
+77.798
+],
+"Tamil Nadu|Virudhunagar|Srivilliputhur(Uzhavar Sandhai )": [
+9.513,
+77.634
+],
+"Telangana|Adilabad|Adilabad (Rythu Bazar)": [
+19.672,
+78.536
+],
+"Telangana|Adilabad|Adilabad APMC": [
+19.672,
+78.536
+],
+"Telangana|Asifabad|Asifabad APMC": [
+19.359,
+79.284
+],
+"Telangana|Bhadradri Kothagudem|Bhadrachalam APMC": [
+17.668,
+80.889
+],
+"Telangana|Bhadradri Kothagudem|Yellandu APMC": [
+17.591,
+80.321
+],
+"Telangana|Jogulamba Gadwal|Alampur APMC": [
+15.88,
+78.134
+],
+"Telangana|Mancherial|Mancherial APMC": [
+18.871,
+79.429
+],
+"Telangana|Nalgonda|Nakrekal APMC": [
+17.163,
+79.428
+],
+"Telangana|Peddapalli|Dharmaram APMC": [
+18.304,
+79.489
+],
+"Telangana|Siddipet|Siddipet(Rythu Bazar)": [
+18.105,
+78.849
+],
+"Telangana|Warangal|Warangal APMC": [
+18.0,
+79.583
+],
+"Tripura|North Tripura|Panisagar APMC": [
+24.255,
+92.149
+],
+"Uttar Pradesh|Agra|Agra APMC": [
+27.183,
+78.017
+],
+"Uttar Pradesh|Agra|Fatehabad APMC": [
+27.026,
+78.303
+],
+"Uttar Pradesh|Agra|Fatehpur Sikri APMC": [
+27.094,
+77.66
+],
+"Uttar Pradesh|Agra|Khairagarh APMC": [
+26.944,
+77.818
+],
+"Uttar Pradesh|Aligarh|Khair APMC": [
+27.942,
+77.842
+],
+"Uttar Pradesh|Ambedkarnagar|Akbarpur APMC": [
+26.43,
+82.534
+],
+"Uttar Pradesh|Amethi|Sultanpur APMC": [
+26.258,
+82.073
+],
+"Uttar Pradesh|Amroha|Amroha APMC": [
+28.903,
+78.47
+],
+"Uttar Pradesh|Amroha|Dhanaura APMC": [
+28.959,
+78.256
+],
+"Uttar Pradesh|Amroha|Hasanpur APMC": [
+28.722,
+78.284
+],
+"Uttar Pradesh|Ayodhya|Ayodhya APMC": [
+26.799,
+82.205
+],
+"Uttar Pradesh|Azamgarh|Azamgarh APMC": [
+26.068,
+83.184
+],
+"Uttar Pradesh|Bahraich|Bahraich APMC": [
+27.574,
+81.595
+],
+"Uttar Pradesh|Balrampur|Balrampur APMC": [
+27.429,
+82.185
+],
+"Uttar Pradesh|Banda|Atarra APMC": [
+25.286,
+80.572
+],
+"Uttar Pradesh|Bareilly|Baheri APMC": [
+28.774,
+79.497
+],
+"Uttar Pradesh|Bareilly|Bareilly APMC": [
+28.367,
+79.432
+],
+"Uttar Pradesh|Basti|Basti APMC": [
+26.788,
+82.716
+],
+"Uttar Pradesh|Bijnor|Dhampur APMC": [
+29.309,
+78.511
+],
+"Uttar Pradesh|Etawah|Etawah APMC": [
+26.776,
+79.021
+],
+"Uttar Pradesh|Firozabad|Firozabad APMC": [
+27.151,
+78.398
+],
+"Uttar Pradesh|Firozabad|Sirsaganj APMC": [
+27.057,
+78.687
+],
+"Uttar Pradesh|Ghaziabad|Hapur APMC": [
+28.73,
+77.781
+],
+"Uttar Pradesh|Ghaziabad|Muradnagar APMC": [
+28.781,
+77.499
+],
+"Uttar Pradesh|Hamirpur|Maudaha APMC": [
+25.683,
+80.114
+],
+"Uttar Pradesh|Hardoi|Hardoi APMC": [
+27.395,
+80.132
+],
+"Uttar Pradesh|Hardoi|Madhoganj APMC": [
+27.118,
+80.141
+],
+"Uttar Pradesh|Jalaun (Orai)|Jalaun APMC": [
+26.145,
+79.337
+],
+"Uttar Pradesh|Jalaun (Orai)|Madhogarh APMC": [
+26.275,
+79.186
+],
+"Uttar Pradesh|Jaunpur|Jaunpur APMC": [
+25.754,
+82.687
+],
+"Uttar Pradesh|Kannuj|Kannauj APMC": [
+27.055,
+79.919
+],
+"Uttar Pradesh|Kanpur|Kanpur(Grain) APMC": [
+26.465,
+80.35
+],
+"Uttar Pradesh|Lucknow|Lucknow APMC": [
+26.839,
+80.923
+],
+"Uttar Pradesh|Mahoba|Mahoba APMC": [
+25.291,
+79.875
+],
+"Uttar Pradesh|Mainpuri|Bewar APMC": [
+27.219,
+79.298
+],
+"Uttar Pradesh|Mainpuri|Mainpuri APMC": [
+27.229,
+79.029
+],
+"Uttar Pradesh|Mathura|Mathura APMC": [
+27.503,
+77.672
+],
+"Uttar Pradesh|Muzaffarnagar|Shahpur APMC": [
+29.35,
+77.552
+],
+"Uttar Pradesh|Pratapgarh|Pratapgarh APMC": [
+25.921,
+81.996
+],
+"Uttar Pradesh|Prayagraj|Prayagraj APMC": [
+25.445,
+81.843
+],
+"Uttar Pradesh|Rampur|Bilaspur APMC": [
+28.887,
+79.27
+],
+"Uttar Pradesh|Rampur|Tanda(Rampur) APMC": [
+28.976,
+78.942
+],
+"Uttar Pradesh|Saharanpur|Gangoh APMC": [
+29.78,
+77.263
+],
+"Uttar Pradesh|Sambhal|Chandausi APMC": [
+28.452,
+78.783
+],
+"Uttar Pradesh|Sambhal|Muradabad APMC": [
+28.839,
+78.777
+],
+"Uttar Pradesh|Sambhal|Sambhal APMC": [
+28.585,
+78.57
+],
+"Uttar Pradesh|Sant Kabir Nagar|Khalilabad APMC": [
+26.773,
+83.072
+],
+"Uttar Pradesh|Shahjahanpur|Jalalabad APMC": [
+27.726,
+79.655
+],
+"Uttar Pradesh|Shahjahanpur|Shahjahanpur APMC": [
+27.882,
+79.909
+],
+"Uttar Pradesh|Shamli|Kairana APMC": [
+29.395,
+77.205
+],
+"Uttar Pradesh|Shravasti|Bhinga APMC": [
+27.703,
+81.934
+],
+"Uttar Pradesh|Sitapur|Sitapur APMC": [
+27.562,
+80.683
+],
+"Uttar Pradesh|Sonbhadra|Dudhi APMC": [
+24.214,
+83.241
+],
+"Uttar Pradesh|Sonbhadra|Robertsganj APMC": [
+24.689,
+83.068
+],
+"Uttar Pradesh|Unnao|Bangarmau APMC": [
+26.891,
+80.211
+],
+"Uttar Pradesh|Unnao|Purwa APMC": [
+26.458,
+80.774
+],
+"Uttar Pradesh|Varanasi|Varanasi APMC": [
+25.317,
+83.01
+],
+"Uttarakhand|Dehradoon|Vikasnagar APMC": [
+30.469,
+77.773
+],
+"Uttarakhand|Haridwar|Manglaur APMC": [
+29.791,
+77.878
+],
+"Uttarakhand|Nanital|Haldwani APMC": [
+29.223,
+79.529
+],
+"Uttarakhand|Nanital|Ramnagar APMC": [
+29.392,
+79.128
+],
+"Uttarakhand|Udhamsinghnagar|Bazpur APMC": [
+29.153,
+79.108
+],
+"Uttarakhand|Udhamsinghnagar|Jaspur(UC) APMC": [
+29.279,
+78.828
+],
+"Uttarakhand|Udhamsinghnagar|Rudrapur APMC": [
+28.98,
+79.4
+],
+"Uttarakhand|Udhamsinghnagar|Sitarganj APMC": [
+28.929,
+79.704
+],
+"West Bengal|Dakshin Dinajpur|Gangarampur(Dakshin Dinajpur) APMC": [
+25.401,
+88.53
+],
+"West Bengal|Jhargram|Jhargram APMC": [
+22.454,
+86.995
+],
+"West Bengal|Medinipur(W)|Garbeta(Medinipur) APMC": [
+22.421,
+87.323
+],
+"West Bengal|Puruliya|Balarampur APMC": [
+23.097,
+86.223
+],
+"West Bengal|Puruliya|Purulia APMC": [
+23.331,
+86.363
+],
+"West Bengal|Sounth 24 Parganas|Baruipur(Canning) APMC": [
+22.365,
+88.433
+]
+}
+}

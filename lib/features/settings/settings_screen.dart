@@ -45,6 +45,16 @@ class SettingsScreen extends ConsumerWidget {
 
           const Divider(),
 
+          ListTile(
+            leading: const Icon(Icons.phone_in_talk_rounded),
+            title: const Text('Call Simulator'),
+            subtitle: const Text('Hear KrushiSarthi call you about each service'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push('/simulator'),
+          ),
+
+          const Divider(),
+
           // ── Data ──
           _SectionTitle('Data'),
           ListTile(

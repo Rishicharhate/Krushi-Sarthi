@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KrushiSarthi simulator</title>
+<style>
+:root{--red:#b3261a;--crimson:#8f1a22;--mustard:#f2a71b;--green:#1f5a35;--cream:#f8e9c8;--paper:#fff8e8;--ink:#211512;--line:#d9c294}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Segoe UI","Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1f468d;outline-offset:2px}
+header{background:var(--crimson);color:var(--paper);border-bottom:4px solid var(--mustard);padding:12px 24px;display:flex;gap:6px 24px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0}
+header p{margin:0;font-size:.95rem}
+main{display:grid;grid-template-columns:280px minmax(320px,400px) 290px minmax(240px,1fr);gap:28px;padding:24px;max-width:1500px;margin:0 auto;align-items:start}
+h2{font-size:1.05rem;margin:0 0 10px}
+.board fieldset{border:0;border-top:3px solid var(--ink);margin:0 0 18px;padding:12px 0 0}
+.board legend{float:left;width:100%;font-weight:700;padding:0 0 8px}
+.board legend+*{clear:both}
+.act{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:9px 12px;margin:0 0 8px;font-weight:600;min-height:44px}
+.act:hover{background:#fff}.act:disabled{opacity:.45;cursor:default}
+.act.go{background:var(--red);color:#fff}.act.go:hover{background:#c73420}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+select{width:100%;min-height:44px;padding:6px 8px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);margin-bottom:8px}
+label small{display:block;font-weight:600}
+dl{margin:0;font-size:.92rem}dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}dt{flex:none}dd{margin:0;font-weight:600;text-align:right}
+.chat{border:10px solid var(--ink);border-radius:30px;background:#dfe8d3;height:min(720px,calc(100vh - 150px));min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+.chat .top{background:var(--green);color:#fff;padding:10px 16px;font-weight:700}.chat .top small{display:block;font-weight:400}
+.log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.log>*{flex:none}
+.msg{max-width:86%;align-self:flex-start;padding:8px 12px;border-radius:12px;background:#fff;white-space:pre-line;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#c9ecb0}.msg img{display:block;max-width:180px;max-height:180px;border-radius:6px}
+.time{align-self:center;font-size:.88rem;background:#f8f3e2;border-radius:6px;padding:2px 10px}
+.keys{display:grid;gap:6px;width:92%;margin-bottom:4px}.keys div{display:flex;gap:6px}
+.keys button{flex:1;background:#fff;border:1.5px solid var(--green);color:#17472a;border-radius:8px;padding:8px 6px;min-height:42px;font-weight:600;font-size:.94rem}
+.keys button:hover{background:#eef7e6}
+form{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #ccd8bd}
+form input[type=text]{flex:1;border:1.5px solid #8b9a7c;border-radius:20px;padding:8px 14px}
+form button,.pic{border:0;border-radius:20px;background:var(--green);color:#fff;padding:8px 14px;min-height:42px;font-weight:600}
+.pic{position:relative;background:#e7eedd;color:var(--ink);cursor:pointer;display:grid;place-items:center}.pic input{position:absolute;opacity:0;width:1px;height:1px}.pic:focus-within{outline:3px solid #1f468d}
+.key{background:#20304f;border-radius:34px 34px 46px 46px;padding:24px 20px 26px;color:#fff;border:3px solid var(--ink)}
+.screen{background:#c8dba0;color:#16210b;border-radius:8px;min-height:215px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.screen strong{font-size:1.1rem}.screen .said{flex:1;max-height:250px;overflow-y:auto;white-space:pre-line;font-size:.95rem}.said div+div{margin-top:8px}
+.ringing .key{animation:shake .5s infinite}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-.6deg)}75%{transform:translateX(3px) rotate(.6deg)}}
+.calls{display:flex;justify-content:space-between;gap:10px;margin:16px 0}
+.calls button{flex:1;border:0;border-radius:22px;min-height:46px;font-weight:700;color:#fff;background:#1f7a3d}.calls .end{background:#b3261a}.calls button:disabled{opacity:.35;cursor:default}
+.hints{display:grid;gap:6px;margin:0 0 10px}.hints button,.mic{border:1.5px solid #9db0d6;background:#2d4270;color:#fff;border-radius:8px;padding:8px;min-height:42px;text-align:left}
+.mic{width:100%;text-align:center;font-weight:700;margin-bottom:8px}.mic.on{background:var(--red)}
+.key form{background:none;border:0;padding:0}.key form input{border-color:#9db0d6;background:#fff;color:var(--ink)}
+.note{font-size:.88rem;margin:10px 0 0}
+.behind{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:14px 16px;max-height:calc(100vh - 120px);overflow-y:auto}
+.behind ol{list-style:none;margin:0;padding:0;font-size:.92rem}.behind li{border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}
+.behind li.head{font-weight:700;border-top:2px solid var(--ink)}
+.msg.err{background:#ffe1dc;border:2px solid var(--red)}
+@media(max-width:1320px){main{grid-template-columns:260px minmax(300px,400px) 280px;justify-content:center}.behind{grid-column:1/-1;max-height:none}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);padding:16px;gap:24px}.chat,.key{max-width:420px;width:100%;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.ringing .key{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>KrushiSarthi simulator</h1><p>The farmer and the warnings are made up. Weather, prices and satellite data are real.</p></header>
+<main>
+<section class="board" aria-label="Demo controls">
+  <fieldset><legend>1. Set up a farmer</legend>
+    <div class="two"><label><small>Language</small><select id="lang"><option value="Marathi">मराठी</option><option value="Hindi">हिंदी</option><option>English</option></select></label>
+    <label><small>Crop</small><select id="crop"><option>Tomato</option><option>Onion</option><option>Cotton</option><option>Soybean</option></select></label></div>
+    <button class="act go" id="quick">Make a ready farmer</button>
+    <button class="act" id="fresh">Start empty, like a new user</button>
+  </fieldset>
+  <fieldset><legend>2. Send a danger warning</legend>
+    <select id="kind" aria-label="Kind of danger"><option value="hail">Hail</option><option value="lightning">Lightning</option><option value="heavy rain">Heavy rain</option><option value="flood">Flood</option><option value="wind">Strong wind</option></select>
+    <button class="act need" id="in">Over the farm</button>
+    <button class="act need" id="out">110 km away</button>
+  </fieldset>
+  <fieldset><legend>3. Move the clock</legend>
+    <button class="act need" id="morning">Go to the next morning</button>
+    <button class="act need" id="day">Jump 24 hours</button>
+  </fieldset>
+  <fieldset><legend>What is saved now</legend><dl id="state"></dl></fieldset>
+</section>
+
+<section aria-label="Chat"><h2>Telegram chat</h2>
+  <div class="chat"><div class="top">KrushiSarthi<small>bot</small></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form id="send"><label class="pic" title="Send a leaf photo">Photo<input type="file" id="photo" accept="image/*" aria-label="Send a leaf photo"></label>
+      <input type="text" id="text" maxlength="500" autocomplete="off" aria-label="Message" placeholder="Message"><button>Send</button></form>
+  </div>
+</section>
+
+<section id="phone" aria-label="Phone"><h2>Phone call</h2>
+  <div class="key"><div class="screen"><strong id="who">No call</strong><div class="said" id="said" aria-live="polite">A farmer needs only a simple phone.</div></div>
+    <div class="calls"><button id="answer" class="need">Call</button><button id="end" class="end" disabled>End</button></div>
+    <div class="hints" id="hints"></div>
+    <div id="talk" hidden><button class="mic" id="mic" type="button">Speak</button>
+      <form id="sayform"><input type="text" id="saytext" maxlength="500" autocomplete="off" aria-label="What the farmer says" placeholder="Or type it"><button>Say</button></form></div>
+  </div>
+  <p class="note" id="voicenote">The voice is this browser’s own. The real Sarvam voice comes later. “Speak” uses your browser’s speech service, which may send your voice to its maker.</p>
+</section>
+
+<section class="behind" aria-label="Behind the scenes"><h2>What the system did</h2><ol id="trace"></ol></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), API = '/api/simulator';
+let sim; try { sim = localStorage.simId } catch {}
+if (!sim) { sim = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)); try { localStorage.simId = sim } catch {} }
+let player = null, recorder = null, viaSarvam = false, busy = false, line = null, incoming = null, queue = [], lang = 'Marathi', ring = null, rec = null, saying = false;
+const CODE = { Marathi: 'mr-IN', Hindi: 'hi-IN', English: 'en-IN' };
+const KIND = { danger: 'Danger warning', damage_check: 'Next-morning check', claim_reminder: 'Claim reminder' };
+
+async function api(path, body, raw) {
+  const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Sim-Id': sim, ...(raw ? {} : { 'Content-Type': 'application/json' }) }, body: raw ? body : body && JSON.stringify(body) });
+  if (!r.ok) { let d; try { d = (await r.json()).detail } catch {} throw new Error(typeof d === 'string' ? d : 'The server could not do that (' + r.status + ').') }
+  return r.json();
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }
+function put(e) { $('log').append(e); $('log').scrollTop = $('log').scrollHeight }
+function bubble(text, me) { put(el('div', 'msg' + (me ? ' me' : ''), text)) }
+function show(m) {
+  bubble(m.text);
+  const rows = m.buttons.map(r => r.map(([t, d]) => [t, () => { bubble(t, true); chat({ data: d }) }]));
+  if (m.ask_location) rows.push([[m.ask_location, () => { bubble(m.ask_location, true); locate() }]]);
+  if (!rows.length) return;
+  const k = el('div', 'keys');
+  rows.forEach(r => { const d = el('div'); r.forEach(([t, f]) => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => busy || f(); d.append(b) }); k.append(d) });
+  put(k);
+}
+function behind(title, notes) {
+  if (!notes || !notes.length) return;
+  $('trace').prepend(el('li', 'head', title), ...notes.map(n => el('li', '', n)));
+}
+function state(s) {
+  if (!s) return;
+  document.querySelectorAll('.need').forEach(b => b.disabled = !s.ready || (b.id === 'answer' && !!line));
+  if (s.language) lang = s.language;
+  $('state').replaceChildren();
+  const rows = !s.ready ? [['Farm', 'not set up']] : [['Crop', s.crop], ['Place', s.place], ['Soil type', s.soil || 'not known'], ['Warnings', s.alerts ? 'allowed' : 'not allowed'], ['Soil feel', s.soil_feel || 'not asked yet'],
+    ['Next check', s.check_in_hours == null ? 'none' : 'in ' + Math.max(0, s.check_in_hours) + ' h'], ['Damage report', s.claim_hours == null ? 'none open' : s.claim_cause + ', ' + s.claim_hours + ' h left']];
+  rows.forEach(([a, b]) => { const d = el('div'); d.append(el('dt', '', a), el('dd', '', b)); $('state').append(d) });
+}
+async function run(title, job) {
+  if (busy) return; busy = true;
+  const w = el('div', 'msg', '…'); put(w);
+  try { const r = await job(); w.remove(); (r.messages || []).forEach(show); behind(title, r.trace); state(r.state); queue.push(...(r.calls || [])); nextCall(); return r }
+  catch (e) { w.remove(); put(el('div', 'msg err', e.message)) }
+  finally { busy = false }
+}
+const chat = (body, title) => run('Chat: ' + (title || body.text || body.data || 'location'), () => api('/message', body));
+function locate() {
+  const no = () => put(el('div', 'msg err', 'Location was not shared. Type a village name, for example Shirpur.'));
+  if (!navigator.geolocation) return no();
+  navigator.geolocation.getCurrentPosition(p => chat({ lat: p.coords.latitude, lon: p.coords.longitude }), no);
+}
+$('send').onsubmit = e => { e.preventDefault(); const t = $('text').value.trim(); if (!t || busy) return; $('text').value = ''; bubble(t, true); chat({ text: t }) };
+$('photo').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || busy) return;
+  const m = el('div', 'msg me'), i = el('img'); i.src = URL.createObjectURL(f); i.alt = 'Photo you sent'; i.onload = () => $('log').scrollTop = $('log').scrollHeight; m.append(i); put(m);
+  run('Leaf photo', () => api('/photo', f, true));
+};
+function clear() { $('log').replaceChildren(); $('trace').replaceChildren(); hang(); queue = [] }
+$('quick').onclick = () => { if (busy) return; clear(); run('Setup', () => api('/quick-start', { language: $('lang').value, crop: $('crop').value })) };
+$('fresh').onclick = async () => { if (busy) return; clear(); await run('Setup', () => api('/reset', {})); chat({ text: '/start' }) };
+$('in').onclick = () => run('Warning over the farm', () => api('/warning', { kind: $('kind').value, inside: true }));
+$('out').onclick = () => run('Warning 110 km away', () => api('/warning', { kind: $('kind').value, inside: false }));
+$('morning').onclick = () => { if (busy) return; put(el('div', 'time', 'Next morning')); run('Clock', () => api('/skip', {})) };
+$('day').onclick = () => { if (busy) return; put(el('div', 'time', '24 hours later')); run('Clock', () => api('/skip', { hours: 24 })) };
+
+/* the phone */
+let audio;
+function beep() {
+  try { audio = audio || new AudioContext(); for (const [f, t] of [[440, 0], [480, 0], [440, .5], [480, .5]]) { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.value = .05; o.connect(g).connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .35) } } catch {}
+}
+function hush() { if (window.speechSynthesis) speechSynthesis.cancel(); if (player) { player.pause(); player = null } }
+function idle() { $('who').textContent = 'No call'; $('said').textContent = 'A farmer needs only a simple phone.'; $('answer').textContent = 'Call'; $('end').disabled = true; $('hints').replaceChildren(); $('talk').hidden = true }
+function nextCall() {
+  if (line || incoming || saying || !queue.length) return;
+  incoming = queue.shift();
+  $('who').textContent = 'KrushiSarthi calling'; $('said').textContent = KIND[incoming.kind] || ''; $('answer').textContent = 'Answer'; $('answer').disabled = $('end').disabled = false;
+  $('phone').classList.add('ringing'); beep(); ring = setInterval(beep, 2200);
+}
+function quiet() { clearInterval(ring); $('phone').classList.remove('ringing') }
+function voice() { const v = speechSynthesis.getVoices(), find = c => v.find(x => x.lang.replace('_', '-').startsWith(c)); return find(CODE[lang]) || find(CODE[lang].slice(0, 2)) || (lang === 'Marathi' ? find('hi') : null) }
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  hush(); const v = voice();
+  if (!v && lang !== 'English') { $('voicenote').textContent = 'This browser has no ' + lang + ' voice, so the words are only shown. Try Microsoft Edge or Chrome with the internet on.'; return }
+  const u = new SpeechSynthesisUtterance(text); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = .95; speechSynthesis.speak(u);
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+function line1(text) { const d = el('div', '', text); $('said').append(d); $('said').scrollTop = d.offsetTop - $('said').offsetTop }
+function hear(r) {
+  line1('KrushiSarthi: ' + r.text);
+  $('hints').replaceChildren(...(r.hints || []).map(([t, d]) => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => reply(t, { data: d }); return b }));
+  viaSarvam = !!r.sarvam;
+  if (r.audio) { hush(); player = new Audio('data:audio/mpeg;base64,' + r.audio); player.play().catch(() => speak(r.text)); $('voicenote').textContent = 'The voice and the listening are by Sarvam AI.' }
+  else speak(r.text);
+}
+async function reply(words, body) {
+  if (!line || saying) return; saying = true; const on = line;
+  hush(); line1('Farmer: ' + words);
+  try { const r = await api('/call/say', { line: on, ...body }); if (line === on) hear(r); behind('Call: ' + words, r.trace); state(r.state) }
+  catch (e) { line1(e.message) }
+  finally { saying = false }
+}
+$('answer').onclick = async () => {
+  if (line || saying) return; saying = true; quiet(); const c = incoming; incoming = null;
+  $('answer').disabled = true; $('end').disabled = false; $('who').textContent = 'Connecting…'; $('said').replaceChildren();
+  try { const r = await api('/call/answer', { call_id: c ? c.id : '' }); line = r.line; lang = r.language; $('who').textContent = 'KrushiSarthi'; $('talk').hidden = false; hear(r); behind('Phone', r.trace) }
+  catch (e) { idle(); $('answer').disabled = false; $('said').textContent = e.message }
+  finally { saying = false }
+};
+function hang() { quiet(); hush(); if (rec) rec.abort(); if (recorder) { recorder.drop = true; recorder.stop() } line = incoming = null; idle(); $('answer').disabled = false }
+$('end').onclick = () => { const c = incoming; hang(); if (c) api('/call/decline', { call_id: c.id }).then(r => behind('Phone', r.trace)).catch(() => {}); setTimeout(nextCall, 800) };
+$('sayform').onsubmit = e => { e.preventDefault(); const t = $('saytext').value.trim(); if (!t || saying) return; $('saytext').value = ''; reply(t, { text: t }) };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micOn = on => { $('mic').classList.toggle('on', on); $('mic').textContent = on ? 'Listening… press when done' : 'Speak' };
+async function record() {
+  if (recorder) { recorder.stop(); return }
+  hush(); let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch { line1('The microphone is blocked. Type the answer instead.'); return }
+  const parts = [], r = recorder = new MediaRecorder(stream); micOn(true);
+  const limit = setTimeout(() => r.state === 'recording' && r.stop(), 20000);
+  r.ondataavailable = e => parts.push(e.data);
+  r.onstop = async () => {
+    clearTimeout(limit); stream.getTracks().forEach(t => t.stop()); recorder = null; micOn(false);
+    if (r.drop || !line) return;
+    try {
+      const q = await fetch(API + '/call/listen', { method: 'POST', headers: { 'X-Sim-Id': sim, 'Content-Type': r.mimeType || 'audio/webm' }, body: new Blob(parts) }), d = await q.json();
+      if (!q.ok) throw new Error(d.detail || 'I did not hear that. Try again.');
+      d.heard ? reply(d.heard, { text: d.heard }) : line1('I did not hear that. Try again.');
+    } catch (e) { line1(e.message) }
+  };
+  r.start();
+}
+$('mic').onclick = () => {
+  if (viaSarvam && window.MediaRecorder && navigator.mediaDevices) return record();
+  if (!SR) { line1('This browser cannot listen. Type the answer instead.'); return }
+  if (rec) { rec.stop(); return }
+  hush(); rec = new SR(); rec.lang = CODE[lang]; $('mic').classList.add('on'); $('mic').textContent = 'Listening…';
+  rec.onresult = e => { const t = e.results[0][0].transcript; reply(t, { text: t }) };
+  rec.onerror = e => { if (e.error !== 'aborted') line1(e.error === 'not-allowed' ? 'The microphone is blocked. Type the answer instead.' : 'I did not hear that. Try again.') };
+  rec.onend = () => { rec = null; $('mic').classList.remove('on'); $('mic').textContent = 'Speak' }; rec.start();
+};
+api('/state').then(s => { state(s); if (s.ready) chat({ data: 'do:menu' }, 'menu'); else chat({ text: '/start' }) }).catch(e => put(el('div', 'msg err', e.message)));
+</script>
+</body>
+</html>
