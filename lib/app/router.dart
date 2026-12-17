@@ -7,6 +7,7 @@ import '../features/dashboard/dashboard_screen.dart';
 import '../features/dashboard/main_shell.dart';
 import '../features/soil_monitoring/soil_monitoring_screen.dart';
 import '../features/soil_monitoring/soil_history_screen.dart';
+import '../features/soil_monitoring/soil_probe_screen.dart';
 import '../features/environmental_monitoring/environment_screen.dart';
 import '../features/environmental_monitoring/environment_history_screen.dart';
 import '../features/crop_health/crop_health_screen.dart';
@@ -71,6 +72,11 @@ final appRouter = GoRouter(
               path: 'history',
               parentNavigatorKey: _rootNavigatorKey,
               builder: (context, state) => const SoilHistoryScreen(),
+            ),
+            GoRoute(
+              path: 'probe',
+              parentNavigatorKey: _rootNavigatorKey,
+              builder: (context, state) => const SoilProbeScreen(),
             ),
           ],
         ),

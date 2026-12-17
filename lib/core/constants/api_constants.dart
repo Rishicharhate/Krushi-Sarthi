@@ -20,6 +20,11 @@ class ApiConstants {
   static const String soilCurrent = '/api/soil/current';
   static const String soilHistory = '/api/soil/history';
 
+  // ── Soil probe (live; simulated until a real probe connects) ──
+  static const String sensorsLive = '/api/sensors/live';
+  static const String sensorsSimulator = '/api/sensors/simulator';
+  static const String sensorsDevice = '/api/sensors/device';
+
   // ── Environment ──
   static const String environmentCurrent = '/api/environment/current';
   static const String environmentHistory = '/api/environment/history';

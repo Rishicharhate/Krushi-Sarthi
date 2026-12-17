@@ -11,11 +11,12 @@ from fastapi.staticfiles import StaticFiles
 from app.agent.graph import init_agent, shutdown_agent
 from app.api import (
     advisory, auth, crop, disease, environment, farms, market, notifications,
-    recommend, schemes, simulator, soil, voice,
+    recommend, schemes, sensors, simulator, soil, voice,
 )
 from app.bot import telegram
 from app.core.config import get_settings
-from app.db.database import init_db
+from app.db.database import SessionLocal, init_db
+from app.sensors import virtual_field
 from app.workers.daily_advisory import run_daily_advisory_for_all_farms
 from app.workers.price_worker import refresh_prices
 from app.workers.voice_worker import poll_alerts, run_follow_ups
@@ -86,6 +87,37 @@ async def _shutdown_bot() -> None:
         _bot_task.cancel()
 
 
+_soil_task: asyncio.Task | None = None
+
+
+def _soil_tick() -> None:
+    with SessionLocal() as db:
+        virtual_field.tick(db)
+
+
+async def _soil_loop() -> None:
+    """The soil probe simulator. Each probe decides itself whether it is due."""
+    while True:
+        try:
+            await asyncio.to_thread(_soil_tick)
+        except Exception:  # noqa: BLE001 — one bad tick must not stop the simulator
+            logging.getLogger(__name__).exception("soil simulator tick failed")
+        await asyncio.sleep(1)
+
+
+@app.on_event("startup")
+async def _startup_soil() -> None:
+    global _soil_task
+    if settings.soil_simulator:
+        _soil_task = asyncio.create_task(_soil_loop())
+
+
+@app.on_event("shutdown")
+async def _shutdown_soil() -> None:
+    if _soil_task is not None:
+        _soil_task.cancel()
+
+
 # Phase 5 automation (docs/IMPLEMENTATION_PLAN.md §5) — runs the daily
 # advisory worker for every farm at 05:30 IST. See
 # app/workers/daily_advisory.py and POST /api/notifications/run-daily for a
@@ -122,6 +154,7 @@ app.include_router(auth.router, prefix=settings.api_v1_prefix)
 app.include_router(farms.router, prefix=settings.api_v1_prefix)
 app.include_router(environment.router, prefix=settings.api_v1_prefix)
 app.include_router(soil.router, prefix=settings.api_v1_prefix)
+app.include_router(sensors.router, prefix=settings.api_v1_prefix)
 app.include_router(disease.router, prefix=settings.api_v1_prefix)
 app.include_router(recommend.router, prefix=settings.api_v1_prefix)
 app.include_router(advisory.router, prefix=settings.api_v1_prefix)

@@ -178,6 +178,44 @@ class FarmObservation(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
+class SoilProbe(Base):
+    """One soil probe per farm. mode "simulated": app/sensors/virtual_field.py
+    makes the readings. mode "device": a real probe sends them to
+    POST /api/sensors/readings with this device_key. The first reading from a
+    real probe switches the farm to it."""
+    __tablename__ = "soil_probes"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    farm_id: Mapped[str] = mapped_column(ForeignKey("farms.id"), unique=True, index=True)
+    device_key: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    mode: Mapped[str] = mapped_column(String(20), default="simulated")
+    field_state: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON, simulator only
+    calibration: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON: field -> multiplier, from a lab test
+    last_status: Mapped[str | None] = mapped_column(String(20), nullable=True)  # to notify only on a change
+    watched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_reading_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class SoilReading(Base):
+    """One message from a probe, in the probe's own units (see
+    app/agronomy/soil_health.FIELDS). A missing value is None."""
+    __tablename__ = "soil_readings"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    probe_id: Mapped[str] = mapped_column(ForeignKey("soil_probes.id"), index=True)
+    measured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    source: Mapped[str] = mapped_column(String(20))  # simulated | device
+    moisture: Mapped[float | None] = mapped_column(Float, nullable=True)
+    temperature: Mapped[float | None] = mapped_column(Float, nullable=True)
+    ph: Mapped[float | None] = mapped_column(Float, nullable=True)
+    ec: Mapped[float | None] = mapped_column(Float, nullable=True)
+    nitrogen: Mapped[float | None] = mapped_column(Float, nullable=True)
+    phosphorus: Mapped[float | None] = mapped_column(Float, nullable=True)
+    potassium: Mapped[float | None] = mapped_column(Float, nullable=True)
+    fault: Mapped[str | None] = mapped_column(String(200), nullable=True)  # set when the probe sent impossible values
+
+
 class DamageReport(Base):
     """Our own reminder record. NOT an insurance claim: the farmer still has to
     report to 14447 or the Crop Insurance app."""

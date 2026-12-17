@@ -118,6 +118,11 @@ class Settings(BaseSettings):
     # Demo page at /simulator. No login, so keep it off on a public server.
     simulator_enabled: bool = False
 
+    # Soil probe simulator (app/sensors/virtual_field.py). It runs until a real
+    # probe sends its first reading for a farm; then that farm uses the probe.
+    soil_simulator: bool = True
+    soil_probe_seconds: int = 5  # how often while someone watches; otherwise every 15 minutes
+
     # Groq — the one paid-capable service in this file, but has a free tier.
     # The advisory agent (Phase 4, app/agent/) needs an LLM for every node;
     # nothing else in this backend does. Get a key at console.groq.com and

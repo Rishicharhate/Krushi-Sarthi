@@ -40,7 +40,22 @@ class SoilMonitoringScreen extends ConsumerWidget {
           data: (soil) => ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // ── Overall Status ──
+              // ── Live probe (simulated until a real probe connects) ──
+              Card(
+                color: AppColors.primaryGreen.withValues(alpha: 0.08),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  leading: const Icon(Icons.sensors_rounded, color: AppColors.primaryGreen, size: 32),
+                  title: Text('Live soil probe', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  subtitle: const Text('N, P, K, pH, moisture and salt, every few seconds, with health checks.'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/monitoring/probe'),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // ── Area estimate (soil survey + weather model, not a probe) ──
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -59,10 +74,10 @@ class SoilMonitoringScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Overall Soil Health', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                            Text('Area estimate', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                             const SizedBox(height: 4),
                             Text(
-                              'Updated ${DateFormatter.timeAgo(soil.updatedAt)}',
+                              'From soil survey maps and weather. Updated ${DateFormatter.timeAgo(soil.updatedAt)}',
                               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                             ),
                           ],
@@ -129,7 +144,7 @@ class SoilMonitoringScreen extends ConsumerWidget {
                             child: const Icon(Icons.eco_rounded, color: AppColors.chartNitrogen, size: 22),
                           ),
                           const SizedBox(width: 10),
-                          Text('NPK Levels', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                          Text('NPK (survey estimate)', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                         ],
                       ),
                       const SizedBox(height: 16),
